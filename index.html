@@ -55,6 +55,8 @@ h1,h2,h3{margin:0;line-height:1;letter-spacing:-.03em}
 .btn.primary{background:linear-gradient(160deg,#ff6b6b,#c1121f);border-color:#ffd166;box-shadow:0 8px 24px #a91f3455;color:#fff}
 .btn.primary:hover{background:linear-gradient(160deg,#ff8080,#d61f2c)}
 .btn.ghost{background:#123c30a0;border-color:#436b53}
+.btn.ok{background:linear-gradient(160deg,#9be9a8,#2f9e44);border-color:#d8f5a2;color:#07240f;box-shadow:0 8px 20px #2f9e4433}
+.btn.ok:hover{background:linear-gradient(160deg,#a9f0b5,#37b24d)}
 .btn:disabled{opacity:.5;cursor:default;background:#123c30;border-color:#3c6b53;box-shadow:none}
 .btn.big{font-size:clamp(1rem,1.7vw,1.25rem);padding:14px 28px;border-radius:16px}
 .slide-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:clamp(8px,1.4vh,18px);flex:0 0 auto;min-width:0}
@@ -164,6 +166,7 @@ h1,h2,h3{margin:0;line-height:1;letter-spacing:-.03em}
     <div class="q-status" id="qStatus">Нажмите круг, чтобы услышать песню</div>
     <div class="q-answer" id="qAnswer"><b id="qAnswerTitle">—</b><span id="qAnswerArtist">—</span></div>
     <div class="q-actions">
+     <button class="btn ok" id="qScore">✓ Засчитать раунд</button>
      <button class="btn" id="qReveal">Показать ответ</button>
      <button class="btn primary" id="qBack">← К матрице</button>
     </div>
@@ -259,6 +262,10 @@ function openQuestion(cell, node){
   rb.disabled = false;
   rb.style.display = "";
   rb.textContent = "Показать ответ";
+  var sb = document.getElementById("qScore");
+  sb.disabled = false;
+  sb.style.display = "";
+  sb.textContent = "✓ Засчитать раунд";
   document.getElementById("qStatus").textContent = "Нажмите круг, чтобы услышать песню";
   document.getElementById("qPlay").disabled = false;
   go(2);
@@ -295,6 +302,21 @@ audio.addEventListener("ended", function(){
   if(status && !revealed) status.textContent = "Припев закончился. Угадали?";
 });
 
+function scoreRound(){
+  if(!activeCell) return;
+  var k = key(activeCell.cat, activeCell.value);
+  used[k] = true;
+  answeredAny = true;
+  var c = board.querySelector('.cell[data-key="' + k + '"]');
+  if(c) c.classList.add("used");
+  updateLeft();
+  var sb = document.getElementById("qScore");
+  sb.disabled = true;
+  sb.textContent = "✓ Раунд засчитан";
+  if(!revealed) document.getElementById("qStatus").textContent =
+    "+" + activeCell.value + " очков · раунд засчитан, ответ можно не открывать";
+}
+
 function reveal(){
   if(!activeCell) return;
   document.getElementById("qAnswerTitle").textContent = activeCell.title;
@@ -305,6 +327,9 @@ function reveal(){
   var rb = document.getElementById("qReveal");
   rb.disabled = true;
   rb.style.display = "none";
+  var sb = document.getElementById("qScore");
+  sb.disabled = true;
+  sb.style.display = "none";
   used[key(activeCell.cat,activeCell.value)] = true;
   answeredAny = true;
   var k = key(activeCell.cat,activeCell.value);
@@ -326,6 +351,7 @@ function backToBoard(){
 
 document.getElementById("startGame").addEventListener("click", function(){ go(1); });
 document.getElementById("qPlay").addEventListener("click", play);
+document.getElementById("qScore").addEventListener("click", scoreRound);
 document.getElementById("qReveal").addEventListener("click", reveal);
 document.getElementById("qBack").addEventListener("click", backToBoard);
 document.getElementById("resetBoard").addEventListener("click", function(){
