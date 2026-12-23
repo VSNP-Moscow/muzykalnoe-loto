@@ -98,9 +98,10 @@ body{
 .brand-mark{
   width:9.8mm; height:9.8mm; flex:0 0 9.8mm; border-radius:50%;
   display:grid; place-items:center;
-  background:#ffd166; color:var(--pine);
-  border:0.38mm solid var(--pine);
-  font:800 16pt/1 "Segoe UI Symbol","Segoe UI",Arial,sans-serif;
+  background:radial-gradient(circle at 35% 28%,#fff6cf 0 12%,#ffd166 43%,#e6a927 100%);
+  color:var(--pine); border:0.38mm solid var(--pine);
+  font:800 15pt/1 "Segoe UI Symbol","Segoe UI",Arial,sans-serif;
+  box-shadow:0 0 0 1mm #f2b70520;
 }
 .brand b{
   display:block; color:var(--pine); font-weight:800;
@@ -126,6 +127,26 @@ body{
 .t-fields label{display:flex; align-items:flex-end; gap:1.8mm; min-width:0; line-height:1.1}
 .t-fields span{white-space:nowrap}
 .t-fields i{display:block; flex:1 1 auto; min-width:0; height:1.2em; border-bottom:0.3mm dotted #6f8076}
+
+.winter-band{
+  height:4.2mm; flex:0 0 4.2mm; margin:0 1mm 1.2mm;
+  display:flex; align-items:center; justify-content:center; gap:2.2mm;
+  color:#7d5a0b; font-size:6.5pt; font-weight:800; letter-spacing:.2em;
+  white-space:nowrap;
+}
+.winter-band:before,.winter-band:after{
+  content:""; flex:1 1 auto; height:.55mm; min-width:4mm;
+  background:linear-gradient(90deg,transparent,#1b634a 18%,#1b634a 82%,transparent);
+}
+.bulbs{display:flex; align-items:center; gap:1.2mm}
+.bulbs i{
+  width:1.6mm; height:1.6mm; border-radius:50%;
+  background:#c1121f; border:.18mm solid #8d1019;
+  box-shadow:0 0 .8mm #c1121f55;
+}
+.bulbs i:nth-child(2n){background:#f2b705;border-color:#ae7900;box-shadow:0 0 .8mm #f2b70566}
+.bulbs i:nth-child(3n){background:#2c8a58;border-color:#14532d;box-shadow:0 0 .8mm #2c8a5855}
+.bulbs i:nth-child(4n){background:#dceef4;border-color:#7396a0;box-shadow:0 0 .8mm #b5d8e155}
 
 .t-grid{
   flex:1 1 auto; min-height:0;
@@ -200,10 +221,10 @@ body{
       <article class="ticket" data-ticket="1" data-songs="Люби меня, люби|Ночь|Звенит январская вьюга|Лучший город Земли|Л.М.Л.|Разговор со счастьем|Знаешь ли ты|Снег идёт|За тебя, Родина-мать|Батарейка|Кукла колдуна|Happy New Year|Umbrella|Moscow Never Sleeps|Останусь">
         <div class="t-head">
           <div class="brand">
-            <span class="brand-mark" aria-hidden="true">♪</span>
+            <span class="brand-mark" aria-hidden="true">❄</span>
             <div>
               <b>МУЗЫКАЛЬНОЕ ЛОТО</b>
-              <small>Своя игра · 47 песен</small>
+              <small>Новогодний выпуск · 47 песен</small>
             </div>
           </div>
           <div class="ticket-no"><span>БИЛЕТ</span><b>№ 01</b></div>
@@ -211,6 +232,11 @@ body{
         <div class="t-fields">
           <label><span>Команда</span><i></i></label>
           <label><span>Фамилия, имя всех участников</span><i></i></label>
+        </div>
+        <div class="winter-band" aria-hidden="true">
+          <span class="bulbs"><i></i><i></i><i></i><i></i></span>
+          <b>С НОВЫМ ГОДОМ!</b>
+          <span class="bulbs"><i></i><i></i><i></i><i></i></span>
         </div>
         <div class="t-grid" role="img" aria-label="Билет № 1: песни Люби меня, люби, Ночь, Звенит январская вьюга, Лучший город Земли, Л.М.Л., Разговор со счастьем, Знаешь ли ты, Снег идёт, За тебя, Родина-мать, Батарейка, Кукла колдуна, Happy New Year, Umbrella, Moscow Never Sleeps, Останусь">
           <div class="t-cell">Люби меня, люби</div>
@@ -234,10 +260,10 @@ body{
       <article class="ticket" data-ticket="2" data-songs="Город поёт|Ты не верь слезам|Сказочная тайга|Матушка|Реальная жизнь|Кабы не было зимы|Ясный мой свет|Новогодняя|А на море белый песок|Беспечный ангел|Часики|Лететь|Выхода нет|Расскажи, Снегурочка, где была?|Три белых коня">
         <div class="t-head">
           <div class="brand">
-            <span class="brand-mark" aria-hidden="true">♪</span>
+            <span class="brand-mark" aria-hidden="true">❄</span>
             <div>
               <b>МУЗЫКАЛЬНОЕ ЛОТО</b>
-              <small>Своя игра · 47 песен</small>
+              <small>Новогодний выпуск · 47 песен</small>
             </div>
           </div>
           <div class="ticket-no"><span>БИЛЕТ</span><b>№ 02</b></div>
@@ -245,6 +271,11 @@ body{
         <div class="t-fields">
           <label><span>Команда</span><i></i></label>
           <label><span>Фамилия, имя всех участников</span><i></i></label>
+        </div>
+        <div class="winter-band" aria-hidden="true">
+          <span class="bulbs"><i></i><i></i><i></i><i></i></span>
+          <b>С НОВЫМ ГОДОМ!</b>
+          <span class="bulbs"><i></i><i></i><i></i><i></i></span>
         </div>
         <div class="t-grid" role="img" aria-label="Билет № 2: песни Город поёт, Ты не верь слезам, Сказочная тайга, Матушка, Реальная жизнь, Кабы не было зимы, Ясный мой свет, Новогодняя, А на море белый песок, Беспечный ангел, Часики, Лететь, Выхода нет, Расскажи, Снегурочка, где была?, Три белых коня">
           <div class="t-cell">Город поёт</div>
@@ -270,10 +301,10 @@ body{
       <article class="ticket" data-ticket="3" data-songs="Новый год|Тулула|Оранжевое солнце|Happy New Year|Дива|Роман|Апельсиновая песня|Новогодняя|Мой ненаглядный|РОССИЯ-МАМА|Пять минут|Хоп хей лала лей|31-я весна|Маршрутка|Районы-кварталы">
         <div class="t-head">
           <div class="brand">
-            <span class="brand-mark" aria-hidden="true">♪</span>
+            <span class="brand-mark" aria-hidden="true">❄</span>
             <div>
               <b>МУЗЫКАЛЬНОЕ ЛОТО</b>
-              <small>Своя игра · 47 песен</small>
+              <small>Новогодний выпуск · 47 песен</small>
             </div>
           </div>
           <div class="ticket-no"><span>БИЛЕТ</span><b>№ 03</b></div>
@@ -281,6 +312,11 @@ body{
         <div class="t-fields">
           <label><span>Команда</span><i></i></label>
           <label><span>Фамилия, имя всех участников</span><i></i></label>
+        </div>
+        <div class="winter-band" aria-hidden="true">
+          <span class="bulbs"><i></i><i></i><i></i><i></i></span>
+          <b>С НОВЫМ ГОДОМ!</b>
+          <span class="bulbs"><i></i><i></i><i></i><i></i></span>
         </div>
         <div class="t-grid" role="img" aria-label="Билет № 3: песни Новый год, Тулула, Оранжевое солнце, Happy New Year, Дива, Роман, Апельсиновая песня, Новогодняя, Мой ненаглядный, РОССИЯ-МАМА, Пять минут, Хоп хей лала лей, 31-я весна, Маршрутка, Районы-кварталы">
           <div class="t-cell">Новый год</div>
@@ -304,10 +340,10 @@ body{
       <article class="ticket" data-ticket="4" data-songs="Звенит январская вьюга|Ла-ла-ла|Ночь|Снег идёт|31-я весна|Матушка|Moscow Never Sleeps|Девушки как звёзды|Новый год|Люби меня, люби|Вперёд, Россия!|Три полоски|Выхода нет|Беспечный ангел|Маршрутка">
         <div class="t-head">
           <div class="brand">
-            <span class="brand-mark" aria-hidden="true">♪</span>
+            <span class="brand-mark" aria-hidden="true">❄</span>
             <div>
               <b>МУЗЫКАЛЬНОЕ ЛОТО</b>
-              <small>Своя игра · 47 песен</small>
+              <small>Новогодний выпуск · 47 песен</small>
             </div>
           </div>
           <div class="ticket-no"><span>БИЛЕТ</span><b>№ 04</b></div>
@@ -315,6 +351,11 @@ body{
         <div class="t-fields">
           <label><span>Команда</span><i></i></label>
           <label><span>Фамилия, имя всех участников</span><i></i></label>
+        </div>
+        <div class="winter-band" aria-hidden="true">
+          <span class="bulbs"><i></i><i></i><i></i><i></i></span>
+          <b>С НОВЫМ ГОДОМ!</b>
+          <span class="bulbs"><i></i><i></i><i></i><i></i></span>
         </div>
         <div class="t-grid" role="img" aria-label="Билет № 4: песни Звенит январская вьюга, Ла-ла-ла, Ночь, Снег идёт, 31-я весна, Матушка, Moscow Never Sleeps, Девушки как звёзды, Новый год, Люби меня, люби, Вперёд, Россия!, Три полоски, Выхода нет, Беспечный ангел, Маршрутка">
           <div class="t-cell long">Звенит январская вьюга</div>
@@ -340,10 +381,10 @@ body{
       <article class="ticket" data-ticket="5" data-songs="Ла-ла-ла|Кабы не было зимы|За тебя, Родина-мать|Апельсиновая песня|Разговор со счастьем|Расскажи, Снегурочка, где была?|Кукла колдуна|Дива|Батарейка|Хоп хей лала лей|Три полоски|Мой ненаглядный|Районы-кварталы|Роман|Лучший город Земли">
         <div class="t-head">
           <div class="brand">
-            <span class="brand-mark" aria-hidden="true">♪</span>
+            <span class="brand-mark" aria-hidden="true">❄</span>
             <div>
               <b>МУЗЫКАЛЬНОЕ ЛОТО</b>
-              <small>Своя игра · 47 песен</small>
+              <small>Новогодний выпуск · 47 песен</small>
             </div>
           </div>
           <div class="ticket-no"><span>БИЛЕТ</span><b>№ 05</b></div>
@@ -351,6 +392,11 @@ body{
         <div class="t-fields">
           <label><span>Команда</span><i></i></label>
           <label><span>Фамилия, имя всех участников</span><i></i></label>
+        </div>
+        <div class="winter-band" aria-hidden="true">
+          <span class="bulbs"><i></i><i></i><i></i><i></i></span>
+          <b>С НОВЫМ ГОДОМ!</b>
+          <span class="bulbs"><i></i><i></i><i></i><i></i></span>
         </div>
         <div class="t-grid" role="img" aria-label="Билет № 5: песни Ла-ла-ла, Кабы не было зимы, За тебя, Родина-мать, Апельсиновая песня, Разговор со счастьем, Расскажи, Снегурочка, где была?, Кукла колдуна, Дива, Батарейка, Хоп хей лала лей, Три полоски, Мой ненаглядный, Районы-кварталы, Роман, Лучший город Земли">
           <div class="t-cell">Ла-ла-ла</div>
@@ -374,10 +420,10 @@ body{
       <article class="ticket" data-ticket="6" data-songs="Расскажи, Снегурочка, где была?|А на море белый песок|Umbrella|Ясный мой свет|Л.М.Л.|Лететь|Вперёд, Россия!|Тулула|Реальная жизнь|Останусь|Три белых коня|Часики|Пять минут|Город поёт|Девушки как звёзды">
         <div class="t-head">
           <div class="brand">
-            <span class="brand-mark" aria-hidden="true">♪</span>
+            <span class="brand-mark" aria-hidden="true">❄</span>
             <div>
               <b>МУЗЫКАЛЬНОЕ ЛОТО</b>
-              <small>Своя игра · 47 песен</small>
+              <small>Новогодний выпуск · 47 песен</small>
             </div>
           </div>
           <div class="ticket-no"><span>БИЛЕТ</span><b>№ 06</b></div>
@@ -385,6 +431,11 @@ body{
         <div class="t-fields">
           <label><span>Команда</span><i></i></label>
           <label><span>Фамилия, имя всех участников</span><i></i></label>
+        </div>
+        <div class="winter-band" aria-hidden="true">
+          <span class="bulbs"><i></i><i></i><i></i><i></i></span>
+          <b>С НОВЫМ ГОДОМ!</b>
+          <span class="bulbs"><i></i><i></i><i></i><i></i></span>
         </div>
         <div class="t-grid" role="img" aria-label="Билет № 6: песни Расскажи, Снегурочка, где была?, А на море белый песок, Umbrella, Ясный мой свет, Л.М.Л., Лететь, Вперёд, Россия!, Тулула, Реальная жизнь, Останусь, Три белых коня, Часики, Пять минут, Город поёт, Девушки как звёзды">
           <div class="t-cell xlong">Расскажи, Снегурочка, где была?</div>
@@ -410,10 +461,10 @@ body{
       <article class="ticket" data-ticket="7" data-songs="Лететь|Сказочная тайга|Кабы не было зимы|Ты не верь слезам|Знаешь ли ты|Ла-ла-ла|РОССИЯ-МАМА|Тулула|Кукла колдуна|Umbrella|Новый год|Пять минут|Лучший город Земли|Роман|Оранжевое солнце">
         <div class="t-head">
           <div class="brand">
-            <span class="brand-mark" aria-hidden="true">♪</span>
+            <span class="brand-mark" aria-hidden="true">❄</span>
             <div>
               <b>МУЗЫКАЛЬНОЕ ЛОТО</b>
-              <small>Своя игра · 47 песен</small>
+              <small>Новогодний выпуск · 47 песен</small>
             </div>
           </div>
           <div class="ticket-no"><span>БИЛЕТ</span><b>№ 07</b></div>
@@ -421,6 +472,11 @@ body{
         <div class="t-fields">
           <label><span>Команда</span><i></i></label>
           <label><span>Фамилия, имя всех участников</span><i></i></label>
+        </div>
+        <div class="winter-band" aria-hidden="true">
+          <span class="bulbs"><i></i><i></i><i></i><i></i></span>
+          <b>С НОВЫМ ГОДОМ!</b>
+          <span class="bulbs"><i></i><i></i><i></i><i></i></span>
         </div>
         <div class="t-grid" role="img" aria-label="Билет № 7: песни Лететь, Сказочная тайга, Кабы не было зимы, Ты не верь слезам, Знаешь ли ты, Ла-ла-ла, РОССИЯ-МАМА, Тулула, Кукла колдуна, Umbrella, Новый год, Пять минут, Лучший город Земли, Роман, Оранжевое солнце">
           <div class="t-cell">Лететь</div>
@@ -444,10 +500,10 @@ body{
       <article class="ticket" data-ticket="8" data-songs="Беспечный ангел|Ясный мой свет|Маршрутка|Три белых коня|31-я весна|Реальная жизнь|Вперёд, Россия!|Хоп хей лала лей|Оранжевое солнце|Дива|Разговор со счастьем|Moscow Never Sleeps|За тебя, Родина-мать|Звенит январская вьюга|Три полоски">
         <div class="t-head">
           <div class="brand">
-            <span class="brand-mark" aria-hidden="true">♪</span>
+            <span class="brand-mark" aria-hidden="true">❄</span>
             <div>
               <b>МУЗЫКАЛЬНОЕ ЛОТО</b>
-              <small>Своя игра · 47 песен</small>
+              <small>Новогодний выпуск · 47 песен</small>
             </div>
           </div>
           <div class="ticket-no"><span>БИЛЕТ</span><b>№ 08</b></div>
@@ -455,6 +511,11 @@ body{
         <div class="t-fields">
           <label><span>Команда</span><i></i></label>
           <label><span>Фамилия, имя всех участников</span><i></i></label>
+        </div>
+        <div class="winter-band" aria-hidden="true">
+          <span class="bulbs"><i></i><i></i><i></i><i></i></span>
+          <b>С НОВЫМ ГОДОМ!</b>
+          <span class="bulbs"><i></i><i></i><i></i><i></i></span>
         </div>
         <div class="t-grid" role="img" aria-label="Билет № 8: песни Беспечный ангел, Ясный мой свет, Маршрутка, Три белых коня, 31-я весна, Реальная жизнь, Вперёд, Россия!, Хоп хей лала лей, Оранжевое солнце, Дива, Разговор со счастьем, Moscow Never Sleeps, За тебя, Родина-мать, Звенит январская вьюга, Три полоски">
           <div class="t-cell">Беспечный ангел</div>
@@ -480,10 +541,10 @@ body{
       <article class="ticket" data-ticket="9" data-songs="Апельсиновая песня|РОССИЯ-МАМА|Ночь|Снег идёт|Батарейка|Happy New Year|Часики|Сказочная тайга|Матушка|Девушки как звёзды|А на море белый песок|Останусь|Знаешь ли ты|Новогодняя|Районы-кварталы">
         <div class="t-head">
           <div class="brand">
-            <span class="brand-mark" aria-hidden="true">♪</span>
+            <span class="brand-mark" aria-hidden="true">❄</span>
             <div>
               <b>МУЗЫКАЛЬНОЕ ЛОТО</b>
-              <small>Своя игра · 47 песен</small>
+              <small>Новогодний выпуск · 47 песен</small>
             </div>
           </div>
           <div class="ticket-no"><span>БИЛЕТ</span><b>№ 09</b></div>
@@ -491,6 +552,11 @@ body{
         <div class="t-fields">
           <label><span>Команда</span><i></i></label>
           <label><span>Фамилия, имя всех участников</span><i></i></label>
+        </div>
+        <div class="winter-band" aria-hidden="true">
+          <span class="bulbs"><i></i><i></i><i></i><i></i></span>
+          <b>С НОВЫМ ГОДОМ!</b>
+          <span class="bulbs"><i></i><i></i><i></i><i></i></span>
         </div>
         <div class="t-grid" role="img" aria-label="Билет № 9: песни Апельсиновая песня, РОССИЯ-МАМА, Ночь, Снег идёт, Батарейка, Happy New Year, Часики, Сказочная тайга, Матушка, Девушки как звёзды, А на море белый песок, Останусь, Знаешь ли ты, Новогодняя, Районы-кварталы">
           <div class="t-cell">Апельсиновая песня</div>
@@ -514,10 +580,10 @@ body{
       <article class="ticket" data-ticket="10" data-songs="Л.М.Л.|Матушка|Выхода нет|Moscow Never Sleeps|Город поёт|Пять минут|Ты не верь слезам|Разговор со счастьем|Кукла колдуна|Апельсиновая песня|Мой ненаглядный|Беспечный ангел|Вперёд, Россия!|Люби меня, люби|Звенит январская вьюга">
         <div class="t-head">
           <div class="brand">
-            <span class="brand-mark" aria-hidden="true">♪</span>
+            <span class="brand-mark" aria-hidden="true">❄</span>
             <div>
               <b>МУЗЫКАЛЬНОЕ ЛОТО</b>
-              <small>Своя игра · 47 песен</small>
+              <small>Новогодний выпуск · 47 песен</small>
             </div>
           </div>
           <div class="ticket-no"><span>БИЛЕТ</span><b>№ 10</b></div>
@@ -525,6 +591,11 @@ body{
         <div class="t-fields">
           <label><span>Команда</span><i></i></label>
           <label><span>Фамилия, имя всех участников</span><i></i></label>
+        </div>
+        <div class="winter-band" aria-hidden="true">
+          <span class="bulbs"><i></i><i></i><i></i><i></i></span>
+          <b>С НОВЫМ ГОДОМ!</b>
+          <span class="bulbs"><i></i><i></i><i></i><i></i></span>
         </div>
         <div class="t-grid" role="img" aria-label="Билет № 10: песни Л.М.Л., Матушка, Выхода нет, Moscow Never Sleeps, Город поёт, Пять минут, Ты не верь слезам, Разговор со счастьем, Кукла колдуна, Апельсиновая песня, Мой ненаглядный, Беспечный ангел, Вперёд, Россия!, Люби меня, люби, Звенит январская вьюга">
           <div class="t-cell">Л.М.Л.</div>
@@ -550,10 +621,10 @@ body{
       <article class="ticket" data-ticket="11" data-songs="Три полоски|Лучший город Земли|Реальная жизнь|Снег идёт|Umbrella|Люби меня, люби|Лететь|Сказочная тайга|Девушки как звёзды|Ясный мой свет|Три белых коня|РОССИЯ-МАМА|Оранжевое солнце|Новый год|Батарейка">
         <div class="t-head">
           <div class="brand">
-            <span class="brand-mark" aria-hidden="true">♪</span>
+            <span class="brand-mark" aria-hidden="true">❄</span>
             <div>
               <b>МУЗЫКАЛЬНОЕ ЛОТО</b>
-              <small>Своя игра · 47 песен</small>
+              <small>Новогодний выпуск · 47 песен</small>
             </div>
           </div>
           <div class="ticket-no"><span>БИЛЕТ</span><b>№ 11</b></div>
@@ -561,6 +632,11 @@ body{
         <div class="t-fields">
           <label><span>Команда</span><i></i></label>
           <label><span>Фамилия, имя всех участников</span><i></i></label>
+        </div>
+        <div class="winter-band" aria-hidden="true">
+          <span class="bulbs"><i></i><i></i><i></i><i></i></span>
+          <b>С НОВЫМ ГОДОМ!</b>
+          <span class="bulbs"><i></i><i></i><i></i><i></i></span>
         </div>
         <div class="t-grid" role="img" aria-label="Билет № 11: песни Три полоски, Лучший город Земли, Реальная жизнь, Снег идёт, Umbrella, Люби меня, люби, Лететь, Сказочная тайга, Девушки как звёзды, Ясный мой свет, Три белых коня, РОССИЯ-МАМА, Оранжевое солнце, Новый год, Батарейка">
           <div class="t-cell">Три полоски</div>
@@ -584,10 +660,10 @@ body{
       <article class="ticket" data-ticket="12" data-songs="Happy New Year|Тулула|За тебя, Родина-мать|А на море белый песок|31-я весна|Останусь|Лучший город Земли|Маршрутка|Расскажи, Снегурочка, где была?|Ты не верь слезам|Знаешь ли ты|Часики|Районы-кварталы|Выхода нет|Кабы не было зимы">
         <div class="t-head">
           <div class="brand">
-            <span class="brand-mark" aria-hidden="true">♪</span>
+            <span class="brand-mark" aria-hidden="true">❄</span>
             <div>
               <b>МУЗЫКАЛЬНОЕ ЛОТО</b>
-              <small>Своя игра · 47 песен</small>
+              <small>Новогодний выпуск · 47 песен</small>
             </div>
           </div>
           <div class="ticket-no"><span>БИЛЕТ</span><b>№ 12</b></div>
@@ -595,6 +671,11 @@ body{
         <div class="t-fields">
           <label><span>Команда</span><i></i></label>
           <label><span>Фамилия, имя всех участников</span><i></i></label>
+        </div>
+        <div class="winter-band" aria-hidden="true">
+          <span class="bulbs"><i></i><i></i><i></i><i></i></span>
+          <b>С НОВЫМ ГОДОМ!</b>
+          <span class="bulbs"><i></i><i></i><i></i><i></i></span>
         </div>
         <div class="t-grid" role="img" aria-label="Билет № 12: песни Happy New Year, Тулула, За тебя, Родина-мать, А на море белый песок, 31-я весна, Останусь, Лучший город Земли, Маршрутка, Расскажи, Снегурочка, где была?, Ты не верь слезам, Знаешь ли ты, Часики, Районы-кварталы, Выхода нет, Кабы не было зимы">
           <div class="t-cell">Happy New Year</div>
@@ -620,10 +701,10 @@ body{
       <article class="ticket" data-ticket="13" data-songs="Кабы не было зимы|Расскажи, Снегурочка, где была?|Сказочная тайга|Ясный мой свет|Ночь|Роман|Кукла колдуна|Мой ненаглядный|Хоп хей лала лей|Ла-ла-ла|За тебя, Родина-мать|Матушка|Новогодняя|Город поёт|Дива">
         <div class="t-head">
           <div class="brand">
-            <span class="brand-mark" aria-hidden="true">♪</span>
+            <span class="brand-mark" aria-hidden="true">❄</span>
             <div>
               <b>МУЗЫКАЛЬНОЕ ЛОТО</b>
-              <small>Своя игра · 47 песен</small>
+              <small>Новогодний выпуск · 47 песен</small>
             </div>
           </div>
           <div class="ticket-no"><span>БИЛЕТ</span><b>№ 13</b></div>
@@ -631,6 +712,11 @@ body{
         <div class="t-fields">
           <label><span>Команда</span><i></i></label>
           <label><span>Фамилия, имя всех участников</span><i></i></label>
+        </div>
+        <div class="winter-band" aria-hidden="true">
+          <span class="bulbs"><i></i><i></i><i></i><i></i></span>
+          <b>С НОВЫМ ГОДОМ!</b>
+          <span class="bulbs"><i></i><i></i><i></i><i></i></span>
         </div>
         <div class="t-grid" role="img" aria-label="Билет № 13: песни Кабы не было зимы, Расскажи, Снегурочка, где была?, Сказочная тайга, Ясный мой свет, Ночь, Роман, Кукла колдуна, Мой ненаглядный, Хоп хей лала лей, Ла-ла-ла, За тебя, Родина-мать, Матушка, Новогодняя, Город поёт, Дива">
           <div class="t-cell">Кабы не было зимы</div>
@@ -654,10 +740,10 @@ body{
       <article class="ticket" data-ticket="14" data-songs="Батарейка|Лететь|Хоп хей лала лей|Мой ненаглядный|Разговор со счастьем|Новый год|Выхода нет|Вперёд, Россия!|Л.М.Л.|Останусь|Три полоски|Пять минут|Роман|Люби меня, люби|РОССИЯ-МАМА">
         <div class="t-head">
           <div class="brand">
-            <span class="brand-mark" aria-hidden="true">♪</span>
+            <span class="brand-mark" aria-hidden="true">❄</span>
             <div>
               <b>МУЗЫКАЛЬНОЕ ЛОТО</b>
-              <small>Своя игра · 47 песен</small>
+              <small>Новогодний выпуск · 47 песен</small>
             </div>
           </div>
           <div class="ticket-no"><span>БИЛЕТ</span><b>№ 14</b></div>
@@ -665,6 +751,11 @@ body{
         <div class="t-fields">
           <label><span>Команда</span><i></i></label>
           <label><span>Фамилия, имя всех участников</span><i></i></label>
+        </div>
+        <div class="winter-band" aria-hidden="true">
+          <span class="bulbs"><i></i><i></i><i></i><i></i></span>
+          <b>С НОВЫМ ГОДОМ!</b>
+          <span class="bulbs"><i></i><i></i><i></i><i></i></span>
         </div>
         <div class="t-grid" role="img" aria-label="Билет № 14: песни Батарейка, Лететь, Хоп хей лала лей, Мой ненаглядный, Разговор со счастьем, Новый год, Выхода нет, Вперёд, Россия!, Л.М.Л., Останусь, Три полоски, Пять минут, Роман, Люби меня, люби, РОССИЯ-МАМА">
           <div class="t-cell">Батарейка</div>
@@ -690,10 +781,10 @@ body{
       <article class="ticket" data-ticket="15" data-songs="Дива|За тебя, Родина-мать|Ночь|Районы-кварталы|Тулула|31-я весна|Umbrella|Новогодняя|Часики|Матушка|А на море белый песок|Девушки как звёзды|Ла-ла-ла|Три белых коня|Звенит январская вьюга">
         <div class="t-head">
           <div class="brand">
-            <span class="brand-mark" aria-hidden="true">♪</span>
+            <span class="brand-mark" aria-hidden="true">❄</span>
             <div>
               <b>МУЗЫКАЛЬНОЕ ЛОТО</b>
-              <small>Своя игра · 47 песен</small>
+              <small>Новогодний выпуск · 47 песен</small>
             </div>
           </div>
           <div class="ticket-no"><span>БИЛЕТ</span><b>№ 15</b></div>
@@ -701,6 +792,11 @@ body{
         <div class="t-fields">
           <label><span>Команда</span><i></i></label>
           <label><span>Фамилия, имя всех участников</span><i></i></label>
+        </div>
+        <div class="winter-band" aria-hidden="true">
+          <span class="bulbs"><i></i><i></i><i></i><i></i></span>
+          <b>С НОВЫМ ГОДОМ!</b>
+          <span class="bulbs"><i></i><i></i><i></i><i></i></span>
         </div>
         <div class="t-grid" role="img" aria-label="Билет № 15: песни Дива, За тебя, Родина-мать, Ночь, Районы-кварталы, Тулула, 31-я весна, Umbrella, Новогодняя, Часики, Матушка, А на море белый песок, Девушки как звёзды, Ла-ла-ла, Три белых коня, Звенит январская вьюга">
           <div class="t-cell">Дива</div>
@@ -724,10 +820,10 @@ body{
       <article class="ticket" data-ticket="16" data-songs="Маршрутка|Разговор со счастьем|Вперёд, Россия!|РОССИЯ-МАМА|Оранжевое солнце|Беспечный ангел|Апельсиновая песня|Ты не верь слезам|Moscow Never Sleeps|Снег идёт|Happy New Year|Город поёт|Ночь|Знаешь ли ты|Три полоски">
         <div class="t-head">
           <div class="brand">
-            <span class="brand-mark" aria-hidden="true">♪</span>
+            <span class="brand-mark" aria-hidden="true">❄</span>
             <div>
               <b>МУЗЫКАЛЬНОЕ ЛОТО</b>
-              <small>Своя игра · 47 песен</small>
+              <small>Новогодний выпуск · 47 песен</small>
             </div>
           </div>
           <div class="ticket-no"><span>БИЛЕТ</span><b>№ 16</b></div>
@@ -735,6 +831,11 @@ body{
         <div class="t-fields">
           <label><span>Команда</span><i></i></label>
           <label><span>Фамилия, имя всех участников</span><i></i></label>
+        </div>
+        <div class="winter-band" aria-hidden="true">
+          <span class="bulbs"><i></i><i></i><i></i><i></i></span>
+          <b>С НОВЫМ ГОДОМ!</b>
+          <span class="bulbs"><i></i><i></i><i></i><i></i></span>
         </div>
         <div class="t-grid" role="img" aria-label="Билет № 16: песни Маршрутка, Разговор со счастьем, Вперёд, Россия!, РОССИЯ-МАМА, Оранжевое солнце, Беспечный ангел, Апельсиновая песня, Ты не верь слезам, Moscow Never Sleeps, Снег идёт, Happy New Year, Город поёт, Ночь, Знаешь ли ты, Три полоски">
           <div class="t-cell">Маршрутка</div>
@@ -760,10 +861,10 @@ body{
       <article class="ticket" data-ticket="17" data-songs="Люби меня, люби|Пять минут|Ясный мой свет|Оранжевое солнце|А на море белый песок|Батарейка|Тулула|Лучший город Земли|Новый год|Расскажи, Снегурочка, где была?|Л.М.Л.|Хоп хей лала лей|Сказочная тайга|Реальная жизнь|Мой ненаглядный">
         <div class="t-head">
           <div class="brand">
-            <span class="brand-mark" aria-hidden="true">♪</span>
+            <span class="brand-mark" aria-hidden="true">❄</span>
             <div>
               <b>МУЗЫКАЛЬНОЕ ЛОТО</b>
-              <small>Своя игра · 47 песен</small>
+              <small>Новогодний выпуск · 47 песен</small>
             </div>
           </div>
           <div class="ticket-no"><span>БИЛЕТ</span><b>№ 17</b></div>
@@ -771,6 +872,11 @@ body{
         <div class="t-fields">
           <label><span>Команда</span><i></i></label>
           <label><span>Фамилия, имя всех участников</span><i></i></label>
+        </div>
+        <div class="winter-band" aria-hidden="true">
+          <span class="bulbs"><i></i><i></i><i></i><i></i></span>
+          <b>С НОВЫМ ГОДОМ!</b>
+          <span class="bulbs"><i></i><i></i><i></i><i></i></span>
         </div>
         <div class="t-grid" role="img" aria-label="Билет № 17: песни Люби меня, люби, Пять минут, Ясный мой свет, Оранжевое солнце, А на море белый песок, Батарейка, Тулула, Лучший город Земли, Новый год, Расскажи, Снегурочка, где была?, Л.М.Л., Хоп хей лала лей, Сказочная тайга, Реальная жизнь, Мой ненаглядный">
           <div class="t-cell">Люби меня, люби</div>
@@ -794,10 +900,10 @@ body{
       <article class="ticket" data-ticket="18" data-songs="Happy New Year|Umbrella|Останусь|31-я весна|Три белых коня|Знаешь ли ты|Кабы не было зимы|Районы-кварталы|Матушка|Новогодняя|Девушки как звёзды|Лететь|Часики|Маршрутка|Город поёт">
         <div class="t-head">
           <div class="brand">
-            <span class="brand-mark" aria-hidden="true">♪</span>
+            <span class="brand-mark" aria-hidden="true">❄</span>
             <div>
               <b>МУЗЫКАЛЬНОЕ ЛОТО</b>
-              <small>Своя игра · 47 песен</small>
+              <small>Новогодний выпуск · 47 песен</small>
             </div>
           </div>
           <div class="ticket-no"><span>БИЛЕТ</span><b>№ 18</b></div>
@@ -805,6 +911,11 @@ body{
         <div class="t-fields">
           <label><span>Команда</span><i></i></label>
           <label><span>Фамилия, имя всех участников</span><i></i></label>
+        </div>
+        <div class="winter-band" aria-hidden="true">
+          <span class="bulbs"><i></i><i></i><i></i><i></i></span>
+          <b>С НОВЫМ ГОДОМ!</b>
+          <span class="bulbs"><i></i><i></i><i></i><i></i></span>
         </div>
         <div class="t-grid" role="img" aria-label="Билет № 18: песни Happy New Year, Umbrella, Останусь, 31-я весна, Три белых коня, Знаешь ли ты, Кабы не было зимы, Районы-кварталы, Матушка, Новогодняя, Девушки как звёзды, Лететь, Часики, Маршрутка, Город поёт">
           <div class="t-cell">Happy New Year</div>
@@ -830,10 +941,10 @@ body{
       <article class="ticket" data-ticket="19" data-songs="Три полоски|Дива|Снег идёт|Звенит январская вьюга|За тебя, Родина-мать|Кукла колдуна|Апельсиновая песня|Moscow Never Sleeps|Ты не верь слезам|Выхода нет|Роман|Ясный мой свет|Беспечный ангел|Реальная жизнь|Новогодняя">
         <div class="t-head">
           <div class="brand">
-            <span class="brand-mark" aria-hidden="true">♪</span>
+            <span class="brand-mark" aria-hidden="true">❄</span>
             <div>
               <b>МУЗЫКАЛЬНОЕ ЛОТО</b>
-              <small>Своя игра · 47 песен</small>
+              <small>Новогодний выпуск · 47 песен</small>
             </div>
           </div>
           <div class="ticket-no"><span>БИЛЕТ</span><b>№ 19</b></div>
@@ -841,6 +952,11 @@ body{
         <div class="t-fields">
           <label><span>Команда</span><i></i></label>
           <label><span>Фамилия, имя всех участников</span><i></i></label>
+        </div>
+        <div class="winter-band" aria-hidden="true">
+          <span class="bulbs"><i></i><i></i><i></i><i></i></span>
+          <b>С НОВЫМ ГОДОМ!</b>
+          <span class="bulbs"><i></i><i></i><i></i><i></i></span>
         </div>
         <div class="t-grid" role="img" aria-label="Билет № 19: песни Три полоски, Дива, Снег идёт, Звенит январская вьюга, За тебя, Родина-мать, Кукла колдуна, Апельсиновая песня, Moscow Never Sleeps, Ты не верь слезам, Выхода нет, Роман, Ясный мой свет, Беспечный ангел, Реальная жизнь, Новогодняя">
           <div class="t-cell">Три полоски</div>
@@ -864,10 +980,10 @@ body{
       <article class="ticket" data-ticket="20" data-songs="Л.М.Л.|Ла-ла-ла|Три белых коня|Выхода нет|Роман|Расскажи, Снегурочка, где была?|Реальная жизнь|Ночь|Хоп хей лала лей|Сказочная тайга|Тулула|Кабы не было зимы|Лететь|РОССИЯ-МАМА|Звенит январская вьюга">
         <div class="t-head">
           <div class="brand">
-            <span class="brand-mark" aria-hidden="true">♪</span>
+            <span class="brand-mark" aria-hidden="true">❄</span>
             <div>
               <b>МУЗЫКАЛЬНОЕ ЛОТО</b>
-              <small>Своя игра · 47 песен</small>
+              <small>Новогодний выпуск · 47 песен</small>
             </div>
           </div>
           <div class="ticket-no"><span>БИЛЕТ</span><b>№ 20</b></div>
@@ -875,6 +991,11 @@ body{
         <div class="t-fields">
           <label><span>Команда</span><i></i></label>
           <label><span>Фамилия, имя всех участников</span><i></i></label>
+        </div>
+        <div class="winter-band" aria-hidden="true">
+          <span class="bulbs"><i></i><i></i><i></i><i></i></span>
+          <b>С НОВЫМ ГОДОМ!</b>
+          <span class="bulbs"><i></i><i></i><i></i><i></i></span>
         </div>
         <div class="t-grid" role="img" aria-label="Билет № 20: песни Л.М.Л., Ла-ла-ла, Три белых коня, Выхода нет, Роман, Расскажи, Снегурочка, где была?, Реальная жизнь, Ночь, Хоп хей лала лей, Сказочная тайга, Тулула, Кабы не было зимы, Лететь, РОССИЯ-МАМА, Звенит январская вьюга">
           <div class="t-cell">Л.М.Л.</div>
@@ -900,10 +1021,10 @@ body{
       <article class="ticket" data-ticket="21" data-songs="Лучший город Земли|Вперёд, Россия!|Moscow Never Sleeps|Часики|Город поёт|31-я весна|Новый год|Знаешь ли ты|Апельсиновая песня|Happy New Year|Маршрутка|Мой ненаглядный|Пять минут|Районы-кварталы|Umbrella">
         <div class="t-head">
           <div class="brand">
-            <span class="brand-mark" aria-hidden="true">♪</span>
+            <span class="brand-mark" aria-hidden="true">❄</span>
             <div>
               <b>МУЗЫКАЛЬНОЕ ЛОТО</b>
-              <small>Своя игра · 47 песен</small>
+              <small>Новогодний выпуск · 47 песен</small>
             </div>
           </div>
           <div class="ticket-no"><span>БИЛЕТ</span><b>№ 21</b></div>
@@ -911,6 +1032,11 @@ body{
         <div class="t-fields">
           <label><span>Команда</span><i></i></label>
           <label><span>Фамилия, имя всех участников</span><i></i></label>
+        </div>
+        <div class="winter-band" aria-hidden="true">
+          <span class="bulbs"><i></i><i></i><i></i><i></i></span>
+          <b>С НОВЫМ ГОДОМ!</b>
+          <span class="bulbs"><i></i><i></i><i></i><i></i></span>
         </div>
         <div class="t-grid" role="img" aria-label="Билет № 21: песни Лучший город Земли, Вперёд, Россия!, Moscow Never Sleeps, Часики, Город поёт, 31-я весна, Новый год, Знаешь ли ты, Апельсиновая песня, Happy New Year, Маршрутка, Мой ненаглядный, Пять минут, Районы-кварталы, Umbrella">
           <div class="t-cell">Лучший город Земли</div>
@@ -934,10 +1060,10 @@ body{
       <article class="ticket" data-ticket="22" data-songs="Апельсиновая песня|Снег идёт|Матушка|Останусь|Лететь|Л.М.Л.|А на море белый песок|Люби меня, люби|Беспечный ангел|Разговор со счастьем|Кукла колдуна|Ла-ла-ла|Три белых коня|Оранжевое солнце|Дива">
         <div class="t-head">
           <div class="brand">
-            <span class="brand-mark" aria-hidden="true">♪</span>
+            <span class="brand-mark" aria-hidden="true">❄</span>
             <div>
               <b>МУЗЫКАЛЬНОЕ ЛОТО</b>
-              <small>Своя игра · 47 песен</small>
+              <small>Новогодний выпуск · 47 песен</small>
             </div>
           </div>
           <div class="ticket-no"><span>БИЛЕТ</span><b>№ 22</b></div>
@@ -945,6 +1071,11 @@ body{
         <div class="t-fields">
           <label><span>Команда</span><i></i></label>
           <label><span>Фамилия, имя всех участников</span><i></i></label>
+        </div>
+        <div class="winter-band" aria-hidden="true">
+          <span class="bulbs"><i></i><i></i><i></i><i></i></span>
+          <b>С НОВЫМ ГОДОМ!</b>
+          <span class="bulbs"><i></i><i></i><i></i><i></i></span>
         </div>
         <div class="t-grid" role="img" aria-label="Билет № 22: песни Апельсиновая песня, Снег идёт, Матушка, Останусь, Лететь, Л.М.Л., А на море белый песок, Люби меня, люби, Беспечный ангел, Разговор со счастьем, Кукла колдуна, Ла-ла-ла, Три белых коня, Оранжевое солнце, Дива">
           <div class="t-cell">Апельсиновая песня</div>
@@ -970,10 +1101,10 @@ body{
       <article class="ticket" data-ticket="23" data-songs="Хоп хей лала лей|Оранжевое солнце|РОССИЯ-МАМА|Мой ненаглядный|Ночь|Районы-кварталы|Снег идёт|Три полоски|Тулула|Часики|Батарейка|Ты не верь слезам|Happy New Year|Девушки как звёзды|Пять минут">
         <div class="t-head">
           <div class="brand">
-            <span class="brand-mark" aria-hidden="true">♪</span>
+            <span class="brand-mark" aria-hidden="true">❄</span>
             <div>
               <b>МУЗЫКАЛЬНОЕ ЛОТО</b>
-              <small>Своя игра · 47 песен</small>
+              <small>Новогодний выпуск · 47 песен</small>
             </div>
           </div>
           <div class="ticket-no"><span>БИЛЕТ</span><b>№ 23</b></div>
@@ -981,6 +1112,11 @@ body{
         <div class="t-fields">
           <label><span>Команда</span><i></i></label>
           <label><span>Фамилия, имя всех участников</span><i></i></label>
+        </div>
+        <div class="winter-band" aria-hidden="true">
+          <span class="bulbs"><i></i><i></i><i></i><i></i></span>
+          <b>С НОВЫМ ГОДОМ!</b>
+          <span class="bulbs"><i></i><i></i><i></i><i></i></span>
         </div>
         <div class="t-grid" role="img" aria-label="Билет № 23: песни Хоп хей лала лей, Оранжевое солнце, РОССИЯ-МАМА, Мой ненаглядный, Ночь, Районы-кварталы, Снег идёт, Три полоски, Тулула, Часики, Батарейка, Ты не верь слезам, Happy New Year, Девушки как звёзды, Пять минут">
           <div class="t-cell">Хоп хей лала лей</div>
@@ -1004,10 +1140,10 @@ body{
       <article class="ticket" data-ticket="24" data-songs="Батарейка|Umbrella|Вперёд, Россия!|Знаешь ли ты|А на море белый песок|Дива|Сказочная тайга|Новогодняя|Выхода нет|Кукла колдуна|Люби меня, люби|Роман|Расскажи, Снегурочка, где была?|За тебя, Родина-мать|Новый год">
         <div class="t-head">
           <div class="brand">
-            <span class="brand-mark" aria-hidden="true">♪</span>
+            <span class="brand-mark" aria-hidden="true">❄</span>
             <div>
               <b>МУЗЫКАЛЬНОЕ ЛОТО</b>
-              <small>Своя игра · 47 песен</small>
+              <small>Новогодний выпуск · 47 песен</small>
             </div>
           </div>
           <div class="ticket-no"><span>БИЛЕТ</span><b>№ 24</b></div>
@@ -1015,6 +1151,11 @@ body{
         <div class="t-fields">
           <label><span>Команда</span><i></i></label>
           <label><span>Фамилия, имя всех участников</span><i></i></label>
+        </div>
+        <div class="winter-band" aria-hidden="true">
+          <span class="bulbs"><i></i><i></i><i></i><i></i></span>
+          <b>С НОВЫМ ГОДОМ!</b>
+          <span class="bulbs"><i></i><i></i><i></i><i></i></span>
         </div>
         <div class="t-grid" role="img" aria-label="Билет № 24: песни Батарейка, Umbrella, Вперёд, Россия!, Знаешь ли ты, А на море белый песок, Дива, Сказочная тайга, Новогодняя, Выхода нет, Кукла колдуна, Люби меня, люби, Роман, Расскажи, Снегурочка, где была?, За тебя, Родина-мать, Новый год">
           <div class="t-cell">Батарейка</div>
@@ -1040,10 +1181,10 @@ body{
       <article class="ticket" data-ticket="25" data-songs="Ясный мой свет|А на море белый песок|Девушки как звёзды|Кабы не было зимы|Звенит январская вьюга|Ла-ла-ла|Разговор со счастьем|Вперёд, Россия!|Маршрутка|Реальная жизнь|Хоп хей лала лей|Останусь|Беспечный ангел|Лучший город Земли|Moscow Never Sleeps">
         <div class="t-head">
           <div class="brand">
-            <span class="brand-mark" aria-hidden="true">♪</span>
+            <span class="brand-mark" aria-hidden="true">❄</span>
             <div>
               <b>МУЗЫКАЛЬНОЕ ЛОТО</b>
-              <small>Своя игра · 47 песен</small>
+              <small>Новогодний выпуск · 47 песен</small>
             </div>
           </div>
           <div class="ticket-no"><span>БИЛЕТ</span><b>№ 25</b></div>
@@ -1051,6 +1192,11 @@ body{
         <div class="t-fields">
           <label><span>Команда</span><i></i></label>
           <label><span>Фамилия, имя всех участников</span><i></i></label>
+        </div>
+        <div class="winter-band" aria-hidden="true">
+          <span class="bulbs"><i></i><i></i><i></i><i></i></span>
+          <b>С НОВЫМ ГОДОМ!</b>
+          <span class="bulbs"><i></i><i></i><i></i><i></i></span>
         </div>
         <div class="t-grid" role="img" aria-label="Билет № 25: песни Ясный мой свет, А на море белый песок, Девушки как звёзды, Кабы не было зимы, Звенит январская вьюга, Ла-ла-ла, Разговор со счастьем, Вперёд, Россия!, Маршрутка, Реальная жизнь, Хоп хей лала лей, Останусь, Беспечный ангел, Лучший город Земли, Moscow Never Sleeps">
           <div class="t-cell">Ясный мой свет</div>
@@ -1074,10 +1220,10 @@ body{
       <article class="ticket" data-ticket="26" data-songs="31-я весна|Районы-кварталы|Матушка|Выхода нет|Новый год|Ты не верь слезам|Лететь|Батарейка|Л.М.Л.|Расскажи, Снегурочка, где была?|Moscow Never Sleeps|Роман|Снег идёт|Девушки как звёзды|Город поёт">
         <div class="t-head">
           <div class="brand">
-            <span class="brand-mark" aria-hidden="true">♪</span>
+            <span class="brand-mark" aria-hidden="true">❄</span>
             <div>
               <b>МУЗЫКАЛЬНОЕ ЛОТО</b>
-              <small>Своя игра · 47 песен</small>
+              <small>Новогодний выпуск · 47 песен</small>
             </div>
           </div>
           <div class="ticket-no"><span>БИЛЕТ</span><b>№ 26</b></div>
@@ -1085,6 +1231,11 @@ body{
         <div class="t-fields">
           <label><span>Команда</span><i></i></label>
           <label><span>Фамилия, имя всех участников</span><i></i></label>
+        </div>
+        <div class="winter-band" aria-hidden="true">
+          <span class="bulbs"><i></i><i></i><i></i><i></i></span>
+          <b>С НОВЫМ ГОДОМ!</b>
+          <span class="bulbs"><i></i><i></i><i></i><i></i></span>
         </div>
         <div class="t-grid" role="img" aria-label="Билет № 26: песни 31-я весна, Районы-кварталы, Матушка, Выхода нет, Новый год, Ты не верь слезам, Лететь, Батарейка, Л.М.Л., Расскажи, Снегурочка, где была?, Moscow Never Sleeps, Роман, Снег идёт, Девушки как звёзды, Город поёт">
           <div class="t-cell">31-я весна</div>
@@ -1110,10 +1261,10 @@ body{
       <article class="ticket" data-ticket="27" data-songs="Кабы не было зимы|Happy New Year|Апельсиновая песня|Мой ненаглядный|Три полоски|РОССИЯ-МАМА|Ночь|31-я весна|Тулула|Маршрутка|Дива|Ясный мой свет|Ты не верь слезам|Лучший город Земли|Разговор со счастьем">
         <div class="t-head">
           <div class="brand">
-            <span class="brand-mark" aria-hidden="true">♪</span>
+            <span class="brand-mark" aria-hidden="true">❄</span>
             <div>
               <b>МУЗЫКАЛЬНОЕ ЛОТО</b>
-              <small>Своя игра · 47 песен</small>
+              <small>Новогодний выпуск · 47 песен</small>
             </div>
           </div>
           <div class="ticket-no"><span>БИЛЕТ</span><b>№ 27</b></div>
@@ -1121,6 +1272,11 @@ body{
         <div class="t-fields">
           <label><span>Команда</span><i></i></label>
           <label><span>Фамилия, имя всех участников</span><i></i></label>
+        </div>
+        <div class="winter-band" aria-hidden="true">
+          <span class="bulbs"><i></i><i></i><i></i><i></i></span>
+          <b>С НОВЫМ ГОДОМ!</b>
+          <span class="bulbs"><i></i><i></i><i></i><i></i></span>
         </div>
         <div class="t-grid" role="img" aria-label="Билет № 27: песни Кабы не было зимы, Happy New Year, Апельсиновая песня, Мой ненаглядный, Три полоски, РОССИЯ-МАМА, Ночь, 31-я весна, Тулула, Маршрутка, Дива, Ясный мой свет, Ты не верь слезам, Лучший город Земли, Разговор со счастьем">
           <div class="t-cell">Кабы не было зимы</div>
@@ -1144,10 +1300,10 @@ body{
       <article class="ticket" data-ticket="28" data-songs="Город поёт|За тебя, Родина-мать|Сказочная тайга|Беспечный ангел|Часики|Хоп хей лала лей|Три белых коня|Umbrella|Реальная жизнь|Новогодняя|Пять минут|Moscow Never Sleeps|Л.М.Л.|Оранжевое солнце|Звенит январская вьюга">
         <div class="t-head">
           <div class="brand">
-            <span class="brand-mark" aria-hidden="true">♪</span>
+            <span class="brand-mark" aria-hidden="true">❄</span>
             <div>
               <b>МУЗЫКАЛЬНОЕ ЛОТО</b>
-              <small>Своя игра · 47 песен</small>
+              <small>Новогодний выпуск · 47 песен</small>
             </div>
           </div>
           <div class="ticket-no"><span>БИЛЕТ</span><b>№ 28</b></div>
@@ -1155,6 +1311,11 @@ body{
         <div class="t-fields">
           <label><span>Команда</span><i></i></label>
           <label><span>Фамилия, имя всех участников</span><i></i></label>
+        </div>
+        <div class="winter-band" aria-hidden="true">
+          <span class="bulbs"><i></i><i></i><i></i><i></i></span>
+          <b>С НОВЫМ ГОДОМ!</b>
+          <span class="bulbs"><i></i><i></i><i></i><i></i></span>
         </div>
         <div class="t-grid" role="img" aria-label="Билет № 28: песни Город поёт, За тебя, Родина-мать, Сказочная тайга, Беспечный ангел, Часики, Хоп хей лала лей, Три белых коня, Umbrella, Реальная жизнь, Новогодняя, Пять минут, Moscow Never Sleeps, Л.М.Л., Оранжевое солнце, Звенит январская вьюга">
           <div class="t-cell">Город поёт</div>
@@ -1180,10 +1341,10 @@ body{
       <article class="ticket" data-ticket="29" data-songs="Оранжевое солнце|Новый год|Маршрутка|Ночь|Знаешь ли ты|Апельсиновая песня|Матушка|Звенит январская вьюга|Кукла колдуна|Снег идёт|Ла-ла-ла|Вперёд, Россия!|Люби меня, люби|Батарейка|Останусь">
         <div class="t-head">
           <div class="brand">
-            <span class="brand-mark" aria-hidden="true">♪</span>
+            <span class="brand-mark" aria-hidden="true">❄</span>
             <div>
               <b>МУЗЫКАЛЬНОЕ ЛОТО</b>
-              <small>Своя игра · 47 песен</small>
+              <small>Новогодний выпуск · 47 песен</small>
             </div>
           </div>
           <div class="ticket-no"><span>БИЛЕТ</span><b>№ 29</b></div>
@@ -1191,6 +1352,11 @@ body{
         <div class="t-fields">
           <label><span>Команда</span><i></i></label>
           <label><span>Фамилия, имя всех участников</span><i></i></label>
+        </div>
+        <div class="winter-band" aria-hidden="true">
+          <span class="bulbs"><i></i><i></i><i></i><i></i></span>
+          <b>С НОВЫМ ГОДОМ!</b>
+          <span class="bulbs"><i></i><i></i><i></i><i></i></span>
         </div>
         <div class="t-grid" role="img" aria-label="Билет № 29: песни Оранжевое солнце, Новый год, Маршрутка, Ночь, Знаешь ли ты, Апельсиновая песня, Матушка, Звенит январская вьюга, Кукла колдуна, Снег идёт, Ла-ла-ла, Вперёд, Россия!, Люби меня, люби, Батарейка, Останусь">
           <div class="t-cell">Оранжевое солнце</div>
@@ -1214,10 +1380,10 @@ body{
       <article class="ticket" data-ticket="30" data-songs="Разговор со счастьем|А на море белый песок|Лучший город Земли|Город поёт|Кукла колдуна|Пять минут|Umbrella|Люби меня, люби|Лететь|Расскажи, Снегурочка, где была?|Ла-ла-ла|Останусь|Реальная жизнь|Дива|За тебя, Родина-мать">
         <div class="t-head">
           <div class="brand">
-            <span class="brand-mark" aria-hidden="true">♪</span>
+            <span class="brand-mark" aria-hidden="true">❄</span>
             <div>
               <b>МУЗЫКАЛЬНОЕ ЛОТО</b>
-              <small>Своя игра · 47 песен</small>
+              <small>Новогодний выпуск · 47 песен</small>
             </div>
           </div>
           <div class="ticket-no"><span>БИЛЕТ</span><b>№ 30</b></div>
@@ -1225,6 +1391,11 @@ body{
         <div class="t-fields">
           <label><span>Команда</span><i></i></label>
           <label><span>Фамилия, имя всех участников</span><i></i></label>
+        </div>
+        <div class="winter-band" aria-hidden="true">
+          <span class="bulbs"><i></i><i></i><i></i><i></i></span>
+          <b>С НОВЫМ ГОДОМ!</b>
+          <span class="bulbs"><i></i><i></i><i></i><i></i></span>
         </div>
         <div class="t-grid" role="img" aria-label="Билет № 30: песни Разговор со счастьем, А на море белый песок, Лучший город Земли, Город поёт, Кукла колдуна, Пять минут, Umbrella, Люби меня, люби, Лететь, Расскажи, Снегурочка, где была?, Ла-ла-ла, Останусь, Реальная жизнь, Дива, За тебя, Родина-мать">
           <div class="t-cell">Разговор со счастьем</div>
@@ -1250,10 +1421,10 @@ body{
       <article class="ticket" data-ticket="31" data-songs="Районы-кварталы|Беспечный ангел|Ясный мой свет|Три белых коня|Выхода нет|Сказочная тайга|Moscow Never Sleeps|Л.М.Л.|РОССИЯ-МАМА|Девушки как звёзды|Новогодняя|31-я весна|Роман|Знаешь ли ты|Happy New Year">
         <div class="t-head">
           <div class="brand">
-            <span class="brand-mark" aria-hidden="true">♪</span>
+            <span class="brand-mark" aria-hidden="true">❄</span>
             <div>
               <b>МУЗЫКАЛЬНОЕ ЛОТО</b>
-              <small>Своя игра · 47 песен</small>
+              <small>Новогодний выпуск · 47 песен</small>
             </div>
           </div>
           <div class="ticket-no"><span>БИЛЕТ</span><b>№ 31</b></div>
@@ -1261,6 +1432,11 @@ body{
         <div class="t-fields">
           <label><span>Команда</span><i></i></label>
           <label><span>Фамилия, имя всех участников</span><i></i></label>
+        </div>
+        <div class="winter-band" aria-hidden="true">
+          <span class="bulbs"><i></i><i></i><i></i><i></i></span>
+          <b>С НОВЫМ ГОДОМ!</b>
+          <span class="bulbs"><i></i><i></i><i></i><i></i></span>
         </div>
         <div class="t-grid" role="img" aria-label="Билет № 31: песни Районы-кварталы, Беспечный ангел, Ясный мой свет, Три белых коня, Выхода нет, Сказочная тайга, Moscow Never Sleeps, Л.М.Л., РОССИЯ-МАМА, Девушки как звёзды, Новогодняя, 31-я весна, Роман, Знаешь ли ты, Happy New Year">
           <div class="t-cell">Районы-кварталы</div>
@@ -1284,10 +1460,10 @@ body{
       <article class="ticket" data-ticket="32" data-songs="Апельсиновая песня|Ты не верь слезам|Оранжевое солнце|Снег идёт|Хоп хей лала лей|Выхода нет|Три полоски|Тулула|Кабы не было зимы|Часики|Мой ненаглядный|За тебя, Родина-мать|31-я весна|Маршрутка|Три белых коня">
         <div class="t-head">
           <div class="brand">
-            <span class="brand-mark" aria-hidden="true">♪</span>
+            <span class="brand-mark" aria-hidden="true">❄</span>
             <div>
               <b>МУЗЫКАЛЬНОЕ ЛОТО</b>
-              <small>Своя игра · 47 песен</small>
+              <small>Новогодний выпуск · 47 песен</small>
             </div>
           </div>
           <div class="ticket-no"><span>БИЛЕТ</span><b>№ 32</b></div>
@@ -1295,6 +1471,11 @@ body{
         <div class="t-fields">
           <label><span>Команда</span><i></i></label>
           <label><span>Фамилия, имя всех участников</span><i></i></label>
+        </div>
+        <div class="winter-band" aria-hidden="true">
+          <span class="bulbs"><i></i><i></i><i></i><i></i></span>
+          <b>С НОВЫМ ГОДОМ!</b>
+          <span class="bulbs"><i></i><i></i><i></i><i></i></span>
         </div>
         <div class="t-grid" role="img" aria-label="Билет № 32: песни Апельсиновая песня, Ты не верь слезам, Оранжевое солнце, Снег идёт, Хоп хей лала лей, Выхода нет, Три полоски, Тулула, Кабы не было зимы, Часики, Мой ненаглядный, За тебя, Родина-мать, 31-я весна, Маршрутка, Три белых коня">
           <div class="t-cell">Апельсиновая песня</div>
@@ -1320,10 +1501,10 @@ body{
       <article class="ticket" data-ticket="33" data-songs="Районы-кварталы|Вперёд, Россия!|Happy New Year|Мой ненаглядный|Новогодняя|А на море белый песок|Ясный мой свет|Матушка|Роман|Город поёт|Девушки как звёзды|Часики|Батарейка|Umbrella|Кабы не было зимы">
         <div class="t-head">
           <div class="brand">
-            <span class="brand-mark" aria-hidden="true">♪</span>
+            <span class="brand-mark" aria-hidden="true">❄</span>
             <div>
               <b>МУЗЫКАЛЬНОЕ ЛОТО</b>
-              <small>Своя игра · 47 песен</small>
+              <small>Новогодний выпуск · 47 песен</small>
             </div>
           </div>
           <div class="ticket-no"><span>БИЛЕТ</span><b>№ 33</b></div>
@@ -1331,6 +1512,11 @@ body{
         <div class="t-fields">
           <label><span>Команда</span><i></i></label>
           <label><span>Фамилия, имя всех участников</span><i></i></label>
+        </div>
+        <div class="winter-band" aria-hidden="true">
+          <span class="bulbs"><i></i><i></i><i></i><i></i></span>
+          <b>С НОВЫМ ГОДОМ!</b>
+          <span class="bulbs"><i></i><i></i><i></i><i></i></span>
         </div>
         <div class="t-grid" role="img" aria-label="Билет № 33: песни Районы-кварталы, Вперёд, Россия!, Happy New Year, Мой ненаглядный, Новогодняя, А на море белый песок, Ясный мой свет, Матушка, Роман, Город поёт, Девушки как звёзды, Часики, Батарейка, Umbrella, Кабы не было зимы">
           <div class="t-cell">Районы-кварталы</div>
@@ -1354,10 +1540,10 @@ body{
       <article class="ticket" data-ticket="34" data-songs="Люби меня, люби|Звенит январская вьюга|Кукла колдуна|Сказочная тайга|Реальная жизнь|Расскажи, Снегурочка, где была?|Тулула|Лететь|Ла-ла-ла|Umbrella|Ты не верь слезам|Moscow Never Sleeps|РОССИЯ-МАМА|Разговор со счастьем|Ночь">
         <div class="t-head">
           <div class="brand">
-            <span class="brand-mark" aria-hidden="true">♪</span>
+            <span class="brand-mark" aria-hidden="true">❄</span>
             <div>
               <b>МУЗЫКАЛЬНОЕ ЛОТО</b>
-              <small>Своя игра · 47 песен</small>
+              <small>Новогодний выпуск · 47 песен</small>
             </div>
           </div>
           <div class="ticket-no"><span>БИЛЕТ</span><b>№ 34</b></div>
@@ -1365,6 +1551,11 @@ body{
         <div class="t-fields">
           <label><span>Команда</span><i></i></label>
           <label><span>Фамилия, имя всех участников</span><i></i></label>
+        </div>
+        <div class="winter-band" aria-hidden="true">
+          <span class="bulbs"><i></i><i></i><i></i><i></i></span>
+          <b>С НОВЫМ ГОДОМ!</b>
+          <span class="bulbs"><i></i><i></i><i></i><i></i></span>
         </div>
         <div class="t-grid" role="img" aria-label="Билет № 34: песни Люби меня, люби, Звенит январская вьюга, Кукла колдуна, Сказочная тайга, Реальная жизнь, Расскажи, Снегурочка, где была?, Тулула, Лететь, Ла-ла-ла, Umbrella, Ты не верь слезам, Moscow Never Sleeps, РОССИЯ-МАМА, Разговор со счастьем, Ночь">
           <div class="t-cell">Люби меня, люби</div>
@@ -1390,10 +1581,10 @@ body{
       <article class="ticket" data-ticket="35" data-songs="Ла-ла-ла|Останусь|Дива|Л.М.Л.|Знаешь ли ты|Беспечный ангел|Расскажи, Снегурочка, где была?|Ночь|Пять минут|Районы-кварталы|Новый год|Ясный мой свет|Лететь|Лучший город Земли|Три полоски">
         <div class="t-head">
           <div class="brand">
-            <span class="brand-mark" aria-hidden="true">♪</span>
+            <span class="brand-mark" aria-hidden="true">❄</span>
             <div>
               <b>МУЗЫКАЛЬНОЕ ЛОТО</b>
-              <small>Своя игра · 47 песен</small>
+              <small>Новогодний выпуск · 47 песен</small>
             </div>
           </div>
           <div class="ticket-no"><span>БИЛЕТ</span><b>№ 35</b></div>
@@ -1401,6 +1592,11 @@ body{
         <div class="t-fields">
           <label><span>Команда</span><i></i></label>
           <label><span>Фамилия, имя всех участников</span><i></i></label>
+        </div>
+        <div class="winter-band" aria-hidden="true">
+          <span class="bulbs"><i></i><i></i><i></i><i></i></span>
+          <b>С НОВЫМ ГОДОМ!</b>
+          <span class="bulbs"><i></i><i></i><i></i><i></i></span>
         </div>
         <div class="t-grid" role="img" aria-label="Билет № 35: песни Ла-ла-ла, Останусь, Дива, Л.М.Л., Знаешь ли ты, Беспечный ангел, Расскажи, Снегурочка, где была?, Ночь, Пять минут, Районы-кварталы, Новый год, Ясный мой свет, Лететь, Лучший город Земли, Три полоски">
           <div class="t-cell">Ла-ла-ла</div>
