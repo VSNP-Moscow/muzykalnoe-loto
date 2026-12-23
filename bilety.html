@@ -155,17 +155,28 @@ body{
   background:#fff;
 }
 .t-cell{
-  min-width:0; min-height:0; display:flex; align-items:center; justify-content:center;
-  padding:1.1mm 1.8mm; text-align:center;
+  min-width:0; min-height:0; display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  padding:.8mm 1.4mm; text-align:center;
   background:var(--paper); color:var(--ink);
   border-right:0.3mm solid var(--line); border-bottom:0.3mm solid var(--line);
-  font-weight:700; font-size:12.2pt; line-height:1.14; letter-spacing:-.005em;
-  overflow-wrap:break-word; hyphens:auto;
+  overflow-wrap:break-word; hyphens:manual;
 }
 .t-cell:nth-child(3n){border-right:0}
 .t-cell:nth-child(n+13){border-bottom:0}
-.t-cell.long{font-size:10.9pt; line-height:1.13}
-.t-cell.xlong{font-size:10.1pt; line-height:1.12}
+.t-title{
+  display:block; max-width:100%;
+  font-weight:800; font-size:11.2pt; line-height:1.12;
+  letter-spacing:-.005em;
+}
+.t-artist{
+  display:block; max-width:100%; margin-top:.4mm;
+  color:#3e5c4d; font-weight:600; font-size:7.4pt; line-height:1.13;
+}
+.t-title.long{font-size:9.8pt; line-height:1.1}
+.t-title.xlong{font-size:8.9pt; line-height:1.1}
+.t-artist.long{font-size:6.9pt; line-height:1.12}
+.t-artist.xlong{font-size:6.25pt; line-height:1.12}
 
 /* ---------- линия разреза ---------- */
 .cutline{
@@ -196,14 +207,14 @@ body{
 <body>
 <header class="topbar screen-only">
   <div class="tb-title">
-    <div class="eyebrow">Музыкальное лото · Своя игра · 47 песен</div>
+    <div class="eyebrow">Музыкальное лото · Своя игра</div>
     <h1>Билеты для лото — 35 шт.</h1>
     <p>Печать на A4 · 17 листов по 2 билета + 1 лист с одним билетом · всего 18 листов</p>
   </div>
   <div class="tb-actions">
     <span class="pill">35 билетов</span>
     <span class="pill">18 листов A4</span>
-    <span class="pill">15 песен в билете</span>
+    <span class="pill">15 песен с исполнителями</span>
     <button class="print-btn" type="button" onclick="window.print()">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7" rx="1"/></svg>
       Печать
@@ -212,19 +223,19 @@ body{
 </header>
 
 <div class="print-hint screen-only">
-  В каждом билете — <b>15 названий песен</b> (все клетки заполнены, без пропусков). Ведущий включает песню — команды зачёркивают её название; побеждает команда, первой зачеркнувшая все 15 песен.<br>
+  В каждом билете — <b>15 песен с исполнителями</b> (все клетки заполнены, без пропусков). Ведущий включает песню — команды зачёркивают её название и исполнителя; побеждает команда, первой зачеркнувшая все 15 песен.<br>
   Печать: <b>A4</b>, книжная, масштаб <b>100%</b>, поля <b>8 мм</b>. На одной стороне — <b>18 листов</b> (17 листов по 2 билета + последний лист с билетом № 35). «Фоновая графика» — по желанию.
 </div>
 
 <main class="sheets">
     <section class="sheet" aria-label="Лист 1 из 18">
-      <article class="ticket" data-ticket="1" data-songs="Люби меня, люби|Ночь|Звенит январская вьюга|Лучший город Земли|Л.М.Л.|Разговор со счастьем|Знаешь ли ты|Снег идёт|За тебя, Родина-мать|Батарейка|Кукла колдуна|Happy New Year|Umbrella|Moscow Never Sleeps|Останусь">
+      <article class="ticket" data-ticket="1" data-songs="Люби меня, люби|Ночь|Звенит январская вьюга|Лучший город Земли|Л.М.Л.|Разговор со счастьем|Знаешь ли ты|Снег идёт|За тебя, Родина-мать|Батарейка|Кукла колдуна|Happy New Year|Umbrella|Moscow Never Sleeps|Останусь" data-artists="Отпетые мошенники|Андрей Губин|Нина Бродская (из к/ф «Иван Васильевич меняет профессию»)|Муслим Магомаев|ВИА Гра|Валерий Золотухин|МакSим|Глюкоза|Любэ|Жуки|Король и Шут|ABBA|Rihanna feat. Jay-Z|DJ Smash|Город 312">
         <div class="t-head">
           <div class="brand">
             <span class="brand-mark" aria-hidden="true">❄</span>
             <div>
               <b>МУЗЫКАЛЬНОЕ ЛОТО</b>
-              <small>Новогодний выпуск · 47 песен</small>
+              <small>Новогодний выпуск</small>
             </div>
           </div>
           <div class="ticket-no"><span>БИЛЕТ</span><b>№ 01</b></div>
@@ -238,32 +249,32 @@ body{
           <b>С НОВЫМ ГОДОМ!</b>
           <span class="bulbs"><i></i><i></i><i></i><i></i></span>
         </div>
-        <div class="t-grid" role="img" aria-label="Билет № 1: песни Люби меня, люби, Ночь, Звенит январская вьюга, Лучший город Земли, Л.М.Л., Разговор со счастьем, Знаешь ли ты, Снег идёт, За тебя, Родина-мать, Батарейка, Кукла колдуна, Happy New Year, Umbrella, Moscow Never Sleeps, Останусь">
-          <div class="t-cell">Люби меня, люби</div>
-          <div class="t-cell">Ночь</div>
-          <div class="t-cell long">Звенит январская вьюга</div>
-          <div class="t-cell">Лучший город Земли</div>
-          <div class="t-cell">Л.М.Л.</div>
-          <div class="t-cell">Разговор со счастьем</div>
-          <div class="t-cell">Знаешь ли ты</div>
-          <div class="t-cell">Снег идёт</div>
-          <div class="t-cell">За тебя, Родина-мать</div>
-          <div class="t-cell">Батарейка</div>
-          <div class="t-cell">Кукла колдуна</div>
-          <div class="t-cell">Happy New Year</div>
-          <div class="t-cell">Umbrella</div>
-          <div class="t-cell">Moscow Never Sleeps</div>
-          <div class="t-cell">Останусь</div>
+        <div class="t-grid" role="img" aria-label="Билет № 1: Люби меня, люби — Отпетые мошенники; Ночь — Андрей Губин; Звенит январская вьюга — Нина Бродская (из к/ф «Иван Васильевич меняет профессию»); Лучший город Земли — Муслим Магомаев; Л.М.Л. — ВИА Гра; Разговор со счастьем — Валерий Золотухин; Знаешь ли ты — МакSим; Снег идёт — Глюкоза; За тебя, Родина-мать — Любэ; Батарейка — Жуки; Кукла колдуна — Король и Шут; Happy New Year — ABBA; Umbrella — Rihanna feat. Jay-Z; Moscow Never Sleeps — DJ Smash; Останусь — Город 312">
+          <div class="t-cell"><span class="t-title">Люби меня, люби</span><span class="t-artist">Отпетые мошенники</span></div>
+          <div class="t-cell"><span class="t-title">Ночь</span><span class="t-artist">Андрей Губин</span></div>
+          <div class="t-cell"><span class="t-title long">Звенит январская вьюга</span><span class="t-artist xlong">Нина Бродская (из к/ф «Иван Васильевич меняет профессию»)</span></div>
+          <div class="t-cell"><span class="t-title">Лучший город Земли</span><span class="t-artist">Муслим Магомаев</span></div>
+          <div class="t-cell"><span class="t-title">Л.М.Л.</span><span class="t-artist">ВИА Гра</span></div>
+          <div class="t-cell"><span class="t-title">Разговор со счастьем</span><span class="t-artist">Валерий Золотухин</span></div>
+          <div class="t-cell"><span class="t-title">Знаешь ли ты</span><span class="t-artist">МакSим</span></div>
+          <div class="t-cell"><span class="t-title">Снег идёт</span><span class="t-artist">Глюкоза</span></div>
+          <div class="t-cell"><span class="t-title">За тебя, Родина-мать</span><span class="t-artist">Любэ</span></div>
+          <div class="t-cell"><span class="t-title">Батарейка</span><span class="t-artist">Жуки</span></div>
+          <div class="t-cell"><span class="t-title">Кукла колдуна</span><span class="t-artist">Король и Шут</span></div>
+          <div class="t-cell"><span class="t-title">Happy New Year</span><span class="t-artist">ABBA</span></div>
+          <div class="t-cell"><span class="t-title">Umbrella</span><span class="t-artist">Rihanna feat. Jay-Z</span></div>
+          <div class="t-cell"><span class="t-title">Moscow Never Sleeps</span><span class="t-artist">DJ Smash</span></div>
+          <div class="t-cell"><span class="t-title">Останусь</span><span class="t-artist">Город 312</span></div>
         </div>
       </article>
       <div class="cutline" aria-hidden="true"><span>линия разреза</span></div>
-      <article class="ticket" data-ticket="2" data-songs="Город поёт|Ты не верь слезам|Сказочная тайга|Матушка|Реальная жизнь|Кабы не было зимы|Ясный мой свет|Новогодняя|А на море белый песок|Беспечный ангел|Часики|Лететь|Выхода нет|Расскажи, Снегурочка, где была?|Три белых коня">
+      <article class="ticket" data-ticket="2" data-songs="Город поёт|Ты не верь слезам|Сказочная тайга|Матушка|Реальная жизнь|Кабы не было зимы|Ясный мой свет|Новогодняя|А на море белый песок|Беспечный ангел|Часики|Лететь|Выхода нет|Расскажи, Снегурочка, где была?|Три белых коня" data-artists="The Hatters|Шура|Агата Кристи|Татьяна Куртукова|Вера Брежнева|Валентина Толкунова (из м/ф «Зима в Простоквашино»)|Татьяна Буланова|Дискотека Авария|Жанна Фриске|Ария|Валерия|А-Мега|Сплин|Клара Румянова и Анатолий Папанов (из м/ф «Ну, погоди!»)|Лариса Долина">
         <div class="t-head">
           <div class="brand">
             <span class="brand-mark" aria-hidden="true">❄</span>
             <div>
               <b>МУЗЫКАЛЬНОЕ ЛОТО</b>
-              <small>Новогодний выпуск · 47 песен</small>
+              <small>Новогодний выпуск</small>
             </div>
           </div>
           <div class="ticket-no"><span>БИЛЕТ</span><b>№ 02</b></div>
@@ -277,34 +288,34 @@ body{
           <b>С НОВЫМ ГОДОМ!</b>
           <span class="bulbs"><i></i><i></i><i></i><i></i></span>
         </div>
-        <div class="t-grid" role="img" aria-label="Билет № 2: песни Город поёт, Ты не верь слезам, Сказочная тайга, Матушка, Реальная жизнь, Кабы не было зимы, Ясный мой свет, Новогодняя, А на море белый песок, Беспечный ангел, Часики, Лететь, Выхода нет, Расскажи, Снегурочка, где была?, Три белых коня">
-          <div class="t-cell">Город поёт</div>
-          <div class="t-cell">Ты не верь слезам</div>
-          <div class="t-cell">Сказочная тайга</div>
-          <div class="t-cell">Матушка</div>
-          <div class="t-cell">Реальная жизнь</div>
-          <div class="t-cell">Кабы не было зимы</div>
-          <div class="t-cell">Ясный мой свет</div>
-          <div class="t-cell">Новогодняя</div>
-          <div class="t-cell long">А на море белый песок</div>
-          <div class="t-cell">Беспечный ангел</div>
-          <div class="t-cell">Часики</div>
-          <div class="t-cell">Лететь</div>
-          <div class="t-cell">Выхода нет</div>
-          <div class="t-cell xlong">Расскажи, Снегурочка, где была?</div>
-          <div class="t-cell">Три белых коня</div>
+        <div class="t-grid" role="img" aria-label="Билет № 2: Город поёт — The Hatters; Ты не верь слезам — Шура; Сказочная тайга — Агата Кристи; Матушка — Татьяна Куртукова; Реальная жизнь — Вера Брежнева; Кабы не было зимы — Валентина Толкунова (из м/ф «Зима в Простоквашино»); Ясный мой свет — Татьяна Буланова; Новогодняя — Дискотека Авария; А на море белый песок — Жанна Фриске; Беспечный ангел — Ария; Часики — Валерия; Лететь — А-Мега; Выхода нет — Сплин; Расскажи, Снегурочка, где была? — Клара Румянова и Анатолий Папанов (из м/ф «Ну, погоди!»); Три белых коня — Лариса Долина">
+          <div class="t-cell"><span class="t-title">Город поёт</span><span class="t-artist">The Hatters</span></div>
+          <div class="t-cell"><span class="t-title">Ты не верь слезам</span><span class="t-artist">Шура</span></div>
+          <div class="t-cell"><span class="t-title">Сказочная тайга</span><span class="t-artist">Агата Кристи</span></div>
+          <div class="t-cell"><span class="t-title">Матушка</span><span class="t-artist">Татьяна Куртукова</span></div>
+          <div class="t-cell"><span class="t-title">Реальная жизнь</span><span class="t-artist">Вера Брежнева</span></div>
+          <div class="t-cell"><span class="t-title">Кабы не было зимы</span><span class="t-artist xlong">Валентина Толкунова (из м/ф «Зима в Простоквашино»)</span></div>
+          <div class="t-cell"><span class="t-title">Ясный мой свет</span><span class="t-artist">Татьяна Буланова</span></div>
+          <div class="t-cell"><span class="t-title">Новогодняя</span><span class="t-artist">Дискотека Авария</span></div>
+          <div class="t-cell"><span class="t-title long">А на море белый песок</span><span class="t-artist">Жанна Фриске</span></div>
+          <div class="t-cell"><span class="t-title">Беспечный ангел</span><span class="t-artist">Ария</span></div>
+          <div class="t-cell"><span class="t-title">Часики</span><span class="t-artist">Валерия</span></div>
+          <div class="t-cell"><span class="t-title">Лететь</span><span class="t-artist">А-Мега</span></div>
+          <div class="t-cell"><span class="t-title">Выхода нет</span><span class="t-artist">Сплин</span></div>
+          <div class="t-cell"><span class="t-title xlong">Расскажи, Снегурочка, где была?</span><span class="t-artist xlong">Клара Румянова и Анатолий Папанов (из м/ф «Ну, погоди!»)</span></div>
+          <div class="t-cell"><span class="t-title">Три белых коня</span><span class="t-artist">Лариса Долина</span></div>
         </div>
       </article>
     </section>
 
     <section class="sheet" aria-label="Лист 2 из 18">
-      <article class="ticket" data-ticket="3" data-songs="Новый год|Тулула|Оранжевое солнце|Happy New Year|Дива|Роман|Апельсиновая песня|Новогодняя|Мой ненаглядный|РОССИЯ-МАМА|Пять минут|Хоп хей лала лей|31-я весна|Маршрутка|Районы-кварталы">
+      <article class="ticket" data-ticket="3" data-songs="Новый год|Тулула|Оранжевое солнце|Happy New Year|Дива|Роман|Апельсиновая песня|Новогодняя|Мой ненаглядный|РОССИЯ-МАМА|Пять минут|Хоп хей лала лей|31-я весна|Маршрутка|Районы-кварталы" data-artists="Стекловата|Чичерина|Краски|ABBA|Филипп Киркоров|Винтаж|Блестящие|Дискотека Авария|Татьяна Буланова|SHAMAN|Людмила Гурченко (из к/ф «Карнавальная ночь»)|Леонид Агутин|Ночные Снайперы|IOWA|Звери">
         <div class="t-head">
           <div class="brand">
             <span class="brand-mark" aria-hidden="true">❄</span>
             <div>
               <b>МУЗЫКАЛЬНОЕ ЛОТО</b>
-              <small>Новогодний выпуск · 47 песен</small>
+              <small>Новогодний выпуск</small>
             </div>
           </div>
           <div class="ticket-no"><span>БИЛЕТ</span><b>№ 03</b></div>
@@ -318,32 +329,32 @@ body{
           <b>С НОВЫМ ГОДОМ!</b>
           <span class="bulbs"><i></i><i></i><i></i><i></i></span>
         </div>
-        <div class="t-grid" role="img" aria-label="Билет № 3: песни Новый год, Тулула, Оранжевое солнце, Happy New Year, Дива, Роман, Апельсиновая песня, Новогодняя, Мой ненаглядный, РОССИЯ-МАМА, Пять минут, Хоп хей лала лей, 31-я весна, Маршрутка, Районы-кварталы">
-          <div class="t-cell">Новый год</div>
-          <div class="t-cell">Тулула</div>
-          <div class="t-cell">Оранжевое солнце</div>
-          <div class="t-cell">Happy New Year</div>
-          <div class="t-cell">Дива</div>
-          <div class="t-cell">Роман</div>
-          <div class="t-cell">Апельсиновая песня</div>
-          <div class="t-cell">Новогодняя</div>
-          <div class="t-cell">Мой ненаглядный</div>
-          <div class="t-cell">РОССИЯ-МАМА</div>
-          <div class="t-cell">Пять минут</div>
-          <div class="t-cell">Хоп хей лала лей</div>
-          <div class="t-cell">31-я весна</div>
-          <div class="t-cell">Маршрутка</div>
-          <div class="t-cell">Районы-кварталы</div>
+        <div class="t-grid" role="img" aria-label="Билет № 3: Новый год — Стекловата; Тулула — Чичерина; Оранжевое солнце — Краски; Happy New Year — ABBA; Дива — Филипп Киркоров; Роман — Винтаж; Апельсиновая песня — Блестящие; Новогодняя — Дискотека Авария; Мой ненаглядный — Татьяна Буланова; РОССИЯ-МАМА — SHAMAN; Пять минут — Людмила Гурченко (из к/ф «Карнавальная ночь»); Хоп хей лала лей — Леонид Агутин; 31-я весна — Ночные Снайперы; Маршрутка — IOWA; Районы-кварталы — Звери">
+          <div class="t-cell"><span class="t-title">Новый год</span><span class="t-artist">Стекловата</span></div>
+          <div class="t-cell"><span class="t-title">Тулула</span><span class="t-artist">Чичерина</span></div>
+          <div class="t-cell"><span class="t-title">Оранжевое солнце</span><span class="t-artist">Краски</span></div>
+          <div class="t-cell"><span class="t-title">Happy New Year</span><span class="t-artist">ABBA</span></div>
+          <div class="t-cell"><span class="t-title">Дива</span><span class="t-artist">Филипп Киркоров</span></div>
+          <div class="t-cell"><span class="t-title">Роман</span><span class="t-artist">Винтаж</span></div>
+          <div class="t-cell"><span class="t-title">Апельсиновая песня</span><span class="t-artist">Блестящие</span></div>
+          <div class="t-cell"><span class="t-title">Новогодняя</span><span class="t-artist">Дискотека Авария</span></div>
+          <div class="t-cell"><span class="t-title">Мой ненаглядный</span><span class="t-artist">Татьяна Буланова</span></div>
+          <div class="t-cell"><span class="t-title">РОССИЯ-МАМА</span><span class="t-artist">SHAMAN</span></div>
+          <div class="t-cell"><span class="t-title">Пять минут</span><span class="t-artist xlong">Людмила Гурченко (из к/ф «Карнавальная ночь»)</span></div>
+          <div class="t-cell"><span class="t-title">Хоп хей лала лей</span><span class="t-artist">Леонид Агутин</span></div>
+          <div class="t-cell"><span class="t-title">31-я весна</span><span class="t-artist">Ночные Снайперы</span></div>
+          <div class="t-cell"><span class="t-title">Маршрутка</span><span class="t-artist">IOWA</span></div>
+          <div class="t-cell"><span class="t-title">Районы-кварталы</span><span class="t-artist">Звери</span></div>
         </div>
       </article>
       <div class="cutline" aria-hidden="true"><span>линия разреза</span></div>
-      <article class="ticket" data-ticket="4" data-songs="Звенит январская вьюга|Ла-ла-ла|Ночь|Снег идёт|31-я весна|Матушка|Moscow Never Sleeps|Девушки как звёзды|Новый год|Люби меня, люби|Вперёд, Россия!|Три полоски|Выхода нет|Беспечный ангел|Маршрутка">
+      <article class="ticket" data-ticket="4" data-songs="Звенит январская вьюга|Ла-ла-ла|Ночь|Снег идёт|31-я весна|Матушка|Moscow Never Sleeps|Девушки как звёзды|Новый год|Люби меня, люби|Вперёд, Россия!|Три полоски|Выхода нет|Беспечный ангел|Маршрутка" data-artists="Нина Бродская (из к/ф «Иван Васильевич меняет профессию»)|Жанна Фриске|Андрей Губин|Глюкоза|Ночные Снайперы|Татьяна Куртукова|DJ Smash|Андрей Губин|Стекловата|Отпетые мошенники|Олег Газманов|Animal ДжаZ|Сплин|Ария|IOWA">
         <div class="t-head">
           <div class="brand">
             <span class="brand-mark" aria-hidden="true">❄</span>
             <div>
               <b>МУЗЫКАЛЬНОЕ ЛОТО</b>
-              <small>Новогодний выпуск · 47 песен</small>
+              <small>Новогодний выпуск</small>
             </div>
           </div>
           <div class="ticket-no"><span>БИЛЕТ</span><b>№ 04</b></div>
@@ -357,34 +368,34 @@ body{
           <b>С НОВЫМ ГОДОМ!</b>
           <span class="bulbs"><i></i><i></i><i></i><i></i></span>
         </div>
-        <div class="t-grid" role="img" aria-label="Билет № 4: песни Звенит январская вьюга, Ла-ла-ла, Ночь, Снег идёт, 31-я весна, Матушка, Moscow Never Sleeps, Девушки как звёзды, Новый год, Люби меня, люби, Вперёд, Россия!, Три полоски, Выхода нет, Беспечный ангел, Маршрутка">
-          <div class="t-cell long">Звенит январская вьюга</div>
-          <div class="t-cell">Ла-ла-ла</div>
-          <div class="t-cell">Ночь</div>
-          <div class="t-cell">Снег идёт</div>
-          <div class="t-cell">31-я весна</div>
-          <div class="t-cell">Матушка</div>
-          <div class="t-cell">Moscow Never Sleeps</div>
-          <div class="t-cell">Девушки как звёзды</div>
-          <div class="t-cell">Новый год</div>
-          <div class="t-cell">Люби меня, люби</div>
-          <div class="t-cell">Вперёд, Россия!</div>
-          <div class="t-cell">Три полоски</div>
-          <div class="t-cell">Выхода нет</div>
-          <div class="t-cell">Беспечный ангел</div>
-          <div class="t-cell">Маршрутка</div>
+        <div class="t-grid" role="img" aria-label="Билет № 4: Звенит январская вьюга — Нина Бродская (из к/ф «Иван Васильевич меняет профессию»); Ла-ла-ла — Жанна Фриске; Ночь — Андрей Губин; Снег идёт — Глюкоза; 31-я весна — Ночные Снайперы; Матушка — Татьяна Куртукова; Moscow Never Sleeps — DJ Smash; Девушки как звёзды — Андрей Губин; Новый год — Стекловата; Люби меня, люби — Отпетые мошенники; Вперёд, Россия! — Олег Газманов; Три полоски — Animal ДжаZ; Выхода нет — Сплин; Беспечный ангел — Ария; Маршрутка — IOWA">
+          <div class="t-cell"><span class="t-title long">Звенит январская вьюга</span><span class="t-artist xlong">Нина Бродская (из к/ф «Иван Васильевич меняет профессию»)</span></div>
+          <div class="t-cell"><span class="t-title">Ла-ла-ла</span><span class="t-artist">Жанна Фриске</span></div>
+          <div class="t-cell"><span class="t-title">Ночь</span><span class="t-artist">Андрей Губин</span></div>
+          <div class="t-cell"><span class="t-title">Снег идёт</span><span class="t-artist">Глюкоза</span></div>
+          <div class="t-cell"><span class="t-title">31-я весна</span><span class="t-artist">Ночные Снайперы</span></div>
+          <div class="t-cell"><span class="t-title">Матушка</span><span class="t-artist">Татьяна Куртукова</span></div>
+          <div class="t-cell"><span class="t-title">Moscow Never Sleeps</span><span class="t-artist">DJ Smash</span></div>
+          <div class="t-cell"><span class="t-title">Девушки как звёзды</span><span class="t-artist">Андрей Губин</span></div>
+          <div class="t-cell"><span class="t-title">Новый год</span><span class="t-artist">Стекловата</span></div>
+          <div class="t-cell"><span class="t-title">Люби меня, люби</span><span class="t-artist">Отпетые мошенники</span></div>
+          <div class="t-cell"><span class="t-title">Вперёд, Россия!</span><span class="t-artist">Олег Газманов</span></div>
+          <div class="t-cell"><span class="t-title">Три полоски</span><span class="t-artist">Animal ДжаZ</span></div>
+          <div class="t-cell"><span class="t-title">Выхода нет</span><span class="t-artist">Сплин</span></div>
+          <div class="t-cell"><span class="t-title">Беспечный ангел</span><span class="t-artist">Ария</span></div>
+          <div class="t-cell"><span class="t-title">Маршрутка</span><span class="t-artist">IOWA</span></div>
         </div>
       </article>
     </section>
 
     <section class="sheet" aria-label="Лист 3 из 18">
-      <article class="ticket" data-ticket="5" data-songs="Ла-ла-ла|Кабы не было зимы|За тебя, Родина-мать|Апельсиновая песня|Разговор со счастьем|Расскажи, Снегурочка, где была?|Кукла колдуна|Дива|Батарейка|Хоп хей лала лей|Три полоски|Мой ненаглядный|Районы-кварталы|Роман|Лучший город Земли">
+      <article class="ticket" data-ticket="5" data-songs="Ла-ла-ла|Кабы не было зимы|За тебя, Родина-мать|Апельсиновая песня|Разговор со счастьем|Расскажи, Снегурочка, где была?|Кукла колдуна|Дива|Батарейка|Хоп хей лала лей|Три полоски|Мой ненаглядный|Районы-кварталы|Роман|Лучший город Земли" data-artists="Жанна Фриске|Валентина Толкунова (из м/ф «Зима в Простоквашино»)|Любэ|Блестящие|Валерий Золотухин|Клара Румянова и Анатолий Папанов (из м/ф «Ну, погоди!»)|Король и Шут|Филипп Киркоров|Жуки|Леонид Агутин|Animal ДжаZ|Татьяна Буланова|Звери|Винтаж|Муслим Магомаев">
         <div class="t-head">
           <div class="brand">
             <span class="brand-mark" aria-hidden="true">❄</span>
             <div>
               <b>МУЗЫКАЛЬНОЕ ЛОТО</b>
-              <small>Новогодний выпуск · 47 песен</small>
+              <small>Новогодний выпуск</small>
             </div>
           </div>
           <div class="ticket-no"><span>БИЛЕТ</span><b>№ 05</b></div>
@@ -398,32 +409,32 @@ body{
           <b>С НОВЫМ ГОДОМ!</b>
           <span class="bulbs"><i></i><i></i><i></i><i></i></span>
         </div>
-        <div class="t-grid" role="img" aria-label="Билет № 5: песни Ла-ла-ла, Кабы не было зимы, За тебя, Родина-мать, Апельсиновая песня, Разговор со счастьем, Расскажи, Снегурочка, где была?, Кукла колдуна, Дива, Батарейка, Хоп хей лала лей, Три полоски, Мой ненаглядный, Районы-кварталы, Роман, Лучший город Земли">
-          <div class="t-cell">Ла-ла-ла</div>
-          <div class="t-cell">Кабы не было зимы</div>
-          <div class="t-cell">За тебя, Родина-мать</div>
-          <div class="t-cell">Апельсиновая песня</div>
-          <div class="t-cell">Разговор со счастьем</div>
-          <div class="t-cell xlong">Расскажи, Снегурочка, где была?</div>
-          <div class="t-cell">Кукла колдуна</div>
-          <div class="t-cell">Дива</div>
-          <div class="t-cell">Батарейка</div>
-          <div class="t-cell">Хоп хей лала лей</div>
-          <div class="t-cell">Три полоски</div>
-          <div class="t-cell">Мой ненаглядный</div>
-          <div class="t-cell">Районы-кварталы</div>
-          <div class="t-cell">Роман</div>
-          <div class="t-cell">Лучший город Земли</div>
+        <div class="t-grid" role="img" aria-label="Билет № 5: Ла-ла-ла — Жанна Фриске; Кабы не было зимы — Валентина Толкунова (из м/ф «Зима в Простоквашино»); За тебя, Родина-мать — Любэ; Апельсиновая песня — Блестящие; Разговор со счастьем — Валерий Золотухин; Расскажи, Снегурочка, где была? — Клара Румянова и Анатолий Папанов (из м/ф «Ну, погоди!»); Кукла колдуна — Король и Шут; Дива — Филипп Киркоров; Батарейка — Жуки; Хоп хей лала лей — Леонид Агутин; Три полоски — Animal ДжаZ; Мой ненаглядный — Татьяна Буланова; Районы-кварталы — Звери; Роман — Винтаж; Лучший город Земли — Муслим Магомаев">
+          <div class="t-cell"><span class="t-title">Ла-ла-ла</span><span class="t-artist">Жанна Фриске</span></div>
+          <div class="t-cell"><span class="t-title">Кабы не было зимы</span><span class="t-artist xlong">Валентина Толкунова (из м/ф «Зима в Простоквашино»)</span></div>
+          <div class="t-cell"><span class="t-title">За тебя, Родина-мать</span><span class="t-artist">Любэ</span></div>
+          <div class="t-cell"><span class="t-title">Апельсиновая песня</span><span class="t-artist">Блестящие</span></div>
+          <div class="t-cell"><span class="t-title">Разговор со счастьем</span><span class="t-artist">Валерий Золотухин</span></div>
+          <div class="t-cell"><span class="t-title xlong">Расскажи, Снегурочка, где была?</span><span class="t-artist xlong">Клара Румянова и Анатолий Папанов (из м/ф «Ну, погоди!»)</span></div>
+          <div class="t-cell"><span class="t-title">Кукла колдуна</span><span class="t-artist">Король и Шут</span></div>
+          <div class="t-cell"><span class="t-title">Дива</span><span class="t-artist">Филипп Киркоров</span></div>
+          <div class="t-cell"><span class="t-title">Батарейка</span><span class="t-artist">Жуки</span></div>
+          <div class="t-cell"><span class="t-title">Хоп хей лала лей</span><span class="t-artist">Леонид Агутин</span></div>
+          <div class="t-cell"><span class="t-title">Три полоски</span><span class="t-artist">Animal ДжаZ</span></div>
+          <div class="t-cell"><span class="t-title">Мой ненаглядный</span><span class="t-artist">Татьяна Буланова</span></div>
+          <div class="t-cell"><span class="t-title">Районы-кварталы</span><span class="t-artist">Звери</span></div>
+          <div class="t-cell"><span class="t-title">Роман</span><span class="t-artist">Винтаж</span></div>
+          <div class="t-cell"><span class="t-title">Лучший город Земли</span><span class="t-artist">Муслим Магомаев</span></div>
         </div>
       </article>
       <div class="cutline" aria-hidden="true"><span>линия разреза</span></div>
-      <article class="ticket" data-ticket="6" data-songs="Расскажи, Снегурочка, где была?|А на море белый песок|Umbrella|Ясный мой свет|Л.М.Л.|Лететь|Вперёд, Россия!|Тулула|Реальная жизнь|Останусь|Три белых коня|Часики|Пять минут|Город поёт|Девушки как звёзды">
+      <article class="ticket" data-ticket="6" data-songs="Расскажи, Снегурочка, где была?|А на море белый песок|Umbrella|Ясный мой свет|Л.М.Л.|Лететь|Вперёд, Россия!|Тулула|Реальная жизнь|Останусь|Три белых коня|Часики|Пять минут|Город поёт|Девушки как звёзды" data-artists="Клара Румянова и Анатолий Папанов (из м/ф «Ну, погоди!»)|Жанна Фриске|Rihanna feat. Jay-Z|Татьяна Буланова|ВИА Гра|А-Мега|Олег Газманов|Чичерина|Вера Брежнева|Город 312|Лариса Долина|Валерия|Людмила Гурченко (из к/ф «Карнавальная ночь»)|The Hatters|Андрей Губин">
         <div class="t-head">
           <div class="brand">
             <span class="brand-mark" aria-hidden="true">❄</span>
             <div>
               <b>МУЗЫКАЛЬНОЕ ЛОТО</b>
-              <small>Новогодний выпуск · 47 песен</small>
+              <small>Новогодний выпуск</small>
             </div>
           </div>
           <div class="ticket-no"><span>БИЛЕТ</span><b>№ 06</b></div>
@@ -437,34 +448,34 @@ body{
           <b>С НОВЫМ ГОДОМ!</b>
           <span class="bulbs"><i></i><i></i><i></i><i></i></span>
         </div>
-        <div class="t-grid" role="img" aria-label="Билет № 6: песни Расскажи, Снегурочка, где была?, А на море белый песок, Umbrella, Ясный мой свет, Л.М.Л., Лететь, Вперёд, Россия!, Тулула, Реальная жизнь, Останусь, Три белых коня, Часики, Пять минут, Город поёт, Девушки как звёзды">
-          <div class="t-cell xlong">Расскажи, Снегурочка, где была?</div>
-          <div class="t-cell long">А на море белый песок</div>
-          <div class="t-cell">Umbrella</div>
-          <div class="t-cell">Ясный мой свет</div>
-          <div class="t-cell">Л.М.Л.</div>
-          <div class="t-cell">Лететь</div>
-          <div class="t-cell">Вперёд, Россия!</div>
-          <div class="t-cell">Тулула</div>
-          <div class="t-cell">Реальная жизнь</div>
-          <div class="t-cell">Останусь</div>
-          <div class="t-cell">Три белых коня</div>
-          <div class="t-cell">Часики</div>
-          <div class="t-cell">Пять минут</div>
-          <div class="t-cell">Город поёт</div>
-          <div class="t-cell">Девушки как звёзды</div>
+        <div class="t-grid" role="img" aria-label="Билет № 6: Расскажи, Снегурочка, где была? — Клара Румянова и Анатолий Папанов (из м/ф «Ну, погоди!»); А на море белый песок — Жанна Фриске; Umbrella — Rihanna feat. Jay-Z; Ясный мой свет — Татьяна Буланова; Л.М.Л. — ВИА Гра; Лететь — А-Мега; Вперёд, Россия! — Олег Газманов; Тулула — Чичерина; Реальная жизнь — Вера Брежнева; Останусь — Город 312; Три белых коня — Лариса Долина; Часики — Валерия; Пять минут — Людмила Гурченко (из к/ф «Карнавальная ночь»); Город поёт — The Hatters; Девушки как звёзды — Андрей Губин">
+          <div class="t-cell"><span class="t-title xlong">Расскажи, Снегурочка, где была?</span><span class="t-artist xlong">Клара Румянова и Анатолий Папанов (из м/ф «Ну, погоди!»)</span></div>
+          <div class="t-cell"><span class="t-title long">А на море белый песок</span><span class="t-artist">Жанна Фриске</span></div>
+          <div class="t-cell"><span class="t-title">Umbrella</span><span class="t-artist">Rihanna feat. Jay-Z</span></div>
+          <div class="t-cell"><span class="t-title">Ясный мой свет</span><span class="t-artist">Татьяна Буланова</span></div>
+          <div class="t-cell"><span class="t-title">Л.М.Л.</span><span class="t-artist">ВИА Гра</span></div>
+          <div class="t-cell"><span class="t-title">Лететь</span><span class="t-artist">А-Мега</span></div>
+          <div class="t-cell"><span class="t-title">Вперёд, Россия!</span><span class="t-artist">Олег Газманов</span></div>
+          <div class="t-cell"><span class="t-title">Тулула</span><span class="t-artist">Чичерина</span></div>
+          <div class="t-cell"><span class="t-title">Реальная жизнь</span><span class="t-artist">Вера Брежнева</span></div>
+          <div class="t-cell"><span class="t-title">Останусь</span><span class="t-artist">Город 312</span></div>
+          <div class="t-cell"><span class="t-title">Три белых коня</span><span class="t-artist">Лариса Долина</span></div>
+          <div class="t-cell"><span class="t-title">Часики</span><span class="t-artist">Валерия</span></div>
+          <div class="t-cell"><span class="t-title">Пять минут</span><span class="t-artist xlong">Людмила Гурченко (из к/ф «Карнавальная ночь»)</span></div>
+          <div class="t-cell"><span class="t-title">Город поёт</span><span class="t-artist">The Hatters</span></div>
+          <div class="t-cell"><span class="t-title">Девушки как звёзды</span><span class="t-artist">Андрей Губин</span></div>
         </div>
       </article>
     </section>
 
     <section class="sheet" aria-label="Лист 4 из 18">
-      <article class="ticket" data-ticket="7" data-songs="Лететь|Сказочная тайга|Кабы не было зимы|Ты не верь слезам|Знаешь ли ты|Ла-ла-ла|РОССИЯ-МАМА|Тулула|Кукла колдуна|Umbrella|Новый год|Пять минут|Лучший город Земли|Роман|Оранжевое солнце">
+      <article class="ticket" data-ticket="7" data-songs="Лететь|Сказочная тайга|Кабы не было зимы|Ты не верь слезам|Знаешь ли ты|Ла-ла-ла|РОССИЯ-МАМА|Тулула|Кукла колдуна|Umbrella|Новый год|Пять минут|Лучший город Земли|Роман|Оранжевое солнце" data-artists="А-Мега|Агата Кристи|Валентина Толкунова (из м/ф «Зима в Простоквашино»)|Шура|МакSим|Жанна Фриске|SHAMAN|Чичерина|Король и Шут|Rihanna feat. Jay-Z|Стекловата|Людмила Гурченко (из к/ф «Карнавальная ночь»)|Муслим Магомаев|Винтаж|Краски">
         <div class="t-head">
           <div class="brand">
             <span class="brand-mark" aria-hidden="true">❄</span>
             <div>
               <b>МУЗЫКАЛЬНОЕ ЛОТО</b>
-              <small>Новогодний выпуск · 47 песен</small>
+              <small>Новогодний выпуск</small>
             </div>
           </div>
           <div class="ticket-no"><span>БИЛЕТ</span><b>№ 07</b></div>
@@ -478,32 +489,32 @@ body{
           <b>С НОВЫМ ГОДОМ!</b>
           <span class="bulbs"><i></i><i></i><i></i><i></i></span>
         </div>
-        <div class="t-grid" role="img" aria-label="Билет № 7: песни Лететь, Сказочная тайга, Кабы не было зимы, Ты не верь слезам, Знаешь ли ты, Ла-ла-ла, РОССИЯ-МАМА, Тулула, Кукла колдуна, Umbrella, Новый год, Пять минут, Лучший город Земли, Роман, Оранжевое солнце">
-          <div class="t-cell">Лететь</div>
-          <div class="t-cell">Сказочная тайга</div>
-          <div class="t-cell">Кабы не было зимы</div>
-          <div class="t-cell">Ты не верь слезам</div>
-          <div class="t-cell">Знаешь ли ты</div>
-          <div class="t-cell">Ла-ла-ла</div>
-          <div class="t-cell">РОССИЯ-МАМА</div>
-          <div class="t-cell">Тулула</div>
-          <div class="t-cell">Кукла колдуна</div>
-          <div class="t-cell">Umbrella</div>
-          <div class="t-cell">Новый год</div>
-          <div class="t-cell">Пять минут</div>
-          <div class="t-cell">Лучший город Земли</div>
-          <div class="t-cell">Роман</div>
-          <div class="t-cell">Оранжевое солнце</div>
+        <div class="t-grid" role="img" aria-label="Билет № 7: Лететь — А-Мега; Сказочная тайга — Агата Кристи; Кабы не было зимы — Валентина Толкунова (из м/ф «Зима в Простоквашино»); Ты не верь слезам — Шура; Знаешь ли ты — МакSим; Ла-ла-ла — Жанна Фриске; РОССИЯ-МАМА — SHAMAN; Тулула — Чичерина; Кукла колдуна — Король и Шут; Umbrella — Rihanna feat. Jay-Z; Новый год — Стекловата; Пять минут — Людмила Гурченко (из к/ф «Карнавальная ночь»); Лучший город Земли — Муслим Магомаев; Роман — Винтаж; Оранжевое солнце — Краски">
+          <div class="t-cell"><span class="t-title">Лететь</span><span class="t-artist">А-Мега</span></div>
+          <div class="t-cell"><span class="t-title">Сказочная тайга</span><span class="t-artist">Агата Кристи</span></div>
+          <div class="t-cell"><span class="t-title">Кабы не было зимы</span><span class="t-artist xlong">Валентина Толкунова (из м/ф «Зима в Простоквашино»)</span></div>
+          <div class="t-cell"><span class="t-title">Ты не верь слезам</span><span class="t-artist">Шура</span></div>
+          <div class="t-cell"><span class="t-title">Знаешь ли ты</span><span class="t-artist">МакSим</span></div>
+          <div class="t-cell"><span class="t-title">Ла-ла-ла</span><span class="t-artist">Жанна Фриске</span></div>
+          <div class="t-cell"><span class="t-title">РОССИЯ-МАМА</span><span class="t-artist">SHAMAN</span></div>
+          <div class="t-cell"><span class="t-title">Тулула</span><span class="t-artist">Чичерина</span></div>
+          <div class="t-cell"><span class="t-title">Кукла колдуна</span><span class="t-artist">Король и Шут</span></div>
+          <div class="t-cell"><span class="t-title">Umbrella</span><span class="t-artist">Rihanna feat. Jay-Z</span></div>
+          <div class="t-cell"><span class="t-title">Новый год</span><span class="t-artist">Стекловата</span></div>
+          <div class="t-cell"><span class="t-title">Пять минут</span><span class="t-artist xlong">Людмила Гурченко (из к/ф «Карнавальная ночь»)</span></div>
+          <div class="t-cell"><span class="t-title">Лучший город Земли</span><span class="t-artist">Муслим Магомаев</span></div>
+          <div class="t-cell"><span class="t-title">Роман</span><span class="t-artist">Винтаж</span></div>
+          <div class="t-cell"><span class="t-title">Оранжевое солнце</span><span class="t-artist">Краски</span></div>
         </div>
       </article>
       <div class="cutline" aria-hidden="true"><span>линия разреза</span></div>
-      <article class="ticket" data-ticket="8" data-songs="Беспечный ангел|Ясный мой свет|Маршрутка|Три белых коня|31-я весна|Реальная жизнь|Вперёд, Россия!|Хоп хей лала лей|Оранжевое солнце|Дива|Разговор со счастьем|Moscow Never Sleeps|За тебя, Родина-мать|Звенит январская вьюга|Три полоски">
+      <article class="ticket" data-ticket="8" data-songs="Беспечный ангел|Ясный мой свет|Маршрутка|Три белых коня|31-я весна|Реальная жизнь|Вперёд, Россия!|Хоп хей лала лей|Оранжевое солнце|Дива|Разговор со счастьем|Moscow Never Sleeps|За тебя, Родина-мать|Звенит январская вьюга|Три полоски" data-artists="Ария|Татьяна Буланова|IOWA|Лариса Долина|Ночные Снайперы|Вера Брежнева|Олег Газманов|Леонид Агутин|Краски|Филипп Киркоров|Валерий Золотухин|DJ Smash|Любэ|Нина Бродская (из к/ф «Иван Васильевич меняет профессию»)|Animal ДжаZ">
         <div class="t-head">
           <div class="brand">
             <span class="brand-mark" aria-hidden="true">❄</span>
             <div>
               <b>МУЗЫКАЛЬНОЕ ЛОТО</b>
-              <small>Новогодний выпуск · 47 песен</small>
+              <small>Новогодний выпуск</small>
             </div>
           </div>
           <div class="ticket-no"><span>БИЛЕТ</span><b>№ 08</b></div>
@@ -517,34 +528,34 @@ body{
           <b>С НОВЫМ ГОДОМ!</b>
           <span class="bulbs"><i></i><i></i><i></i><i></i></span>
         </div>
-        <div class="t-grid" role="img" aria-label="Билет № 8: песни Беспечный ангел, Ясный мой свет, Маршрутка, Три белых коня, 31-я весна, Реальная жизнь, Вперёд, Россия!, Хоп хей лала лей, Оранжевое солнце, Дива, Разговор со счастьем, Moscow Never Sleeps, За тебя, Родина-мать, Звенит январская вьюга, Три полоски">
-          <div class="t-cell">Беспечный ангел</div>
-          <div class="t-cell">Ясный мой свет</div>
-          <div class="t-cell">Маршрутка</div>
-          <div class="t-cell">Три белых коня</div>
-          <div class="t-cell">31-я весна</div>
-          <div class="t-cell">Реальная жизнь</div>
-          <div class="t-cell">Вперёд, Россия!</div>
-          <div class="t-cell">Хоп хей лала лей</div>
-          <div class="t-cell">Оранжевое солнце</div>
-          <div class="t-cell">Дива</div>
-          <div class="t-cell">Разговор со счастьем</div>
-          <div class="t-cell">Moscow Never Sleeps</div>
-          <div class="t-cell">За тебя, Родина-мать</div>
-          <div class="t-cell long">Звенит январская вьюга</div>
-          <div class="t-cell">Три полоски</div>
+        <div class="t-grid" role="img" aria-label="Билет № 8: Беспечный ангел — Ария; Ясный мой свет — Татьяна Буланова; Маршрутка — IOWA; Три белых коня — Лариса Долина; 31-я весна — Ночные Снайперы; Реальная жизнь — Вера Брежнева; Вперёд, Россия! — Олег Газманов; Хоп хей лала лей — Леонид Агутин; Оранжевое солнце — Краски; Дива — Филипп Киркоров; Разговор со счастьем — Валерий Золотухин; Moscow Never Sleeps — DJ Smash; За тебя, Родина-мать — Любэ; Звенит январская вьюга — Нина Бродская (из к/ф «Иван Васильевич меняет профессию»); Три полоски — Animal ДжаZ">
+          <div class="t-cell"><span class="t-title">Беспечный ангел</span><span class="t-artist">Ария</span></div>
+          <div class="t-cell"><span class="t-title">Ясный мой свет</span><span class="t-artist">Татьяна Буланова</span></div>
+          <div class="t-cell"><span class="t-title">Маршрутка</span><span class="t-artist">IOWA</span></div>
+          <div class="t-cell"><span class="t-title">Три белых коня</span><span class="t-artist">Лариса Долина</span></div>
+          <div class="t-cell"><span class="t-title">31-я весна</span><span class="t-artist">Ночные Снайперы</span></div>
+          <div class="t-cell"><span class="t-title">Реальная жизнь</span><span class="t-artist">Вера Брежнева</span></div>
+          <div class="t-cell"><span class="t-title">Вперёд, Россия!</span><span class="t-artist">Олег Газманов</span></div>
+          <div class="t-cell"><span class="t-title">Хоп хей лала лей</span><span class="t-artist">Леонид Агутин</span></div>
+          <div class="t-cell"><span class="t-title">Оранжевое солнце</span><span class="t-artist">Краски</span></div>
+          <div class="t-cell"><span class="t-title">Дива</span><span class="t-artist">Филипп Киркоров</span></div>
+          <div class="t-cell"><span class="t-title">Разговор со счастьем</span><span class="t-artist">Валерий Золотухин</span></div>
+          <div class="t-cell"><span class="t-title">Moscow Never Sleeps</span><span class="t-artist">DJ Smash</span></div>
+          <div class="t-cell"><span class="t-title">За тебя, Родина-мать</span><span class="t-artist">Любэ</span></div>
+          <div class="t-cell"><span class="t-title long">Звенит январская вьюга</span><span class="t-artist xlong">Нина Бродская (из к/ф «Иван Васильевич меняет профессию»)</span></div>
+          <div class="t-cell"><span class="t-title">Три полоски</span><span class="t-artist">Animal ДжаZ</span></div>
         </div>
       </article>
     </section>
 
     <section class="sheet" aria-label="Лист 5 из 18">
-      <article class="ticket" data-ticket="9" data-songs="Апельсиновая песня|РОССИЯ-МАМА|Ночь|Снег идёт|Батарейка|Happy New Year|Часики|Сказочная тайга|Матушка|Девушки как звёзды|А на море белый песок|Останусь|Знаешь ли ты|Новогодняя|Районы-кварталы">
+      <article class="ticket" data-ticket="9" data-songs="Апельсиновая песня|РОССИЯ-МАМА|Ночь|Снег идёт|Батарейка|Happy New Year|Часики|Сказочная тайга|Матушка|Девушки как звёзды|А на море белый песок|Останусь|Знаешь ли ты|Новогодняя|Районы-кварталы" data-artists="Блестящие|SHAMAN|Андрей Губин|Глюкоза|Жуки|ABBA|Валерия|Агата Кристи|Татьяна Куртукова|Андрей Губин|Жанна Фриске|Город 312|МакSим|Дискотека Авария|Звери">
         <div class="t-head">
           <div class="brand">
             <span class="brand-mark" aria-hidden="true">❄</span>
             <div>
               <b>МУЗЫКАЛЬНОЕ ЛОТО</b>
-              <small>Новогодний выпуск · 47 песен</small>
+              <small>Новогодний выпуск</small>
             </div>
           </div>
           <div class="ticket-no"><span>БИЛЕТ</span><b>№ 09</b></div>
@@ -558,32 +569,32 @@ body{
           <b>С НОВЫМ ГОДОМ!</b>
           <span class="bulbs"><i></i><i></i><i></i><i></i></span>
         </div>
-        <div class="t-grid" role="img" aria-label="Билет № 9: песни Апельсиновая песня, РОССИЯ-МАМА, Ночь, Снег идёт, Батарейка, Happy New Year, Часики, Сказочная тайга, Матушка, Девушки как звёзды, А на море белый песок, Останусь, Знаешь ли ты, Новогодняя, Районы-кварталы">
-          <div class="t-cell">Апельсиновая песня</div>
-          <div class="t-cell">РОССИЯ-МАМА</div>
-          <div class="t-cell">Ночь</div>
-          <div class="t-cell">Снег идёт</div>
-          <div class="t-cell">Батарейка</div>
-          <div class="t-cell">Happy New Year</div>
-          <div class="t-cell">Часики</div>
-          <div class="t-cell">Сказочная тайга</div>
-          <div class="t-cell">Матушка</div>
-          <div class="t-cell">Девушки как звёзды</div>
-          <div class="t-cell long">А на море белый песок</div>
-          <div class="t-cell">Останусь</div>
-          <div class="t-cell">Знаешь ли ты</div>
-          <div class="t-cell">Новогодняя</div>
-          <div class="t-cell">Районы-кварталы</div>
+        <div class="t-grid" role="img" aria-label="Билет № 9: Апельсиновая песня — Блестящие; РОССИЯ-МАМА — SHAMAN; Ночь — Андрей Губин; Снег идёт — Глюкоза; Батарейка — Жуки; Happy New Year — ABBA; Часики — Валерия; Сказочная тайга — Агата Кристи; Матушка — Татьяна Куртукова; Девушки как звёзды — Андрей Губин; А на море белый песок — Жанна Фриске; Останусь — Город 312; Знаешь ли ты — МакSим; Новогодняя — Дискотека Авария; Районы-кварталы — Звери">
+          <div class="t-cell"><span class="t-title">Апельсиновая песня</span><span class="t-artist">Блестящие</span></div>
+          <div class="t-cell"><span class="t-title">РОССИЯ-МАМА</span><span class="t-artist">SHAMAN</span></div>
+          <div class="t-cell"><span class="t-title">Ночь</span><span class="t-artist">Андрей Губин</span></div>
+          <div class="t-cell"><span class="t-title">Снег идёт</span><span class="t-artist">Глюкоза</span></div>
+          <div class="t-cell"><span class="t-title">Батарейка</span><span class="t-artist">Жуки</span></div>
+          <div class="t-cell"><span class="t-title">Happy New Year</span><span class="t-artist">ABBA</span></div>
+          <div class="t-cell"><span class="t-title">Часики</span><span class="t-artist">Валерия</span></div>
+          <div class="t-cell"><span class="t-title">Сказочная тайга</span><span class="t-artist">Агата Кристи</span></div>
+          <div class="t-cell"><span class="t-title">Матушка</span><span class="t-artist">Татьяна Куртукова</span></div>
+          <div class="t-cell"><span class="t-title">Девушки как звёзды</span><span class="t-artist">Андрей Губин</span></div>
+          <div class="t-cell"><span class="t-title long">А на море белый песок</span><span class="t-artist">Жанна Фриске</span></div>
+          <div class="t-cell"><span class="t-title">Останусь</span><span class="t-artist">Город 312</span></div>
+          <div class="t-cell"><span class="t-title">Знаешь ли ты</span><span class="t-artist">МакSим</span></div>
+          <div class="t-cell"><span class="t-title">Новогодняя</span><span class="t-artist">Дискотека Авария</span></div>
+          <div class="t-cell"><span class="t-title">Районы-кварталы</span><span class="t-artist">Звери</span></div>
         </div>
       </article>
       <div class="cutline" aria-hidden="true"><span>линия разреза</span></div>
-      <article class="ticket" data-ticket="10" data-songs="Л.М.Л.|Матушка|Выхода нет|Moscow Never Sleeps|Город поёт|Пять минут|Ты не верь слезам|Разговор со счастьем|Кукла колдуна|Апельсиновая песня|Мой ненаглядный|Беспечный ангел|Вперёд, Россия!|Люби меня, люби|Звенит январская вьюга">
+      <article class="ticket" data-ticket="10" data-songs="Л.М.Л.|Матушка|Выхода нет|Moscow Never Sleeps|Город поёт|Пять минут|Ты не верь слезам|Разговор со счастьем|Кукла колдуна|Апельсиновая песня|Мой ненаглядный|Беспечный ангел|Вперёд, Россия!|Люби меня, люби|Звенит январская вьюга" data-artists="ВИА Гра|Татьяна Куртукова|Сплин|DJ Smash|The Hatters|Людмила Гурченко (из к/ф «Карнавальная ночь»)|Шура|Валерий Золотухин|Король и Шут|Блестящие|Татьяна Буланова|Ария|Олег Газманов|Отпетые мошенники|Нина Бродская (из к/ф «Иван Васильевич меняет профессию»)">
         <div class="t-head">
           <div class="brand">
             <span class="brand-mark" aria-hidden="true">❄</span>
             <div>
               <b>МУЗЫКАЛЬНОЕ ЛОТО</b>
-              <small>Новогодний выпуск · 47 песен</small>
+              <small>Новогодний выпуск</small>
             </div>
           </div>
           <div class="ticket-no"><span>БИЛЕТ</span><b>№ 10</b></div>
@@ -597,34 +608,34 @@ body{
           <b>С НОВЫМ ГОДОМ!</b>
           <span class="bulbs"><i></i><i></i><i></i><i></i></span>
         </div>
-        <div class="t-grid" role="img" aria-label="Билет № 10: песни Л.М.Л., Матушка, Выхода нет, Moscow Never Sleeps, Город поёт, Пять минут, Ты не верь слезам, Разговор со счастьем, Кукла колдуна, Апельсиновая песня, Мой ненаглядный, Беспечный ангел, Вперёд, Россия!, Люби меня, люби, Звенит январская вьюга">
-          <div class="t-cell">Л.М.Л.</div>
-          <div class="t-cell">Матушка</div>
-          <div class="t-cell">Выхода нет</div>
-          <div class="t-cell">Moscow Never Sleeps</div>
-          <div class="t-cell">Город поёт</div>
-          <div class="t-cell">Пять минут</div>
-          <div class="t-cell">Ты не верь слезам</div>
-          <div class="t-cell">Разговор со счастьем</div>
-          <div class="t-cell">Кукла колдуна</div>
-          <div class="t-cell">Апельсиновая песня</div>
-          <div class="t-cell">Мой ненаглядный</div>
-          <div class="t-cell">Беспечный ангел</div>
-          <div class="t-cell">Вперёд, Россия!</div>
-          <div class="t-cell">Люби меня, люби</div>
-          <div class="t-cell long">Звенит январская вьюга</div>
+        <div class="t-grid" role="img" aria-label="Билет № 10: Л.М.Л. — ВИА Гра; Матушка — Татьяна Куртукова; Выхода нет — Сплин; Moscow Never Sleeps — DJ Smash; Город поёт — The Hatters; Пять минут — Людмила Гурченко (из к/ф «Карнавальная ночь»); Ты не верь слезам — Шура; Разговор со счастьем — Валерий Золотухин; Кукла колдуна — Король и Шут; Апельсиновая песня — Блестящие; Мой ненаглядный — Татьяна Буланова; Беспечный ангел — Ария; Вперёд, Россия! — Олег Газманов; Люби меня, люби — Отпетые мошенники; Звенит январская вьюга — Нина Бродская (из к/ф «Иван Васильевич меняет профессию»)">
+          <div class="t-cell"><span class="t-title">Л.М.Л.</span><span class="t-artist">ВИА Гра</span></div>
+          <div class="t-cell"><span class="t-title">Матушка</span><span class="t-artist">Татьяна Куртукова</span></div>
+          <div class="t-cell"><span class="t-title">Выхода нет</span><span class="t-artist">Сплин</span></div>
+          <div class="t-cell"><span class="t-title">Moscow Never Sleeps</span><span class="t-artist">DJ Smash</span></div>
+          <div class="t-cell"><span class="t-title">Город поёт</span><span class="t-artist">The Hatters</span></div>
+          <div class="t-cell"><span class="t-title">Пять минут</span><span class="t-artist xlong">Людмила Гурченко (из к/ф «Карнавальная ночь»)</span></div>
+          <div class="t-cell"><span class="t-title">Ты не верь слезам</span><span class="t-artist">Шура</span></div>
+          <div class="t-cell"><span class="t-title">Разговор со счастьем</span><span class="t-artist">Валерий Золотухин</span></div>
+          <div class="t-cell"><span class="t-title">Кукла колдуна</span><span class="t-artist">Король и Шут</span></div>
+          <div class="t-cell"><span class="t-title">Апельсиновая песня</span><span class="t-artist">Блестящие</span></div>
+          <div class="t-cell"><span class="t-title">Мой ненаглядный</span><span class="t-artist">Татьяна Буланова</span></div>
+          <div class="t-cell"><span class="t-title">Беспечный ангел</span><span class="t-artist">Ария</span></div>
+          <div class="t-cell"><span class="t-title">Вперёд, Россия!</span><span class="t-artist">Олег Газманов</span></div>
+          <div class="t-cell"><span class="t-title">Люби меня, люби</span><span class="t-artist">Отпетые мошенники</span></div>
+          <div class="t-cell"><span class="t-title long">Звенит январская вьюга</span><span class="t-artist xlong">Нина Бродская (из к/ф «Иван Васильевич меняет профессию»)</span></div>
         </div>
       </article>
     </section>
 
     <section class="sheet" aria-label="Лист 6 из 18">
-      <article class="ticket" data-ticket="11" data-songs="Три полоски|Лучший город Земли|Реальная жизнь|Снег идёт|Umbrella|Люби меня, люби|Лететь|Сказочная тайга|Девушки как звёзды|Ясный мой свет|Три белых коня|РОССИЯ-МАМА|Оранжевое солнце|Новый год|Батарейка">
+      <article class="ticket" data-ticket="11" data-songs="Три полоски|Лучший город Земли|Реальная жизнь|Снег идёт|Umbrella|Люби меня, люби|Лететь|Сказочная тайга|Девушки как звёзды|Ясный мой свет|Три белых коня|РОССИЯ-МАМА|Оранжевое солнце|Новый год|Батарейка" data-artists="Animal ДжаZ|Муслим Магомаев|Вера Брежнева|Глюкоза|Rihanna feat. Jay-Z|Отпетые мошенники|А-Мега|Агата Кристи|Андрей Губин|Татьяна Буланова|Лариса Долина|SHAMAN|Краски|Стекловата|Жуки">
         <div class="t-head">
           <div class="brand">
             <span class="brand-mark" aria-hidden="true">❄</span>
             <div>
               <b>МУЗЫКАЛЬНОЕ ЛОТО</b>
-              <small>Новогодний выпуск · 47 песен</small>
+              <small>Новогодний выпуск</small>
             </div>
           </div>
           <div class="ticket-no"><span>БИЛЕТ</span><b>№ 11</b></div>
@@ -638,32 +649,32 @@ body{
           <b>С НОВЫМ ГОДОМ!</b>
           <span class="bulbs"><i></i><i></i><i></i><i></i></span>
         </div>
-        <div class="t-grid" role="img" aria-label="Билет № 11: песни Три полоски, Лучший город Земли, Реальная жизнь, Снег идёт, Umbrella, Люби меня, люби, Лететь, Сказочная тайга, Девушки как звёзды, Ясный мой свет, Три белых коня, РОССИЯ-МАМА, Оранжевое солнце, Новый год, Батарейка">
-          <div class="t-cell">Три полоски</div>
-          <div class="t-cell">Лучший город Земли</div>
-          <div class="t-cell">Реальная жизнь</div>
-          <div class="t-cell">Снег идёт</div>
-          <div class="t-cell">Umbrella</div>
-          <div class="t-cell">Люби меня, люби</div>
-          <div class="t-cell">Лететь</div>
-          <div class="t-cell">Сказочная тайга</div>
-          <div class="t-cell">Девушки как звёзды</div>
-          <div class="t-cell">Ясный мой свет</div>
-          <div class="t-cell">Три белых коня</div>
-          <div class="t-cell">РОССИЯ-МАМА</div>
-          <div class="t-cell">Оранжевое солнце</div>
-          <div class="t-cell">Новый год</div>
-          <div class="t-cell">Батарейка</div>
+        <div class="t-grid" role="img" aria-label="Билет № 11: Три полоски — Animal ДжаZ; Лучший город Земли — Муслим Магомаев; Реальная жизнь — Вера Брежнева; Снег идёт — Глюкоза; Umbrella — Rihanna feat. Jay-Z; Люби меня, люби — Отпетые мошенники; Лететь — А-Мега; Сказочная тайга — Агата Кристи; Девушки как звёзды — Андрей Губин; Ясный мой свет — Татьяна Буланова; Три белых коня — Лариса Долина; РОССИЯ-МАМА — SHAMAN; Оранжевое солнце — Краски; Новый год — Стекловата; Батарейка — Жуки">
+          <div class="t-cell"><span class="t-title">Три полоски</span><span class="t-artist">Animal ДжаZ</span></div>
+          <div class="t-cell"><span class="t-title">Лучший город Земли</span><span class="t-artist">Муслим Магомаев</span></div>
+          <div class="t-cell"><span class="t-title">Реальная жизнь</span><span class="t-artist">Вера Брежнева</span></div>
+          <div class="t-cell"><span class="t-title">Снег идёт</span><span class="t-artist">Глюкоза</span></div>
+          <div class="t-cell"><span class="t-title">Umbrella</span><span class="t-artist">Rihanna feat. Jay-Z</span></div>
+          <div class="t-cell"><span class="t-title">Люби меня, люби</span><span class="t-artist">Отпетые мошенники</span></div>
+          <div class="t-cell"><span class="t-title">Лететь</span><span class="t-artist">А-Мега</span></div>
+          <div class="t-cell"><span class="t-title">Сказочная тайга</span><span class="t-artist">Агата Кристи</span></div>
+          <div class="t-cell"><span class="t-title">Девушки как звёзды</span><span class="t-artist">Андрей Губин</span></div>
+          <div class="t-cell"><span class="t-title">Ясный мой свет</span><span class="t-artist">Татьяна Буланова</span></div>
+          <div class="t-cell"><span class="t-title">Три белых коня</span><span class="t-artist">Лариса Долина</span></div>
+          <div class="t-cell"><span class="t-title">РОССИЯ-МАМА</span><span class="t-artist">SHAMAN</span></div>
+          <div class="t-cell"><span class="t-title">Оранжевое солнце</span><span class="t-artist">Краски</span></div>
+          <div class="t-cell"><span class="t-title">Новый год</span><span class="t-artist">Стекловата</span></div>
+          <div class="t-cell"><span class="t-title">Батарейка</span><span class="t-artist">Жуки</span></div>
         </div>
       </article>
       <div class="cutline" aria-hidden="true"><span>линия разреза</span></div>
-      <article class="ticket" data-ticket="12" data-songs="Happy New Year|Тулула|За тебя, Родина-мать|А на море белый песок|31-я весна|Останусь|Лучший город Земли|Маршрутка|Расскажи, Снегурочка, где была?|Ты не верь слезам|Знаешь ли ты|Часики|Районы-кварталы|Выхода нет|Кабы не было зимы">
+      <article class="ticket" data-ticket="12" data-songs="Happy New Year|Тулула|За тебя, Родина-мать|А на море белый песок|31-я весна|Останусь|Лучший город Земли|Маршрутка|Расскажи, Снегурочка, где была?|Ты не верь слезам|Знаешь ли ты|Часики|Районы-кварталы|Выхода нет|Кабы не было зимы" data-artists="ABBA|Чичерина|Любэ|Жанна Фриске|Ночные Снайперы|Город 312|Муслим Магомаев|IOWA|Клара Румянова и Анатолий Папанов (из м/ф «Ну, погоди!»)|Шура|МакSим|Валерия|Звери|Сплин|Валентина Толкунова (из м/ф «Зима в Простоквашино»)">
         <div class="t-head">
           <div class="brand">
             <span class="brand-mark" aria-hidden="true">❄</span>
             <div>
               <b>МУЗЫКАЛЬНОЕ ЛОТО</b>
-              <small>Новогодний выпуск · 47 песен</small>
+              <small>Новогодний выпуск</small>
             </div>
           </div>
           <div class="ticket-no"><span>БИЛЕТ</span><b>№ 12</b></div>
@@ -677,34 +688,34 @@ body{
           <b>С НОВЫМ ГОДОМ!</b>
           <span class="bulbs"><i></i><i></i><i></i><i></i></span>
         </div>
-        <div class="t-grid" role="img" aria-label="Билет № 12: песни Happy New Year, Тулула, За тебя, Родина-мать, А на море белый песок, 31-я весна, Останусь, Лучший город Земли, Маршрутка, Расскажи, Снегурочка, где была?, Ты не верь слезам, Знаешь ли ты, Часики, Районы-кварталы, Выхода нет, Кабы не было зимы">
-          <div class="t-cell">Happy New Year</div>
-          <div class="t-cell">Тулула</div>
-          <div class="t-cell">За тебя, Родина-мать</div>
-          <div class="t-cell long">А на море белый песок</div>
-          <div class="t-cell">31-я весна</div>
-          <div class="t-cell">Останусь</div>
-          <div class="t-cell">Лучший город Земли</div>
-          <div class="t-cell">Маршрутка</div>
-          <div class="t-cell xlong">Расскажи, Снегурочка, где была?</div>
-          <div class="t-cell">Ты не верь слезам</div>
-          <div class="t-cell">Знаешь ли ты</div>
-          <div class="t-cell">Часики</div>
-          <div class="t-cell">Районы-кварталы</div>
-          <div class="t-cell">Выхода нет</div>
-          <div class="t-cell">Кабы не было зимы</div>
+        <div class="t-grid" role="img" aria-label="Билет № 12: Happy New Year — ABBA; Тулула — Чичерина; За тебя, Родина-мать — Любэ; А на море белый песок — Жанна Фриске; 31-я весна — Ночные Снайперы; Останусь — Город 312; Лучший город Земли — Муслим Магомаев; Маршрутка — IOWA; Расскажи, Снегурочка, где была? — Клара Румянова и Анатолий Папанов (из м/ф «Ну, погоди!»); Ты не верь слезам — Шура; Знаешь ли ты — МакSим; Часики — Валерия; Районы-кварталы — Звери; Выхода нет — Сплин; Кабы не было зимы — Валентина Толкунова (из м/ф «Зима в Простоквашино»)">
+          <div class="t-cell"><span class="t-title">Happy New Year</span><span class="t-artist">ABBA</span></div>
+          <div class="t-cell"><span class="t-title">Тулула</span><span class="t-artist">Чичерина</span></div>
+          <div class="t-cell"><span class="t-title">За тебя, Родина-мать</span><span class="t-artist">Любэ</span></div>
+          <div class="t-cell"><span class="t-title long">А на море белый песок</span><span class="t-artist">Жанна Фриске</span></div>
+          <div class="t-cell"><span class="t-title">31-я весна</span><span class="t-artist">Ночные Снайперы</span></div>
+          <div class="t-cell"><span class="t-title">Останусь</span><span class="t-artist">Город 312</span></div>
+          <div class="t-cell"><span class="t-title">Лучший город Земли</span><span class="t-artist">Муслим Магомаев</span></div>
+          <div class="t-cell"><span class="t-title">Маршрутка</span><span class="t-artist">IOWA</span></div>
+          <div class="t-cell"><span class="t-title xlong">Расскажи, Снегурочка, где была?</span><span class="t-artist xlong">Клара Румянова и Анатолий Папанов (из м/ф «Ну, погоди!»)</span></div>
+          <div class="t-cell"><span class="t-title">Ты не верь слезам</span><span class="t-artist">Шура</span></div>
+          <div class="t-cell"><span class="t-title">Знаешь ли ты</span><span class="t-artist">МакSим</span></div>
+          <div class="t-cell"><span class="t-title">Часики</span><span class="t-artist">Валерия</span></div>
+          <div class="t-cell"><span class="t-title">Районы-кварталы</span><span class="t-artist">Звери</span></div>
+          <div class="t-cell"><span class="t-title">Выхода нет</span><span class="t-artist">Сплин</span></div>
+          <div class="t-cell"><span class="t-title">Кабы не было зимы</span><span class="t-artist xlong">Валентина Толкунова (из м/ф «Зима в Простоквашино»)</span></div>
         </div>
       </article>
     </section>
 
     <section class="sheet" aria-label="Лист 7 из 18">
-      <article class="ticket" data-ticket="13" data-songs="Кабы не было зимы|Расскажи, Снегурочка, где была?|Сказочная тайга|Ясный мой свет|Ночь|Роман|Кукла колдуна|Мой ненаглядный|Хоп хей лала лей|Ла-ла-ла|За тебя, Родина-мать|Матушка|Новогодняя|Город поёт|Дива">
+      <article class="ticket" data-ticket="13" data-songs="Кабы не было зимы|Расскажи, Снегурочка, где была?|Сказочная тайга|Ясный мой свет|Ночь|Роман|Кукла колдуна|Мой ненаглядный|Хоп хей лала лей|Ла-ла-ла|За тебя, Родина-мать|Матушка|Новогодняя|Город поёт|Дива" data-artists="Валентина Толкунова (из м/ф «Зима в Простоквашино»)|Клара Румянова и Анатолий Папанов (из м/ф «Ну, погоди!»)|Агата Кристи|Татьяна Буланова|Андрей Губин|Винтаж|Король и Шут|Татьяна Буланова|Леонид Агутин|Жанна Фриске|Любэ|Татьяна Куртукова|Дискотека Авария|The Hatters|Филипп Киркоров">
         <div class="t-head">
           <div class="brand">
             <span class="brand-mark" aria-hidden="true">❄</span>
             <div>
               <b>МУЗЫКАЛЬНОЕ ЛОТО</b>
-              <small>Новогодний выпуск · 47 песен</small>
+              <small>Новогодний выпуск</small>
             </div>
           </div>
           <div class="ticket-no"><span>БИЛЕТ</span><b>№ 13</b></div>
@@ -718,32 +729,32 @@ body{
           <b>С НОВЫМ ГОДОМ!</b>
           <span class="bulbs"><i></i><i></i><i></i><i></i></span>
         </div>
-        <div class="t-grid" role="img" aria-label="Билет № 13: песни Кабы не было зимы, Расскажи, Снегурочка, где была?, Сказочная тайга, Ясный мой свет, Ночь, Роман, Кукла колдуна, Мой ненаглядный, Хоп хей лала лей, Ла-ла-ла, За тебя, Родина-мать, Матушка, Новогодняя, Город поёт, Дива">
-          <div class="t-cell">Кабы не было зимы</div>
-          <div class="t-cell xlong">Расскажи, Снегурочка, где была?</div>
-          <div class="t-cell">Сказочная тайга</div>
-          <div class="t-cell">Ясный мой свет</div>
-          <div class="t-cell">Ночь</div>
-          <div class="t-cell">Роман</div>
-          <div class="t-cell">Кукла колдуна</div>
-          <div class="t-cell">Мой ненаглядный</div>
-          <div class="t-cell">Хоп хей лала лей</div>
-          <div class="t-cell">Ла-ла-ла</div>
-          <div class="t-cell">За тебя, Родина-мать</div>
-          <div class="t-cell">Матушка</div>
-          <div class="t-cell">Новогодняя</div>
-          <div class="t-cell">Город поёт</div>
-          <div class="t-cell">Дива</div>
+        <div class="t-grid" role="img" aria-label="Билет № 13: Кабы не было зимы — Валентина Толкунова (из м/ф «Зима в Простоквашино»); Расскажи, Снегурочка, где была? — Клара Румянова и Анатолий Папанов (из м/ф «Ну, погоди!»); Сказочная тайга — Агата Кристи; Ясный мой свет — Татьяна Буланова; Ночь — Андрей Губин; Роман — Винтаж; Кукла колдуна — Король и Шут; Мой ненаглядный — Татьяна Буланова; Хоп хей лала лей — Леонид Агутин; Ла-ла-ла — Жанна Фриске; За тебя, Родина-мать — Любэ; Матушка — Татьяна Куртукова; Новогодняя — Дискотека Авария; Город поёт — The Hatters; Дива — Филипп Киркоров">
+          <div class="t-cell"><span class="t-title">Кабы не было зимы</span><span class="t-artist xlong">Валентина Толкунова (из м/ф «Зима в Простоквашино»)</span></div>
+          <div class="t-cell"><span class="t-title xlong">Расскажи, Снегурочка, где была?</span><span class="t-artist xlong">Клара Румянова и Анатолий Папанов (из м/ф «Ну, погоди!»)</span></div>
+          <div class="t-cell"><span class="t-title">Сказочная тайга</span><span class="t-artist">Агата Кристи</span></div>
+          <div class="t-cell"><span class="t-title">Ясный мой свет</span><span class="t-artist">Татьяна Буланова</span></div>
+          <div class="t-cell"><span class="t-title">Ночь</span><span class="t-artist">Андрей Губин</span></div>
+          <div class="t-cell"><span class="t-title">Роман</span><span class="t-artist">Винтаж</span></div>
+          <div class="t-cell"><span class="t-title">Кукла колдуна</span><span class="t-artist">Король и Шут</span></div>
+          <div class="t-cell"><span class="t-title">Мой ненаглядный</span><span class="t-artist">Татьяна Буланова</span></div>
+          <div class="t-cell"><span class="t-title">Хоп хей лала лей</span><span class="t-artist">Леонид Агутин</span></div>
+          <div class="t-cell"><span class="t-title">Ла-ла-ла</span><span class="t-artist">Жанна Фриске</span></div>
+          <div class="t-cell"><span class="t-title">За тебя, Родина-мать</span><span class="t-artist">Любэ</span></div>
+          <div class="t-cell"><span class="t-title">Матушка</span><span class="t-artist">Татьяна Куртукова</span></div>
+          <div class="t-cell"><span class="t-title">Новогодняя</span><span class="t-artist">Дискотека Авария</span></div>
+          <div class="t-cell"><span class="t-title">Город поёт</span><span class="t-artist">The Hatters</span></div>
+          <div class="t-cell"><span class="t-title">Дива</span><span class="t-artist">Филипп Киркоров</span></div>
         </div>
       </article>
       <div class="cutline" aria-hidden="true"><span>линия разреза</span></div>
-      <article class="ticket" data-ticket="14" data-songs="Батарейка|Лететь|Хоп хей лала лей|Мой ненаглядный|Разговор со счастьем|Новый год|Выхода нет|Вперёд, Россия!|Л.М.Л.|Останусь|Три полоски|Пять минут|Роман|Люби меня, люби|РОССИЯ-МАМА">
+      <article class="ticket" data-ticket="14" data-songs="Батарейка|Лететь|Хоп хей лала лей|Мой ненаглядный|Разговор со счастьем|Новый год|Выхода нет|Вперёд, Россия!|Л.М.Л.|Останусь|Три полоски|Пять минут|Роман|Люби меня, люби|РОССИЯ-МАМА" data-artists="Жуки|А-Мега|Леонид Агутин|Татьяна Буланова|Валерий Золотухин|Стекловата|Сплин|Олег Газманов|ВИА Гра|Город 312|Animal ДжаZ|Людмила Гурченко (из к/ф «Карнавальная ночь»)|Винтаж|Отпетые мошенники|SHAMAN">
         <div class="t-head">
           <div class="brand">
             <span class="brand-mark" aria-hidden="true">❄</span>
             <div>
               <b>МУЗЫКАЛЬНОЕ ЛОТО</b>
-              <small>Новогодний выпуск · 47 песен</small>
+              <small>Новогодний выпуск</small>
             </div>
           </div>
           <div class="ticket-no"><span>БИЛЕТ</span><b>№ 14</b></div>
@@ -757,34 +768,34 @@ body{
           <b>С НОВЫМ ГОДОМ!</b>
           <span class="bulbs"><i></i><i></i><i></i><i></i></span>
         </div>
-        <div class="t-grid" role="img" aria-label="Билет № 14: песни Батарейка, Лететь, Хоп хей лала лей, Мой ненаглядный, Разговор со счастьем, Новый год, Выхода нет, Вперёд, Россия!, Л.М.Л., Останусь, Три полоски, Пять минут, Роман, Люби меня, люби, РОССИЯ-МАМА">
-          <div class="t-cell">Батарейка</div>
-          <div class="t-cell">Лететь</div>
-          <div class="t-cell">Хоп хей лала лей</div>
-          <div class="t-cell">Мой ненаглядный</div>
-          <div class="t-cell">Разговор со счастьем</div>
-          <div class="t-cell">Новый год</div>
-          <div class="t-cell">Выхода нет</div>
-          <div class="t-cell">Вперёд, Россия!</div>
-          <div class="t-cell">Л.М.Л.</div>
-          <div class="t-cell">Останусь</div>
-          <div class="t-cell">Три полоски</div>
-          <div class="t-cell">Пять минут</div>
-          <div class="t-cell">Роман</div>
-          <div class="t-cell">Люби меня, люби</div>
-          <div class="t-cell">РОССИЯ-МАМА</div>
+        <div class="t-grid" role="img" aria-label="Билет № 14: Батарейка — Жуки; Лететь — А-Мега; Хоп хей лала лей — Леонид Агутин; Мой ненаглядный — Татьяна Буланова; Разговор со счастьем — Валерий Золотухин; Новый год — Стекловата; Выхода нет — Сплин; Вперёд, Россия! — Олег Газманов; Л.М.Л. — ВИА Гра; Останусь — Город 312; Три полоски — Animal ДжаZ; Пять минут — Людмила Гурченко (из к/ф «Карнавальная ночь»); Роман — Винтаж; Люби меня, люби — Отпетые мошенники; РОССИЯ-МАМА — SHAMAN">
+          <div class="t-cell"><span class="t-title">Батарейка</span><span class="t-artist">Жуки</span></div>
+          <div class="t-cell"><span class="t-title">Лететь</span><span class="t-artist">А-Мега</span></div>
+          <div class="t-cell"><span class="t-title">Хоп хей лала лей</span><span class="t-artist">Леонид Агутин</span></div>
+          <div class="t-cell"><span class="t-title">Мой ненаглядный</span><span class="t-artist">Татьяна Буланова</span></div>
+          <div class="t-cell"><span class="t-title">Разговор со счастьем</span><span class="t-artist">Валерий Золотухин</span></div>
+          <div class="t-cell"><span class="t-title">Новый год</span><span class="t-artist">Стекловата</span></div>
+          <div class="t-cell"><span class="t-title">Выхода нет</span><span class="t-artist">Сплин</span></div>
+          <div class="t-cell"><span class="t-title">Вперёд, Россия!</span><span class="t-artist">Олег Газманов</span></div>
+          <div class="t-cell"><span class="t-title">Л.М.Л.</span><span class="t-artist">ВИА Гра</span></div>
+          <div class="t-cell"><span class="t-title">Останусь</span><span class="t-artist">Город 312</span></div>
+          <div class="t-cell"><span class="t-title">Три полоски</span><span class="t-artist">Animal ДжаZ</span></div>
+          <div class="t-cell"><span class="t-title">Пять минут</span><span class="t-artist xlong">Людмила Гурченко (из к/ф «Карнавальная ночь»)</span></div>
+          <div class="t-cell"><span class="t-title">Роман</span><span class="t-artist">Винтаж</span></div>
+          <div class="t-cell"><span class="t-title">Люби меня, люби</span><span class="t-artist">Отпетые мошенники</span></div>
+          <div class="t-cell"><span class="t-title">РОССИЯ-МАМА</span><span class="t-artist">SHAMAN</span></div>
         </div>
       </article>
     </section>
 
     <section class="sheet" aria-label="Лист 8 из 18">
-      <article class="ticket" data-ticket="15" data-songs="Дива|За тебя, Родина-мать|Ночь|Районы-кварталы|Тулула|31-я весна|Umbrella|Новогодняя|Часики|Матушка|А на море белый песок|Девушки как звёзды|Ла-ла-ла|Три белых коня|Звенит январская вьюга">
+      <article class="ticket" data-ticket="15" data-songs="Дива|За тебя, Родина-мать|Ночь|Районы-кварталы|Тулула|31-я весна|Umbrella|Новогодняя|Часики|Матушка|А на море белый песок|Девушки как звёзды|Ла-ла-ла|Три белых коня|Звенит январская вьюга" data-artists="Филипп Киркоров|Любэ|Андрей Губин|Звери|Чичерина|Ночные Снайперы|Rihanna feat. Jay-Z|Дискотека Авария|Валерия|Татьяна Куртукова|Жанна Фриске|Андрей Губин|Жанна Фриске|Лариса Долина|Нина Бродская (из к/ф «Иван Васильевич меняет профессию»)">
         <div class="t-head">
           <div class="brand">
             <span class="brand-mark" aria-hidden="true">❄</span>
             <div>
               <b>МУЗЫКАЛЬНОЕ ЛОТО</b>
-              <small>Новогодний выпуск · 47 песен</small>
+              <small>Новогодний выпуск</small>
             </div>
           </div>
           <div class="ticket-no"><span>БИЛЕТ</span><b>№ 15</b></div>
@@ -798,32 +809,32 @@ body{
           <b>С НОВЫМ ГОДОМ!</b>
           <span class="bulbs"><i></i><i></i><i></i><i></i></span>
         </div>
-        <div class="t-grid" role="img" aria-label="Билет № 15: песни Дива, За тебя, Родина-мать, Ночь, Районы-кварталы, Тулула, 31-я весна, Umbrella, Новогодняя, Часики, Матушка, А на море белый песок, Девушки как звёзды, Ла-ла-ла, Три белых коня, Звенит январская вьюга">
-          <div class="t-cell">Дива</div>
-          <div class="t-cell">За тебя, Родина-мать</div>
-          <div class="t-cell">Ночь</div>
-          <div class="t-cell">Районы-кварталы</div>
-          <div class="t-cell">Тулула</div>
-          <div class="t-cell">31-я весна</div>
-          <div class="t-cell">Umbrella</div>
-          <div class="t-cell">Новогодняя</div>
-          <div class="t-cell">Часики</div>
-          <div class="t-cell">Матушка</div>
-          <div class="t-cell long">А на море белый песок</div>
-          <div class="t-cell">Девушки как звёзды</div>
-          <div class="t-cell">Ла-ла-ла</div>
-          <div class="t-cell">Три белых коня</div>
-          <div class="t-cell long">Звенит январская вьюга</div>
+        <div class="t-grid" role="img" aria-label="Билет № 15: Дива — Филипп Киркоров; За тебя, Родина-мать — Любэ; Ночь — Андрей Губин; Районы-кварталы — Звери; Тулула — Чичерина; 31-я весна — Ночные Снайперы; Umbrella — Rihanna feat. Jay-Z; Новогодняя — Дискотека Авария; Часики — Валерия; Матушка — Татьяна Куртукова; А на море белый песок — Жанна Фриске; Девушки как звёзды — Андрей Губин; Ла-ла-ла — Жанна Фриске; Три белых коня — Лариса Долина; Звенит январская вьюга — Нина Бродская (из к/ф «Иван Васильевич меняет профессию»)">
+          <div class="t-cell"><span class="t-title">Дива</span><span class="t-artist">Филипп Киркоров</span></div>
+          <div class="t-cell"><span class="t-title">За тебя, Родина-мать</span><span class="t-artist">Любэ</span></div>
+          <div class="t-cell"><span class="t-title">Ночь</span><span class="t-artist">Андрей Губин</span></div>
+          <div class="t-cell"><span class="t-title">Районы-кварталы</span><span class="t-artist">Звери</span></div>
+          <div class="t-cell"><span class="t-title">Тулула</span><span class="t-artist">Чичерина</span></div>
+          <div class="t-cell"><span class="t-title">31-я весна</span><span class="t-artist">Ночные Снайперы</span></div>
+          <div class="t-cell"><span class="t-title">Umbrella</span><span class="t-artist">Rihanna feat. Jay-Z</span></div>
+          <div class="t-cell"><span class="t-title">Новогодняя</span><span class="t-artist">Дискотека Авария</span></div>
+          <div class="t-cell"><span class="t-title">Часики</span><span class="t-artist">Валерия</span></div>
+          <div class="t-cell"><span class="t-title">Матушка</span><span class="t-artist">Татьяна Куртукова</span></div>
+          <div class="t-cell"><span class="t-title long">А на море белый песок</span><span class="t-artist">Жанна Фриске</span></div>
+          <div class="t-cell"><span class="t-title">Девушки как звёзды</span><span class="t-artist">Андрей Губин</span></div>
+          <div class="t-cell"><span class="t-title">Ла-ла-ла</span><span class="t-artist">Жанна Фриске</span></div>
+          <div class="t-cell"><span class="t-title">Три белых коня</span><span class="t-artist">Лариса Долина</span></div>
+          <div class="t-cell"><span class="t-title long">Звенит январская вьюга</span><span class="t-artist xlong">Нина Бродская (из к/ф «Иван Васильевич меняет профессию»)</span></div>
         </div>
       </article>
       <div class="cutline" aria-hidden="true"><span>линия разреза</span></div>
-      <article class="ticket" data-ticket="16" data-songs="Маршрутка|Разговор со счастьем|Вперёд, Россия!|РОССИЯ-МАМА|Оранжевое солнце|Беспечный ангел|Апельсиновая песня|Ты не верь слезам|Moscow Never Sleeps|Снег идёт|Happy New Year|Город поёт|Ночь|Знаешь ли ты|Три полоски">
+      <article class="ticket" data-ticket="16" data-songs="Маршрутка|Разговор со счастьем|Вперёд, Россия!|РОССИЯ-МАМА|Оранжевое солнце|Беспечный ангел|Апельсиновая песня|Ты не верь слезам|Moscow Never Sleeps|Снег идёт|Happy New Year|Город поёт|Ночь|Знаешь ли ты|Три полоски" data-artists="IOWA|Валерий Золотухин|Олег Газманов|SHAMAN|Краски|Ария|Блестящие|Шура|DJ Smash|Глюкоза|ABBA|The Hatters|Андрей Губин|МакSим|Animal ДжаZ">
         <div class="t-head">
           <div class="brand">
             <span class="brand-mark" aria-hidden="true">❄</span>
             <div>
               <b>МУЗЫКАЛЬНОЕ ЛОТО</b>
-              <small>Новогодний выпуск · 47 песен</small>
+              <small>Новогодний выпуск</small>
             </div>
           </div>
           <div class="ticket-no"><span>БИЛЕТ</span><b>№ 16</b></div>
@@ -837,34 +848,34 @@ body{
           <b>С НОВЫМ ГОДОМ!</b>
           <span class="bulbs"><i></i><i></i><i></i><i></i></span>
         </div>
-        <div class="t-grid" role="img" aria-label="Билет № 16: песни Маршрутка, Разговор со счастьем, Вперёд, Россия!, РОССИЯ-МАМА, Оранжевое солнце, Беспечный ангел, Апельсиновая песня, Ты не верь слезам, Moscow Never Sleeps, Снег идёт, Happy New Year, Город поёт, Ночь, Знаешь ли ты, Три полоски">
-          <div class="t-cell">Маршрутка</div>
-          <div class="t-cell">Разговор со счастьем</div>
-          <div class="t-cell">Вперёд, Россия!</div>
-          <div class="t-cell">РОССИЯ-МАМА</div>
-          <div class="t-cell">Оранжевое солнце</div>
-          <div class="t-cell">Беспечный ангел</div>
-          <div class="t-cell">Апельсиновая песня</div>
-          <div class="t-cell">Ты не верь слезам</div>
-          <div class="t-cell">Moscow Never Sleeps</div>
-          <div class="t-cell">Снег идёт</div>
-          <div class="t-cell">Happy New Year</div>
-          <div class="t-cell">Город поёт</div>
-          <div class="t-cell">Ночь</div>
-          <div class="t-cell">Знаешь ли ты</div>
-          <div class="t-cell">Три полоски</div>
+        <div class="t-grid" role="img" aria-label="Билет № 16: Маршрутка — IOWA; Разговор со счастьем — Валерий Золотухин; Вперёд, Россия! — Олег Газманов; РОССИЯ-МАМА — SHAMAN; Оранжевое солнце — Краски; Беспечный ангел — Ария; Апельсиновая песня — Блестящие; Ты не верь слезам — Шура; Moscow Never Sleeps — DJ Smash; Снег идёт — Глюкоза; Happy New Year — ABBA; Город поёт — The Hatters; Ночь — Андрей Губин; Знаешь ли ты — МакSим; Три полоски — Animal ДжаZ">
+          <div class="t-cell"><span class="t-title">Маршрутка</span><span class="t-artist">IOWA</span></div>
+          <div class="t-cell"><span class="t-title">Разговор со счастьем</span><span class="t-artist">Валерий Золотухин</span></div>
+          <div class="t-cell"><span class="t-title">Вперёд, Россия!</span><span class="t-artist">Олег Газманов</span></div>
+          <div class="t-cell"><span class="t-title">РОССИЯ-МАМА</span><span class="t-artist">SHAMAN</span></div>
+          <div class="t-cell"><span class="t-title">Оранжевое солнце</span><span class="t-artist">Краски</span></div>
+          <div class="t-cell"><span class="t-title">Беспечный ангел</span><span class="t-artist">Ария</span></div>
+          <div class="t-cell"><span class="t-title">Апельсиновая песня</span><span class="t-artist">Блестящие</span></div>
+          <div class="t-cell"><span class="t-title">Ты не верь слезам</span><span class="t-artist">Шура</span></div>
+          <div class="t-cell"><span class="t-title">Moscow Never Sleeps</span><span class="t-artist">DJ Smash</span></div>
+          <div class="t-cell"><span class="t-title">Снег идёт</span><span class="t-artist">Глюкоза</span></div>
+          <div class="t-cell"><span class="t-title">Happy New Year</span><span class="t-artist">ABBA</span></div>
+          <div class="t-cell"><span class="t-title">Город поёт</span><span class="t-artist">The Hatters</span></div>
+          <div class="t-cell"><span class="t-title">Ночь</span><span class="t-artist">Андрей Губин</span></div>
+          <div class="t-cell"><span class="t-title">Знаешь ли ты</span><span class="t-artist">МакSим</span></div>
+          <div class="t-cell"><span class="t-title">Три полоски</span><span class="t-artist">Animal ДжаZ</span></div>
         </div>
       </article>
     </section>
 
     <section class="sheet" aria-label="Лист 9 из 18">
-      <article class="ticket" data-ticket="17" data-songs="Люби меня, люби|Пять минут|Ясный мой свет|Оранжевое солнце|А на море белый песок|Батарейка|Тулула|Лучший город Земли|Новый год|Расскажи, Снегурочка, где была?|Л.М.Л.|Хоп хей лала лей|Сказочная тайга|Реальная жизнь|Мой ненаглядный">
+      <article class="ticket" data-ticket="17" data-songs="Люби меня, люби|Пять минут|Ясный мой свет|Оранжевое солнце|А на море белый песок|Батарейка|Тулула|Лучший город Земли|Новый год|Расскажи, Снегурочка, где была?|Л.М.Л.|Хоп хей лала лей|Сказочная тайга|Реальная жизнь|Мой ненаглядный" data-artists="Отпетые мошенники|Людмила Гурченко (из к/ф «Карнавальная ночь»)|Татьяна Буланова|Краски|Жанна Фриске|Жуки|Чичерина|Муслим Магомаев|Стекловата|Клара Румянова и Анатолий Папанов (из м/ф «Ну, погоди!»)|ВИА Гра|Леонид Агутин|Агата Кристи|Вера Брежнева|Татьяна Буланова">
         <div class="t-head">
           <div class="brand">
             <span class="brand-mark" aria-hidden="true">❄</span>
             <div>
               <b>МУЗЫКАЛЬНОЕ ЛОТО</b>
-              <small>Новогодний выпуск · 47 песен</small>
+              <small>Новогодний выпуск</small>
             </div>
           </div>
           <div class="ticket-no"><span>БИЛЕТ</span><b>№ 17</b></div>
@@ -878,32 +889,32 @@ body{
           <b>С НОВЫМ ГОДОМ!</b>
           <span class="bulbs"><i></i><i></i><i></i><i></i></span>
         </div>
-        <div class="t-grid" role="img" aria-label="Билет № 17: песни Люби меня, люби, Пять минут, Ясный мой свет, Оранжевое солнце, А на море белый песок, Батарейка, Тулула, Лучший город Земли, Новый год, Расскажи, Снегурочка, где была?, Л.М.Л., Хоп хей лала лей, Сказочная тайга, Реальная жизнь, Мой ненаглядный">
-          <div class="t-cell">Люби меня, люби</div>
-          <div class="t-cell">Пять минут</div>
-          <div class="t-cell">Ясный мой свет</div>
-          <div class="t-cell">Оранжевое солнце</div>
-          <div class="t-cell long">А на море белый песок</div>
-          <div class="t-cell">Батарейка</div>
-          <div class="t-cell">Тулула</div>
-          <div class="t-cell">Лучший город Земли</div>
-          <div class="t-cell">Новый год</div>
-          <div class="t-cell xlong">Расскажи, Снегурочка, где была?</div>
-          <div class="t-cell">Л.М.Л.</div>
-          <div class="t-cell">Хоп хей лала лей</div>
-          <div class="t-cell">Сказочная тайга</div>
-          <div class="t-cell">Реальная жизнь</div>
-          <div class="t-cell">Мой ненаглядный</div>
+        <div class="t-grid" role="img" aria-label="Билет № 17: Люби меня, люби — Отпетые мошенники; Пять минут — Людмила Гурченко (из к/ф «Карнавальная ночь»); Ясный мой свет — Татьяна Буланова; Оранжевое солнце — Краски; А на море белый песок — Жанна Фриске; Батарейка — Жуки; Тулула — Чичерина; Лучший город Земли — Муслим Магомаев; Новый год — Стекловата; Расскажи, Снегурочка, где была? — Клара Румянова и Анатолий Папанов (из м/ф «Ну, погоди!»); Л.М.Л. — ВИА Гра; Хоп хей лала лей — Леонид Агутин; Сказочная тайга — Агата Кристи; Реальная жизнь — Вера Брежнева; Мой ненаглядный — Татьяна Буланова">
+          <div class="t-cell"><span class="t-title">Люби меня, люби</span><span class="t-artist">Отпетые мошенники</span></div>
+          <div class="t-cell"><span class="t-title">Пять минут</span><span class="t-artist xlong">Людмила Гурченко (из к/ф «Карнавальная ночь»)</span></div>
+          <div class="t-cell"><span class="t-title">Ясный мой свет</span><span class="t-artist">Татьяна Буланова</span></div>
+          <div class="t-cell"><span class="t-title">Оранжевое солнце</span><span class="t-artist">Краски</span></div>
+          <div class="t-cell"><span class="t-title long">А на море белый песок</span><span class="t-artist">Жанна Фриске</span></div>
+          <div class="t-cell"><span class="t-title">Батарейка</span><span class="t-artist">Жуки</span></div>
+          <div class="t-cell"><span class="t-title">Тулула</span><span class="t-artist">Чичерина</span></div>
+          <div class="t-cell"><span class="t-title">Лучший город Земли</span><span class="t-artist">Муслим Магомаев</span></div>
+          <div class="t-cell"><span class="t-title">Новый год</span><span class="t-artist">Стекловата</span></div>
+          <div class="t-cell"><span class="t-title xlong">Расскажи, Снегурочка, где была?</span><span class="t-artist xlong">Клара Румянова и Анатолий Папанов (из м/ф «Ну, погоди!»)</span></div>
+          <div class="t-cell"><span class="t-title">Л.М.Л.</span><span class="t-artist">ВИА Гра</span></div>
+          <div class="t-cell"><span class="t-title">Хоп хей лала лей</span><span class="t-artist">Леонид Агутин</span></div>
+          <div class="t-cell"><span class="t-title">Сказочная тайга</span><span class="t-artist">Агата Кристи</span></div>
+          <div class="t-cell"><span class="t-title">Реальная жизнь</span><span class="t-artist">Вера Брежнева</span></div>
+          <div class="t-cell"><span class="t-title">Мой ненаглядный</span><span class="t-artist">Татьяна Буланова</span></div>
         </div>
       </article>
       <div class="cutline" aria-hidden="true"><span>линия разреза</span></div>
-      <article class="ticket" data-ticket="18" data-songs="Happy New Year|Umbrella|Останусь|31-я весна|Три белых коня|Знаешь ли ты|Кабы не было зимы|Районы-кварталы|Матушка|Новогодняя|Девушки как звёзды|Лететь|Часики|Маршрутка|Город поёт">
+      <article class="ticket" data-ticket="18" data-songs="Happy New Year|Umbrella|Останусь|31-я весна|Три белых коня|Знаешь ли ты|Кабы не было зимы|Районы-кварталы|Матушка|Новогодняя|Девушки как звёзды|Лететь|Часики|Маршрутка|Город поёт" data-artists="ABBA|Rihanna feat. Jay-Z|Город 312|Ночные Снайперы|Лариса Долина|МакSим|Валентина Толкунова (из м/ф «Зима в Простоквашино»)|Звери|Татьяна Куртукова|Дискотека Авария|Андрей Губин|А-Мега|Валерия|IOWA|The Hatters">
         <div class="t-head">
           <div class="brand">
             <span class="brand-mark" aria-hidden="true">❄</span>
             <div>
               <b>МУЗЫКАЛЬНОЕ ЛОТО</b>
-              <small>Новогодний выпуск · 47 песен</small>
+              <small>Новогодний выпуск</small>
             </div>
           </div>
           <div class="ticket-no"><span>БИЛЕТ</span><b>№ 18</b></div>
@@ -917,34 +928,34 @@ body{
           <b>С НОВЫМ ГОДОМ!</b>
           <span class="bulbs"><i></i><i></i><i></i><i></i></span>
         </div>
-        <div class="t-grid" role="img" aria-label="Билет № 18: песни Happy New Year, Umbrella, Останусь, 31-я весна, Три белых коня, Знаешь ли ты, Кабы не было зимы, Районы-кварталы, Матушка, Новогодняя, Девушки как звёзды, Лететь, Часики, Маршрутка, Город поёт">
-          <div class="t-cell">Happy New Year</div>
-          <div class="t-cell">Umbrella</div>
-          <div class="t-cell">Останусь</div>
-          <div class="t-cell">31-я весна</div>
-          <div class="t-cell">Три белых коня</div>
-          <div class="t-cell">Знаешь ли ты</div>
-          <div class="t-cell">Кабы не было зимы</div>
-          <div class="t-cell">Районы-кварталы</div>
-          <div class="t-cell">Матушка</div>
-          <div class="t-cell">Новогодняя</div>
-          <div class="t-cell">Девушки как звёзды</div>
-          <div class="t-cell">Лететь</div>
-          <div class="t-cell">Часики</div>
-          <div class="t-cell">Маршрутка</div>
-          <div class="t-cell">Город поёт</div>
+        <div class="t-grid" role="img" aria-label="Билет № 18: Happy New Year — ABBA; Umbrella — Rihanna feat. Jay-Z; Останусь — Город 312; 31-я весна — Ночные Снайперы; Три белых коня — Лариса Долина; Знаешь ли ты — МакSим; Кабы не было зимы — Валентина Толкунова (из м/ф «Зима в Простоквашино»); Районы-кварталы — Звери; Матушка — Татьяна Куртукова; Новогодняя — Дискотека Авария; Девушки как звёзды — Андрей Губин; Лететь — А-Мега; Часики — Валерия; Маршрутка — IOWA; Город поёт — The Hatters">
+          <div class="t-cell"><span class="t-title">Happy New Year</span><span class="t-artist">ABBA</span></div>
+          <div class="t-cell"><span class="t-title">Umbrella</span><span class="t-artist">Rihanna feat. Jay-Z</span></div>
+          <div class="t-cell"><span class="t-title">Останусь</span><span class="t-artist">Город 312</span></div>
+          <div class="t-cell"><span class="t-title">31-я весна</span><span class="t-artist">Ночные Снайперы</span></div>
+          <div class="t-cell"><span class="t-title">Три белых коня</span><span class="t-artist">Лариса Долина</span></div>
+          <div class="t-cell"><span class="t-title">Знаешь ли ты</span><span class="t-artist">МакSим</span></div>
+          <div class="t-cell"><span class="t-title">Кабы не было зимы</span><span class="t-artist xlong">Валентина Толкунова (из м/ф «Зима в Простоквашино»)</span></div>
+          <div class="t-cell"><span class="t-title">Районы-кварталы</span><span class="t-artist">Звери</span></div>
+          <div class="t-cell"><span class="t-title">Матушка</span><span class="t-artist">Татьяна Куртукова</span></div>
+          <div class="t-cell"><span class="t-title">Новогодняя</span><span class="t-artist">Дискотека Авария</span></div>
+          <div class="t-cell"><span class="t-title">Девушки как звёзды</span><span class="t-artist">Андрей Губин</span></div>
+          <div class="t-cell"><span class="t-title">Лететь</span><span class="t-artist">А-Мега</span></div>
+          <div class="t-cell"><span class="t-title">Часики</span><span class="t-artist">Валерия</span></div>
+          <div class="t-cell"><span class="t-title">Маршрутка</span><span class="t-artist">IOWA</span></div>
+          <div class="t-cell"><span class="t-title">Город поёт</span><span class="t-artist">The Hatters</span></div>
         </div>
       </article>
     </section>
 
     <section class="sheet" aria-label="Лист 10 из 18">
-      <article class="ticket" data-ticket="19" data-songs="Три полоски|Дива|Снег идёт|Звенит январская вьюга|За тебя, Родина-мать|Кукла колдуна|Апельсиновая песня|Moscow Never Sleeps|Ты не верь слезам|Выхода нет|Роман|Ясный мой свет|Беспечный ангел|Реальная жизнь|Новогодняя">
+      <article class="ticket" data-ticket="19" data-songs="Три полоски|Дива|Снег идёт|Звенит январская вьюга|За тебя, Родина-мать|Кукла колдуна|Апельсиновая песня|Moscow Never Sleeps|Ты не верь слезам|Выхода нет|Роман|Ясный мой свет|Беспечный ангел|Реальная жизнь|Новогодняя" data-artists="Animal ДжаZ|Филипп Киркоров|Глюкоза|Нина Бродская (из к/ф «Иван Васильевич меняет профессию»)|Любэ|Король и Шут|Блестящие|DJ Smash|Шура|Сплин|Винтаж|Татьяна Буланова|Ария|Вера Брежнева|Дискотека Авария">
         <div class="t-head">
           <div class="brand">
             <span class="brand-mark" aria-hidden="true">❄</span>
             <div>
               <b>МУЗЫКАЛЬНОЕ ЛОТО</b>
-              <small>Новогодний выпуск · 47 песен</small>
+              <small>Новогодний выпуск</small>
             </div>
           </div>
           <div class="ticket-no"><span>БИЛЕТ</span><b>№ 19</b></div>
@@ -958,32 +969,32 @@ body{
           <b>С НОВЫМ ГОДОМ!</b>
           <span class="bulbs"><i></i><i></i><i></i><i></i></span>
         </div>
-        <div class="t-grid" role="img" aria-label="Билет № 19: песни Три полоски, Дива, Снег идёт, Звенит январская вьюга, За тебя, Родина-мать, Кукла колдуна, Апельсиновая песня, Moscow Never Sleeps, Ты не верь слезам, Выхода нет, Роман, Ясный мой свет, Беспечный ангел, Реальная жизнь, Новогодняя">
-          <div class="t-cell">Три полоски</div>
-          <div class="t-cell">Дива</div>
-          <div class="t-cell">Снег идёт</div>
-          <div class="t-cell long">Звенит январская вьюга</div>
-          <div class="t-cell">За тебя, Родина-мать</div>
-          <div class="t-cell">Кукла колдуна</div>
-          <div class="t-cell">Апельсиновая песня</div>
-          <div class="t-cell">Moscow Never Sleeps</div>
-          <div class="t-cell">Ты не верь слезам</div>
-          <div class="t-cell">Выхода нет</div>
-          <div class="t-cell">Роман</div>
-          <div class="t-cell">Ясный мой свет</div>
-          <div class="t-cell">Беспечный ангел</div>
-          <div class="t-cell">Реальная жизнь</div>
-          <div class="t-cell">Новогодняя</div>
+        <div class="t-grid" role="img" aria-label="Билет № 19: Три полоски — Animal ДжаZ; Дива — Филипп Киркоров; Снег идёт — Глюкоза; Звенит январская вьюга — Нина Бродская (из к/ф «Иван Васильевич меняет профессию»); За тебя, Родина-мать — Любэ; Кукла колдуна — Король и Шут; Апельсиновая песня — Блестящие; Moscow Never Sleeps — DJ Smash; Ты не верь слезам — Шура; Выхода нет — Сплин; Роман — Винтаж; Ясный мой свет — Татьяна Буланова; Беспечный ангел — Ария; Реальная жизнь — Вера Брежнева; Новогодняя — Дискотека Авария">
+          <div class="t-cell"><span class="t-title">Три полоски</span><span class="t-artist">Animal ДжаZ</span></div>
+          <div class="t-cell"><span class="t-title">Дива</span><span class="t-artist">Филипп Киркоров</span></div>
+          <div class="t-cell"><span class="t-title">Снег идёт</span><span class="t-artist">Глюкоза</span></div>
+          <div class="t-cell"><span class="t-title long">Звенит январская вьюга</span><span class="t-artist xlong">Нина Бродская (из к/ф «Иван Васильевич меняет профессию»)</span></div>
+          <div class="t-cell"><span class="t-title">За тебя, Родина-мать</span><span class="t-artist">Любэ</span></div>
+          <div class="t-cell"><span class="t-title">Кукла колдуна</span><span class="t-artist">Король и Шут</span></div>
+          <div class="t-cell"><span class="t-title">Апельсиновая песня</span><span class="t-artist">Блестящие</span></div>
+          <div class="t-cell"><span class="t-title">Moscow Never Sleeps</span><span class="t-artist">DJ Smash</span></div>
+          <div class="t-cell"><span class="t-title">Ты не верь слезам</span><span class="t-artist">Шура</span></div>
+          <div class="t-cell"><span class="t-title">Выхода нет</span><span class="t-artist">Сплин</span></div>
+          <div class="t-cell"><span class="t-title">Роман</span><span class="t-artist">Винтаж</span></div>
+          <div class="t-cell"><span class="t-title">Ясный мой свет</span><span class="t-artist">Татьяна Буланова</span></div>
+          <div class="t-cell"><span class="t-title">Беспечный ангел</span><span class="t-artist">Ария</span></div>
+          <div class="t-cell"><span class="t-title">Реальная жизнь</span><span class="t-artist">Вера Брежнева</span></div>
+          <div class="t-cell"><span class="t-title">Новогодняя</span><span class="t-artist">Дискотека Авария</span></div>
         </div>
       </article>
       <div class="cutline" aria-hidden="true"><span>линия разреза</span></div>
-      <article class="ticket" data-ticket="20" data-songs="Л.М.Л.|Ла-ла-ла|Три белых коня|Выхода нет|Роман|Расскажи, Снегурочка, где была?|Реальная жизнь|Ночь|Хоп хей лала лей|Сказочная тайга|Тулула|Кабы не было зимы|Лететь|РОССИЯ-МАМА|Звенит январская вьюга">
+      <article class="ticket" data-ticket="20" data-songs="Л.М.Л.|Ла-ла-ла|Три белых коня|Выхода нет|Роман|Расскажи, Снегурочка, где была?|Реальная жизнь|Ночь|Хоп хей лала лей|Сказочная тайга|Тулула|Кабы не было зимы|Лететь|РОССИЯ-МАМА|Звенит январская вьюга" data-artists="ВИА Гра|Жанна Фриске|Лариса Долина|Сплин|Винтаж|Клара Румянова и Анатолий Папанов (из м/ф «Ну, погоди!»)|Вера Брежнева|Андрей Губин|Леонид Агутин|Агата Кристи|Чичерина|Валентина Толкунова (из м/ф «Зима в Простоквашино»)|А-Мега|SHAMAN|Нина Бродская (из к/ф «Иван Васильевич меняет профессию»)">
         <div class="t-head">
           <div class="brand">
             <span class="brand-mark" aria-hidden="true">❄</span>
             <div>
               <b>МУЗЫКАЛЬНОЕ ЛОТО</b>
-              <small>Новогодний выпуск · 47 песен</small>
+              <small>Новогодний выпуск</small>
             </div>
           </div>
           <div class="ticket-no"><span>БИЛЕТ</span><b>№ 20</b></div>
@@ -997,34 +1008,34 @@ body{
           <b>С НОВЫМ ГОДОМ!</b>
           <span class="bulbs"><i></i><i></i><i></i><i></i></span>
         </div>
-        <div class="t-grid" role="img" aria-label="Билет № 20: песни Л.М.Л., Ла-ла-ла, Три белых коня, Выхода нет, Роман, Расскажи, Снегурочка, где была?, Реальная жизнь, Ночь, Хоп хей лала лей, Сказочная тайга, Тулула, Кабы не было зимы, Лететь, РОССИЯ-МАМА, Звенит январская вьюга">
-          <div class="t-cell">Л.М.Л.</div>
-          <div class="t-cell">Ла-ла-ла</div>
-          <div class="t-cell">Три белых коня</div>
-          <div class="t-cell">Выхода нет</div>
-          <div class="t-cell">Роман</div>
-          <div class="t-cell xlong">Расскажи, Снегурочка, где была?</div>
-          <div class="t-cell">Реальная жизнь</div>
-          <div class="t-cell">Ночь</div>
-          <div class="t-cell">Хоп хей лала лей</div>
-          <div class="t-cell">Сказочная тайга</div>
-          <div class="t-cell">Тулула</div>
-          <div class="t-cell">Кабы не было зимы</div>
-          <div class="t-cell">Лететь</div>
-          <div class="t-cell">РОССИЯ-МАМА</div>
-          <div class="t-cell long">Звенит январская вьюга</div>
+        <div class="t-grid" role="img" aria-label="Билет № 20: Л.М.Л. — ВИА Гра; Ла-ла-ла — Жанна Фриске; Три белых коня — Лариса Долина; Выхода нет — Сплин; Роман — Винтаж; Расскажи, Снегурочка, где была? — Клара Румянова и Анатолий Папанов (из м/ф «Ну, погоди!»); Реальная жизнь — Вера Брежнева; Ночь — Андрей Губин; Хоп хей лала лей — Леонид Агутин; Сказочная тайга — Агата Кристи; Тулула — Чичерина; Кабы не было зимы — Валентина Толкунова (из м/ф «Зима в Простоквашино»); Лететь — А-Мега; РОССИЯ-МАМА — SHAMAN; Звенит январская вьюга — Нина Бродская (из к/ф «Иван Васильевич меняет профессию»)">
+          <div class="t-cell"><span class="t-title">Л.М.Л.</span><span class="t-artist">ВИА Гра</span></div>
+          <div class="t-cell"><span class="t-title">Ла-ла-ла</span><span class="t-artist">Жанна Фриске</span></div>
+          <div class="t-cell"><span class="t-title">Три белых коня</span><span class="t-artist">Лариса Долина</span></div>
+          <div class="t-cell"><span class="t-title">Выхода нет</span><span class="t-artist">Сплин</span></div>
+          <div class="t-cell"><span class="t-title">Роман</span><span class="t-artist">Винтаж</span></div>
+          <div class="t-cell"><span class="t-title xlong">Расскажи, Снегурочка, где была?</span><span class="t-artist xlong">Клара Румянова и Анатолий Папанов (из м/ф «Ну, погоди!»)</span></div>
+          <div class="t-cell"><span class="t-title">Реальная жизнь</span><span class="t-artist">Вера Брежнева</span></div>
+          <div class="t-cell"><span class="t-title">Ночь</span><span class="t-artist">Андрей Губин</span></div>
+          <div class="t-cell"><span class="t-title">Хоп хей лала лей</span><span class="t-artist">Леонид Агутин</span></div>
+          <div class="t-cell"><span class="t-title">Сказочная тайга</span><span class="t-artist">Агата Кристи</span></div>
+          <div class="t-cell"><span class="t-title">Тулула</span><span class="t-artist">Чичерина</span></div>
+          <div class="t-cell"><span class="t-title">Кабы не было зимы</span><span class="t-artist xlong">Валентина Толкунова (из м/ф «Зима в Простоквашино»)</span></div>
+          <div class="t-cell"><span class="t-title">Лететь</span><span class="t-artist">А-Мега</span></div>
+          <div class="t-cell"><span class="t-title">РОССИЯ-МАМА</span><span class="t-artist">SHAMAN</span></div>
+          <div class="t-cell"><span class="t-title long">Звенит январская вьюга</span><span class="t-artist xlong">Нина Бродская (из к/ф «Иван Васильевич меняет профессию»)</span></div>
         </div>
       </article>
     </section>
 
     <section class="sheet" aria-label="Лист 11 из 18">
-      <article class="ticket" data-ticket="21" data-songs="Лучший город Земли|Вперёд, Россия!|Moscow Never Sleeps|Часики|Город поёт|31-я весна|Новый год|Знаешь ли ты|Апельсиновая песня|Happy New Year|Маршрутка|Мой ненаглядный|Пять минут|Районы-кварталы|Umbrella">
+      <article class="ticket" data-ticket="21" data-songs="Лучший город Земли|Вперёд, Россия!|Moscow Never Sleeps|Часики|Город поёт|31-я весна|Новый год|Знаешь ли ты|Апельсиновая песня|Happy New Year|Маршрутка|Мой ненаглядный|Пять минут|Районы-кварталы|Umbrella" data-artists="Муслим Магомаев|Олег Газманов|DJ Smash|Валерия|The Hatters|Ночные Снайперы|Стекловата|МакSим|Блестящие|ABBA|IOWA|Татьяна Буланова|Людмила Гурченко (из к/ф «Карнавальная ночь»)|Звери|Rihanna feat. Jay-Z">
         <div class="t-head">
           <div class="brand">
             <span class="brand-mark" aria-hidden="true">❄</span>
             <div>
               <b>МУЗЫКАЛЬНОЕ ЛОТО</b>
-              <small>Новогодний выпуск · 47 песен</small>
+              <small>Новогодний выпуск</small>
             </div>
           </div>
           <div class="ticket-no"><span>БИЛЕТ</span><b>№ 21</b></div>
@@ -1038,32 +1049,32 @@ body{
           <b>С НОВЫМ ГОДОМ!</b>
           <span class="bulbs"><i></i><i></i><i></i><i></i></span>
         </div>
-        <div class="t-grid" role="img" aria-label="Билет № 21: песни Лучший город Земли, Вперёд, Россия!, Moscow Never Sleeps, Часики, Город поёт, 31-я весна, Новый год, Знаешь ли ты, Апельсиновая песня, Happy New Year, Маршрутка, Мой ненаглядный, Пять минут, Районы-кварталы, Umbrella">
-          <div class="t-cell">Лучший город Земли</div>
-          <div class="t-cell">Вперёд, Россия!</div>
-          <div class="t-cell">Moscow Never Sleeps</div>
-          <div class="t-cell">Часики</div>
-          <div class="t-cell">Город поёт</div>
-          <div class="t-cell">31-я весна</div>
-          <div class="t-cell">Новый год</div>
-          <div class="t-cell">Знаешь ли ты</div>
-          <div class="t-cell">Апельсиновая песня</div>
-          <div class="t-cell">Happy New Year</div>
-          <div class="t-cell">Маршрутка</div>
-          <div class="t-cell">Мой ненаглядный</div>
-          <div class="t-cell">Пять минут</div>
-          <div class="t-cell">Районы-кварталы</div>
-          <div class="t-cell">Umbrella</div>
+        <div class="t-grid" role="img" aria-label="Билет № 21: Лучший город Земли — Муслим Магомаев; Вперёд, Россия! — Олег Газманов; Moscow Never Sleeps — DJ Smash; Часики — Валерия; Город поёт — The Hatters; 31-я весна — Ночные Снайперы; Новый год — Стекловата; Знаешь ли ты — МакSим; Апельсиновая песня — Блестящие; Happy New Year — ABBA; Маршрутка — IOWA; Мой ненаглядный — Татьяна Буланова; Пять минут — Людмила Гурченко (из к/ф «Карнавальная ночь»); Районы-кварталы — Звери; Umbrella — Rihanna feat. Jay-Z">
+          <div class="t-cell"><span class="t-title">Лучший город Земли</span><span class="t-artist">Муслим Магомаев</span></div>
+          <div class="t-cell"><span class="t-title">Вперёд, Россия!</span><span class="t-artist">Олег Газманов</span></div>
+          <div class="t-cell"><span class="t-title">Moscow Never Sleeps</span><span class="t-artist">DJ Smash</span></div>
+          <div class="t-cell"><span class="t-title">Часики</span><span class="t-artist">Валерия</span></div>
+          <div class="t-cell"><span class="t-title">Город поёт</span><span class="t-artist">The Hatters</span></div>
+          <div class="t-cell"><span class="t-title">31-я весна</span><span class="t-artist">Ночные Снайперы</span></div>
+          <div class="t-cell"><span class="t-title">Новый год</span><span class="t-artist">Стекловата</span></div>
+          <div class="t-cell"><span class="t-title">Знаешь ли ты</span><span class="t-artist">МакSим</span></div>
+          <div class="t-cell"><span class="t-title">Апельсиновая песня</span><span class="t-artist">Блестящие</span></div>
+          <div class="t-cell"><span class="t-title">Happy New Year</span><span class="t-artist">ABBA</span></div>
+          <div class="t-cell"><span class="t-title">Маршрутка</span><span class="t-artist">IOWA</span></div>
+          <div class="t-cell"><span class="t-title">Мой ненаглядный</span><span class="t-artist">Татьяна Буланова</span></div>
+          <div class="t-cell"><span class="t-title">Пять минут</span><span class="t-artist xlong">Людмила Гурченко (из к/ф «Карнавальная ночь»)</span></div>
+          <div class="t-cell"><span class="t-title">Районы-кварталы</span><span class="t-artist">Звери</span></div>
+          <div class="t-cell"><span class="t-title">Umbrella</span><span class="t-artist">Rihanna feat. Jay-Z</span></div>
         </div>
       </article>
       <div class="cutline" aria-hidden="true"><span>линия разреза</span></div>
-      <article class="ticket" data-ticket="22" data-songs="Апельсиновая песня|Снег идёт|Матушка|Останусь|Лететь|Л.М.Л.|А на море белый песок|Люби меня, люби|Беспечный ангел|Разговор со счастьем|Кукла колдуна|Ла-ла-ла|Три белых коня|Оранжевое солнце|Дива">
+      <article class="ticket" data-ticket="22" data-songs="Апельсиновая песня|Снег идёт|Матушка|Останусь|Лететь|Л.М.Л.|А на море белый песок|Люби меня, люби|Беспечный ангел|Разговор со счастьем|Кукла колдуна|Ла-ла-ла|Три белых коня|Оранжевое солнце|Дива" data-artists="Блестящие|Глюкоза|Татьяна Куртукова|Город 312|А-Мега|ВИА Гра|Жанна Фриске|Отпетые мошенники|Ария|Валерий Золотухин|Король и Шут|Жанна Фриске|Лариса Долина|Краски|Филипп Киркоров">
         <div class="t-head">
           <div class="brand">
             <span class="brand-mark" aria-hidden="true">❄</span>
             <div>
               <b>МУЗЫКАЛЬНОЕ ЛОТО</b>
-              <small>Новогодний выпуск · 47 песен</small>
+              <small>Новогодний выпуск</small>
             </div>
           </div>
           <div class="ticket-no"><span>БИЛЕТ</span><b>№ 22</b></div>
@@ -1077,34 +1088,34 @@ body{
           <b>С НОВЫМ ГОДОМ!</b>
           <span class="bulbs"><i></i><i></i><i></i><i></i></span>
         </div>
-        <div class="t-grid" role="img" aria-label="Билет № 22: песни Апельсиновая песня, Снег идёт, Матушка, Останусь, Лететь, Л.М.Л., А на море белый песок, Люби меня, люби, Беспечный ангел, Разговор со счастьем, Кукла колдуна, Ла-ла-ла, Три белых коня, Оранжевое солнце, Дива">
-          <div class="t-cell">Апельсиновая песня</div>
-          <div class="t-cell">Снег идёт</div>
-          <div class="t-cell">Матушка</div>
-          <div class="t-cell">Останусь</div>
-          <div class="t-cell">Лететь</div>
-          <div class="t-cell">Л.М.Л.</div>
-          <div class="t-cell long">А на море белый песок</div>
-          <div class="t-cell">Люби меня, люби</div>
-          <div class="t-cell">Беспечный ангел</div>
-          <div class="t-cell">Разговор со счастьем</div>
-          <div class="t-cell">Кукла колдуна</div>
-          <div class="t-cell">Ла-ла-ла</div>
-          <div class="t-cell">Три белых коня</div>
-          <div class="t-cell">Оранжевое солнце</div>
-          <div class="t-cell">Дива</div>
+        <div class="t-grid" role="img" aria-label="Билет № 22: Апельсиновая песня — Блестящие; Снег идёт — Глюкоза; Матушка — Татьяна Куртукова; Останусь — Город 312; Лететь — А-Мега; Л.М.Л. — ВИА Гра; А на море белый песок — Жанна Фриске; Люби меня, люби — Отпетые мошенники; Беспечный ангел — Ария; Разговор со счастьем — Валерий Золотухин; Кукла колдуна — Король и Шут; Ла-ла-ла — Жанна Фриске; Три белых коня — Лариса Долина; Оранжевое солнце — Краски; Дива — Филипп Киркоров">
+          <div class="t-cell"><span class="t-title">Апельсиновая песня</span><span class="t-artist">Блестящие</span></div>
+          <div class="t-cell"><span class="t-title">Снег идёт</span><span class="t-artist">Глюкоза</span></div>
+          <div class="t-cell"><span class="t-title">Матушка</span><span class="t-artist">Татьяна Куртукова</span></div>
+          <div class="t-cell"><span class="t-title">Останусь</span><span class="t-artist">Город 312</span></div>
+          <div class="t-cell"><span class="t-title">Лететь</span><span class="t-artist">А-Мега</span></div>
+          <div class="t-cell"><span class="t-title">Л.М.Л.</span><span class="t-artist">ВИА Гра</span></div>
+          <div class="t-cell"><span class="t-title long">А на море белый песок</span><span class="t-artist">Жанна Фриске</span></div>
+          <div class="t-cell"><span class="t-title">Люби меня, люби</span><span class="t-artist">Отпетые мошенники</span></div>
+          <div class="t-cell"><span class="t-title">Беспечный ангел</span><span class="t-artist">Ария</span></div>
+          <div class="t-cell"><span class="t-title">Разговор со счастьем</span><span class="t-artist">Валерий Золотухин</span></div>
+          <div class="t-cell"><span class="t-title">Кукла колдуна</span><span class="t-artist">Король и Шут</span></div>
+          <div class="t-cell"><span class="t-title">Ла-ла-ла</span><span class="t-artist">Жанна Фриске</span></div>
+          <div class="t-cell"><span class="t-title">Три белых коня</span><span class="t-artist">Лариса Долина</span></div>
+          <div class="t-cell"><span class="t-title">Оранжевое солнце</span><span class="t-artist">Краски</span></div>
+          <div class="t-cell"><span class="t-title">Дива</span><span class="t-artist">Филипп Киркоров</span></div>
         </div>
       </article>
     </section>
 
     <section class="sheet" aria-label="Лист 12 из 18">
-      <article class="ticket" data-ticket="23" data-songs="Хоп хей лала лей|Оранжевое солнце|РОССИЯ-МАМА|Мой ненаглядный|Ночь|Районы-кварталы|Снег идёт|Три полоски|Тулула|Часики|Батарейка|Ты не верь слезам|Happy New Year|Девушки как звёзды|Пять минут">
+      <article class="ticket" data-ticket="23" data-songs="Хоп хей лала лей|Оранжевое солнце|РОССИЯ-МАМА|Мой ненаглядный|Ночь|Районы-кварталы|Снег идёт|Три полоски|Тулула|Часики|Батарейка|Ты не верь слезам|Happy New Year|Девушки как звёзды|Пять минут" data-artists="Леонид Агутин|Краски|SHAMAN|Татьяна Буланова|Андрей Губин|Звери|Глюкоза|Animal ДжаZ|Чичерина|Валерия|Жуки|Шура|ABBA|Андрей Губин|Людмила Гурченко (из к/ф «Карнавальная ночь»)">
         <div class="t-head">
           <div class="brand">
             <span class="brand-mark" aria-hidden="true">❄</span>
             <div>
               <b>МУЗЫКАЛЬНОЕ ЛОТО</b>
-              <small>Новогодний выпуск · 47 песен</small>
+              <small>Новогодний выпуск</small>
             </div>
           </div>
           <div class="ticket-no"><span>БИЛЕТ</span><b>№ 23</b></div>
@@ -1118,32 +1129,32 @@ body{
           <b>С НОВЫМ ГОДОМ!</b>
           <span class="bulbs"><i></i><i></i><i></i><i></i></span>
         </div>
-        <div class="t-grid" role="img" aria-label="Билет № 23: песни Хоп хей лала лей, Оранжевое солнце, РОССИЯ-МАМА, Мой ненаглядный, Ночь, Районы-кварталы, Снег идёт, Три полоски, Тулула, Часики, Батарейка, Ты не верь слезам, Happy New Year, Девушки как звёзды, Пять минут">
-          <div class="t-cell">Хоп хей лала лей</div>
-          <div class="t-cell">Оранжевое солнце</div>
-          <div class="t-cell">РОССИЯ-МАМА</div>
-          <div class="t-cell">Мой ненаглядный</div>
-          <div class="t-cell">Ночь</div>
-          <div class="t-cell">Районы-кварталы</div>
-          <div class="t-cell">Снег идёт</div>
-          <div class="t-cell">Три полоски</div>
-          <div class="t-cell">Тулула</div>
-          <div class="t-cell">Часики</div>
-          <div class="t-cell">Батарейка</div>
-          <div class="t-cell">Ты не верь слезам</div>
-          <div class="t-cell">Happy New Year</div>
-          <div class="t-cell">Девушки как звёзды</div>
-          <div class="t-cell">Пять минут</div>
+        <div class="t-grid" role="img" aria-label="Билет № 23: Хоп хей лала лей — Леонид Агутин; Оранжевое солнце — Краски; РОССИЯ-МАМА — SHAMAN; Мой ненаглядный — Татьяна Буланова; Ночь — Андрей Губин; Районы-кварталы — Звери; Снег идёт — Глюкоза; Три полоски — Animal ДжаZ; Тулула — Чичерина; Часики — Валерия; Батарейка — Жуки; Ты не верь слезам — Шура; Happy New Year — ABBA; Девушки как звёзды — Андрей Губин; Пять минут — Людмила Гурченко (из к/ф «Карнавальная ночь»)">
+          <div class="t-cell"><span class="t-title">Хоп хей лала лей</span><span class="t-artist">Леонид Агутин</span></div>
+          <div class="t-cell"><span class="t-title">Оранжевое солнце</span><span class="t-artist">Краски</span></div>
+          <div class="t-cell"><span class="t-title">РОССИЯ-МАМА</span><span class="t-artist">SHAMAN</span></div>
+          <div class="t-cell"><span class="t-title">Мой ненаглядный</span><span class="t-artist">Татьяна Буланова</span></div>
+          <div class="t-cell"><span class="t-title">Ночь</span><span class="t-artist">Андрей Губин</span></div>
+          <div class="t-cell"><span class="t-title">Районы-кварталы</span><span class="t-artist">Звери</span></div>
+          <div class="t-cell"><span class="t-title">Снег идёт</span><span class="t-artist">Глюкоза</span></div>
+          <div class="t-cell"><span class="t-title">Три полоски</span><span class="t-artist">Animal ДжаZ</span></div>
+          <div class="t-cell"><span class="t-title">Тулула</span><span class="t-artist">Чичерина</span></div>
+          <div class="t-cell"><span class="t-title">Часики</span><span class="t-artist">Валерия</span></div>
+          <div class="t-cell"><span class="t-title">Батарейка</span><span class="t-artist">Жуки</span></div>
+          <div class="t-cell"><span class="t-title">Ты не верь слезам</span><span class="t-artist">Шура</span></div>
+          <div class="t-cell"><span class="t-title">Happy New Year</span><span class="t-artist">ABBA</span></div>
+          <div class="t-cell"><span class="t-title">Девушки как звёзды</span><span class="t-artist">Андрей Губин</span></div>
+          <div class="t-cell"><span class="t-title">Пять минут</span><span class="t-artist xlong">Людмила Гурченко (из к/ф «Карнавальная ночь»)</span></div>
         </div>
       </article>
       <div class="cutline" aria-hidden="true"><span>линия разреза</span></div>
-      <article class="ticket" data-ticket="24" data-songs="Батарейка|Umbrella|Вперёд, Россия!|Знаешь ли ты|А на море белый песок|Дива|Сказочная тайга|Новогодняя|Выхода нет|Кукла колдуна|Люби меня, люби|Роман|Расскажи, Снегурочка, где была?|За тебя, Родина-мать|Новый год">
+      <article class="ticket" data-ticket="24" data-songs="Батарейка|Umbrella|Вперёд, Россия!|Знаешь ли ты|А на море белый песок|Дива|Сказочная тайга|Новогодняя|Выхода нет|Кукла колдуна|Люби меня, люби|Роман|Расскажи, Снегурочка, где была?|За тебя, Родина-мать|Новый год" data-artists="Жуки|Rihanna feat. Jay-Z|Олег Газманов|МакSим|Жанна Фриске|Филипп Киркоров|Агата Кристи|Дискотека Авария|Сплин|Король и Шут|Отпетые мошенники|Винтаж|Клара Румянова и Анатолий Папанов (из м/ф «Ну, погоди!»)|Любэ|Стекловата">
         <div class="t-head">
           <div class="brand">
             <span class="brand-mark" aria-hidden="true">❄</span>
             <div>
               <b>МУЗЫКАЛЬНОЕ ЛОТО</b>
-              <small>Новогодний выпуск · 47 песен</small>
+              <small>Новогодний выпуск</small>
             </div>
           </div>
           <div class="ticket-no"><span>БИЛЕТ</span><b>№ 24</b></div>
@@ -1157,34 +1168,34 @@ body{
           <b>С НОВЫМ ГОДОМ!</b>
           <span class="bulbs"><i></i><i></i><i></i><i></i></span>
         </div>
-        <div class="t-grid" role="img" aria-label="Билет № 24: песни Батарейка, Umbrella, Вперёд, Россия!, Знаешь ли ты, А на море белый песок, Дива, Сказочная тайга, Новогодняя, Выхода нет, Кукла колдуна, Люби меня, люби, Роман, Расскажи, Снегурочка, где была?, За тебя, Родина-мать, Новый год">
-          <div class="t-cell">Батарейка</div>
-          <div class="t-cell">Umbrella</div>
-          <div class="t-cell">Вперёд, Россия!</div>
-          <div class="t-cell">Знаешь ли ты</div>
-          <div class="t-cell long">А на море белый песок</div>
-          <div class="t-cell">Дива</div>
-          <div class="t-cell">Сказочная тайга</div>
-          <div class="t-cell">Новогодняя</div>
-          <div class="t-cell">Выхода нет</div>
-          <div class="t-cell">Кукла колдуна</div>
-          <div class="t-cell">Люби меня, люби</div>
-          <div class="t-cell">Роман</div>
-          <div class="t-cell xlong">Расскажи, Снегурочка, где была?</div>
-          <div class="t-cell">За тебя, Родина-мать</div>
-          <div class="t-cell">Новый год</div>
+        <div class="t-grid" role="img" aria-label="Билет № 24: Батарейка — Жуки; Umbrella — Rihanna feat. Jay-Z; Вперёд, Россия! — Олег Газманов; Знаешь ли ты — МакSим; А на море белый песок — Жанна Фриске; Дива — Филипп Киркоров; Сказочная тайга — Агата Кристи; Новогодняя — Дискотека Авария; Выхода нет — Сплин; Кукла колдуна — Король и Шут; Люби меня, люби — Отпетые мошенники; Роман — Винтаж; Расскажи, Снегурочка, где была? — Клара Румянова и Анатолий Папанов (из м/ф «Ну, погоди!»); За тебя, Родина-мать — Любэ; Новый год — Стекловата">
+          <div class="t-cell"><span class="t-title">Батарейка</span><span class="t-artist">Жуки</span></div>
+          <div class="t-cell"><span class="t-title">Umbrella</span><span class="t-artist">Rihanna feat. Jay-Z</span></div>
+          <div class="t-cell"><span class="t-title">Вперёд, Россия!</span><span class="t-artist">Олег Газманов</span></div>
+          <div class="t-cell"><span class="t-title">Знаешь ли ты</span><span class="t-artist">МакSим</span></div>
+          <div class="t-cell"><span class="t-title long">А на море белый песок</span><span class="t-artist">Жанна Фриске</span></div>
+          <div class="t-cell"><span class="t-title">Дива</span><span class="t-artist">Филипп Киркоров</span></div>
+          <div class="t-cell"><span class="t-title">Сказочная тайга</span><span class="t-artist">Агата Кристи</span></div>
+          <div class="t-cell"><span class="t-title">Новогодняя</span><span class="t-artist">Дискотека Авария</span></div>
+          <div class="t-cell"><span class="t-title">Выхода нет</span><span class="t-artist">Сплин</span></div>
+          <div class="t-cell"><span class="t-title">Кукла колдуна</span><span class="t-artist">Король и Шут</span></div>
+          <div class="t-cell"><span class="t-title">Люби меня, люби</span><span class="t-artist">Отпетые мошенники</span></div>
+          <div class="t-cell"><span class="t-title">Роман</span><span class="t-artist">Винтаж</span></div>
+          <div class="t-cell"><span class="t-title xlong">Расскажи, Снегурочка, где была?</span><span class="t-artist xlong">Клара Румянова и Анатолий Папанов (из м/ф «Ну, погоди!»)</span></div>
+          <div class="t-cell"><span class="t-title">За тебя, Родина-мать</span><span class="t-artist">Любэ</span></div>
+          <div class="t-cell"><span class="t-title">Новый год</span><span class="t-artist">Стекловата</span></div>
         </div>
       </article>
     </section>
 
     <section class="sheet" aria-label="Лист 13 из 18">
-      <article class="ticket" data-ticket="25" data-songs="Ясный мой свет|А на море белый песок|Девушки как звёзды|Кабы не было зимы|Звенит январская вьюга|Ла-ла-ла|Разговор со счастьем|Вперёд, Россия!|Маршрутка|Реальная жизнь|Хоп хей лала лей|Останусь|Беспечный ангел|Лучший город Земли|Moscow Never Sleeps">
+      <article class="ticket" data-ticket="25" data-songs="Ясный мой свет|А на море белый песок|Девушки как звёзды|Кабы не было зимы|Звенит январская вьюга|Ла-ла-ла|Разговор со счастьем|Вперёд, Россия!|Маршрутка|Реальная жизнь|Хоп хей лала лей|Останусь|Беспечный ангел|Лучший город Земли|Moscow Never Sleeps" data-artists="Татьяна Буланова|Жанна Фриске|Андрей Губин|Валентина Толкунова (из м/ф «Зима в Простоквашино»)|Нина Бродская (из к/ф «Иван Васильевич меняет профессию»)|Жанна Фриске|Валерий Золотухин|Олег Газманов|IOWA|Вера Брежнева|Леонид Агутин|Город 312|Ария|Муслим Магомаев|DJ Smash">
         <div class="t-head">
           <div class="brand">
             <span class="brand-mark" aria-hidden="true">❄</span>
             <div>
               <b>МУЗЫКАЛЬНОЕ ЛОТО</b>
-              <small>Новогодний выпуск · 47 песен</small>
+              <small>Новогодний выпуск</small>
             </div>
           </div>
           <div class="ticket-no"><span>БИЛЕТ</span><b>№ 25</b></div>
@@ -1198,32 +1209,32 @@ body{
           <b>С НОВЫМ ГОДОМ!</b>
           <span class="bulbs"><i></i><i></i><i></i><i></i></span>
         </div>
-        <div class="t-grid" role="img" aria-label="Билет № 25: песни Ясный мой свет, А на море белый песок, Девушки как звёзды, Кабы не было зимы, Звенит январская вьюга, Ла-ла-ла, Разговор со счастьем, Вперёд, Россия!, Маршрутка, Реальная жизнь, Хоп хей лала лей, Останусь, Беспечный ангел, Лучший город Земли, Moscow Never Sleeps">
-          <div class="t-cell">Ясный мой свет</div>
-          <div class="t-cell long">А на море белый песок</div>
-          <div class="t-cell">Девушки как звёзды</div>
-          <div class="t-cell">Кабы не было зимы</div>
-          <div class="t-cell long">Звенит январская вьюга</div>
-          <div class="t-cell">Ла-ла-ла</div>
-          <div class="t-cell">Разговор со счастьем</div>
-          <div class="t-cell">Вперёд, Россия!</div>
-          <div class="t-cell">Маршрутка</div>
-          <div class="t-cell">Реальная жизнь</div>
-          <div class="t-cell">Хоп хей лала лей</div>
-          <div class="t-cell">Останусь</div>
-          <div class="t-cell">Беспечный ангел</div>
-          <div class="t-cell">Лучший город Земли</div>
-          <div class="t-cell">Moscow Never Sleeps</div>
+        <div class="t-grid" role="img" aria-label="Билет № 25: Ясный мой свет — Татьяна Буланова; А на море белый песок — Жанна Фриске; Девушки как звёзды — Андрей Губин; Кабы не было зимы — Валентина Толкунова (из м/ф «Зима в Простоквашино»); Звенит январская вьюга — Нина Бродская (из к/ф «Иван Васильевич меняет профессию»); Ла-ла-ла — Жанна Фриске; Разговор со счастьем — Валерий Золотухин; Вперёд, Россия! — Олег Газманов; Маршрутка — IOWA; Реальная жизнь — Вера Брежнева; Хоп хей лала лей — Леонид Агутин; Останусь — Город 312; Беспечный ангел — Ария; Лучший город Земли — Муслим Магомаев; Moscow Never Sleeps — DJ Smash">
+          <div class="t-cell"><span class="t-title">Ясный мой свет</span><span class="t-artist">Татьяна Буланова</span></div>
+          <div class="t-cell"><span class="t-title long">А на море белый песок</span><span class="t-artist">Жанна Фриске</span></div>
+          <div class="t-cell"><span class="t-title">Девушки как звёзды</span><span class="t-artist">Андрей Губин</span></div>
+          <div class="t-cell"><span class="t-title">Кабы не было зимы</span><span class="t-artist xlong">Валентина Толкунова (из м/ф «Зима в Простоквашино»)</span></div>
+          <div class="t-cell"><span class="t-title long">Звенит январская вьюга</span><span class="t-artist xlong">Нина Бродская (из к/ф «Иван Васильевич меняет профессию»)</span></div>
+          <div class="t-cell"><span class="t-title">Ла-ла-ла</span><span class="t-artist">Жанна Фриске</span></div>
+          <div class="t-cell"><span class="t-title">Разговор со счастьем</span><span class="t-artist">Валерий Золотухин</span></div>
+          <div class="t-cell"><span class="t-title">Вперёд, Россия!</span><span class="t-artist">Олег Газманов</span></div>
+          <div class="t-cell"><span class="t-title">Маршрутка</span><span class="t-artist">IOWA</span></div>
+          <div class="t-cell"><span class="t-title">Реальная жизнь</span><span class="t-artist">Вера Брежнева</span></div>
+          <div class="t-cell"><span class="t-title">Хоп хей лала лей</span><span class="t-artist">Леонид Агутин</span></div>
+          <div class="t-cell"><span class="t-title">Останусь</span><span class="t-artist">Город 312</span></div>
+          <div class="t-cell"><span class="t-title">Беспечный ангел</span><span class="t-artist">Ария</span></div>
+          <div class="t-cell"><span class="t-title">Лучший город Земли</span><span class="t-artist">Муслим Магомаев</span></div>
+          <div class="t-cell"><span class="t-title">Moscow Never Sleeps</span><span class="t-artist">DJ Smash</span></div>
         </div>
       </article>
       <div class="cutline" aria-hidden="true"><span>линия разреза</span></div>
-      <article class="ticket" data-ticket="26" data-songs="31-я весна|Районы-кварталы|Матушка|Выхода нет|Новый год|Ты не верь слезам|Лететь|Батарейка|Л.М.Л.|Расскажи, Снегурочка, где была?|Moscow Never Sleeps|Роман|Снег идёт|Девушки как звёзды|Город поёт">
+      <article class="ticket" data-ticket="26" data-songs="31-я весна|Районы-кварталы|Матушка|Выхода нет|Новый год|Ты не верь слезам|Лететь|Батарейка|Л.М.Л.|Расскажи, Снегурочка, где была?|Moscow Never Sleeps|Роман|Снег идёт|Девушки как звёзды|Город поёт" data-artists="Ночные Снайперы|Звери|Татьяна Куртукова|Сплин|Стекловата|Шура|А-Мега|Жуки|ВИА Гра|Клара Румянова и Анатолий Папанов (из м/ф «Ну, погоди!»)|DJ Smash|Винтаж|Глюкоза|Андрей Губин|The Hatters">
         <div class="t-head">
           <div class="brand">
             <span class="brand-mark" aria-hidden="true">❄</span>
             <div>
               <b>МУЗЫКАЛЬНОЕ ЛОТО</b>
-              <small>Новогодний выпуск · 47 песен</small>
+              <small>Новогодний выпуск</small>
             </div>
           </div>
           <div class="ticket-no"><span>БИЛЕТ</span><b>№ 26</b></div>
@@ -1237,34 +1248,34 @@ body{
           <b>С НОВЫМ ГОДОМ!</b>
           <span class="bulbs"><i></i><i></i><i></i><i></i></span>
         </div>
-        <div class="t-grid" role="img" aria-label="Билет № 26: песни 31-я весна, Районы-кварталы, Матушка, Выхода нет, Новый год, Ты не верь слезам, Лететь, Батарейка, Л.М.Л., Расскажи, Снегурочка, где была?, Moscow Never Sleeps, Роман, Снег идёт, Девушки как звёзды, Город поёт">
-          <div class="t-cell">31-я весна</div>
-          <div class="t-cell">Районы-кварталы</div>
-          <div class="t-cell">Матушка</div>
-          <div class="t-cell">Выхода нет</div>
-          <div class="t-cell">Новый год</div>
-          <div class="t-cell">Ты не верь слезам</div>
-          <div class="t-cell">Лететь</div>
-          <div class="t-cell">Батарейка</div>
-          <div class="t-cell">Л.М.Л.</div>
-          <div class="t-cell xlong">Расскажи, Снегурочка, где была?</div>
-          <div class="t-cell">Moscow Never Sleeps</div>
-          <div class="t-cell">Роман</div>
-          <div class="t-cell">Снег идёт</div>
-          <div class="t-cell">Девушки как звёзды</div>
-          <div class="t-cell">Город поёт</div>
+        <div class="t-grid" role="img" aria-label="Билет № 26: 31-я весна — Ночные Снайперы; Районы-кварталы — Звери; Матушка — Татьяна Куртукова; Выхода нет — Сплин; Новый год — Стекловата; Ты не верь слезам — Шура; Лететь — А-Мега; Батарейка — Жуки; Л.М.Л. — ВИА Гра; Расскажи, Снегурочка, где была? — Клара Румянова и Анатолий Папанов (из м/ф «Ну, погоди!»); Moscow Never Sleeps — DJ Smash; Роман — Винтаж; Снег идёт — Глюкоза; Девушки как звёзды — Андрей Губин; Город поёт — The Hatters">
+          <div class="t-cell"><span class="t-title">31-я весна</span><span class="t-artist">Ночные Снайперы</span></div>
+          <div class="t-cell"><span class="t-title">Районы-кварталы</span><span class="t-artist">Звери</span></div>
+          <div class="t-cell"><span class="t-title">Матушка</span><span class="t-artist">Татьяна Куртукова</span></div>
+          <div class="t-cell"><span class="t-title">Выхода нет</span><span class="t-artist">Сплин</span></div>
+          <div class="t-cell"><span class="t-title">Новый год</span><span class="t-artist">Стекловата</span></div>
+          <div class="t-cell"><span class="t-title">Ты не верь слезам</span><span class="t-artist">Шура</span></div>
+          <div class="t-cell"><span class="t-title">Лететь</span><span class="t-artist">А-Мега</span></div>
+          <div class="t-cell"><span class="t-title">Батарейка</span><span class="t-artist">Жуки</span></div>
+          <div class="t-cell"><span class="t-title">Л.М.Л.</span><span class="t-artist">ВИА Гра</span></div>
+          <div class="t-cell"><span class="t-title xlong">Расскажи, Снегурочка, где была?</span><span class="t-artist xlong">Клара Румянова и Анатолий Папанов (из м/ф «Ну, погоди!»)</span></div>
+          <div class="t-cell"><span class="t-title">Moscow Never Sleeps</span><span class="t-artist">DJ Smash</span></div>
+          <div class="t-cell"><span class="t-title">Роман</span><span class="t-artist">Винтаж</span></div>
+          <div class="t-cell"><span class="t-title">Снег идёт</span><span class="t-artist">Глюкоза</span></div>
+          <div class="t-cell"><span class="t-title">Девушки как звёзды</span><span class="t-artist">Андрей Губин</span></div>
+          <div class="t-cell"><span class="t-title">Город поёт</span><span class="t-artist">The Hatters</span></div>
         </div>
       </article>
     </section>
 
     <section class="sheet" aria-label="Лист 14 из 18">
-      <article class="ticket" data-ticket="27" data-songs="Кабы не было зимы|Happy New Year|Апельсиновая песня|Мой ненаглядный|Три полоски|РОССИЯ-МАМА|Ночь|31-я весна|Тулула|Маршрутка|Дива|Ясный мой свет|Ты не верь слезам|Лучший город Земли|Разговор со счастьем">
+      <article class="ticket" data-ticket="27" data-songs="Кабы не было зимы|Happy New Year|Апельсиновая песня|Мой ненаглядный|Три полоски|РОССИЯ-МАМА|Ночь|31-я весна|Тулула|Маршрутка|Дива|Ясный мой свет|Ты не верь слезам|Лучший город Земли|Разговор со счастьем" data-artists="Валентина Толкунова (из м/ф «Зима в Простоквашино»)|ABBA|Блестящие|Татьяна Буланова|Animal ДжаZ|SHAMAN|Андрей Губин|Ночные Снайперы|Чичерина|IOWA|Филипп Киркоров|Татьяна Буланова|Шура|Муслим Магомаев|Валерий Золотухин">
         <div class="t-head">
           <div class="brand">
             <span class="brand-mark" aria-hidden="true">❄</span>
             <div>
               <b>МУЗЫКАЛЬНОЕ ЛОТО</b>
-              <small>Новогодний выпуск · 47 песен</small>
+              <small>Новогодний выпуск</small>
             </div>
           </div>
           <div class="ticket-no"><span>БИЛЕТ</span><b>№ 27</b></div>
@@ -1278,32 +1289,32 @@ body{
           <b>С НОВЫМ ГОДОМ!</b>
           <span class="bulbs"><i></i><i></i><i></i><i></i></span>
         </div>
-        <div class="t-grid" role="img" aria-label="Билет № 27: песни Кабы не было зимы, Happy New Year, Апельсиновая песня, Мой ненаглядный, Три полоски, РОССИЯ-МАМА, Ночь, 31-я весна, Тулула, Маршрутка, Дива, Ясный мой свет, Ты не верь слезам, Лучший город Земли, Разговор со счастьем">
-          <div class="t-cell">Кабы не было зимы</div>
-          <div class="t-cell">Happy New Year</div>
-          <div class="t-cell">Апельсиновая песня</div>
-          <div class="t-cell">Мой ненаглядный</div>
-          <div class="t-cell">Три полоски</div>
-          <div class="t-cell">РОССИЯ-МАМА</div>
-          <div class="t-cell">Ночь</div>
-          <div class="t-cell">31-я весна</div>
-          <div class="t-cell">Тулула</div>
-          <div class="t-cell">Маршрутка</div>
-          <div class="t-cell">Дива</div>
-          <div class="t-cell">Ясный мой свет</div>
-          <div class="t-cell">Ты не верь слезам</div>
-          <div class="t-cell">Лучший город Земли</div>
-          <div class="t-cell">Разговор со счастьем</div>
+        <div class="t-grid" role="img" aria-label="Билет № 27: Кабы не было зимы — Валентина Толкунова (из м/ф «Зима в Простоквашино»); Happy New Year — ABBA; Апельсиновая песня — Блестящие; Мой ненаглядный — Татьяна Буланова; Три полоски — Animal ДжаZ; РОССИЯ-МАМА — SHAMAN; Ночь — Андрей Губин; 31-я весна — Ночные Снайперы; Тулула — Чичерина; Маршрутка — IOWA; Дива — Филипп Киркоров; Ясный мой свет — Татьяна Буланова; Ты не верь слезам — Шура; Лучший город Земли — Муслим Магомаев; Разговор со счастьем — Валерий Золотухин">
+          <div class="t-cell"><span class="t-title">Кабы не было зимы</span><span class="t-artist xlong">Валентина Толкунова (из м/ф «Зима в Простоквашино»)</span></div>
+          <div class="t-cell"><span class="t-title">Happy New Year</span><span class="t-artist">ABBA</span></div>
+          <div class="t-cell"><span class="t-title">Апельсиновая песня</span><span class="t-artist">Блестящие</span></div>
+          <div class="t-cell"><span class="t-title">Мой ненаглядный</span><span class="t-artist">Татьяна Буланова</span></div>
+          <div class="t-cell"><span class="t-title">Три полоски</span><span class="t-artist">Animal ДжаZ</span></div>
+          <div class="t-cell"><span class="t-title">РОССИЯ-МАМА</span><span class="t-artist">SHAMAN</span></div>
+          <div class="t-cell"><span class="t-title">Ночь</span><span class="t-artist">Андрей Губин</span></div>
+          <div class="t-cell"><span class="t-title">31-я весна</span><span class="t-artist">Ночные Снайперы</span></div>
+          <div class="t-cell"><span class="t-title">Тулула</span><span class="t-artist">Чичерина</span></div>
+          <div class="t-cell"><span class="t-title">Маршрутка</span><span class="t-artist">IOWA</span></div>
+          <div class="t-cell"><span class="t-title">Дива</span><span class="t-artist">Филипп Киркоров</span></div>
+          <div class="t-cell"><span class="t-title">Ясный мой свет</span><span class="t-artist">Татьяна Буланова</span></div>
+          <div class="t-cell"><span class="t-title">Ты не верь слезам</span><span class="t-artist">Шура</span></div>
+          <div class="t-cell"><span class="t-title">Лучший город Земли</span><span class="t-artist">Муслим Магомаев</span></div>
+          <div class="t-cell"><span class="t-title">Разговор со счастьем</span><span class="t-artist">Валерий Золотухин</span></div>
         </div>
       </article>
       <div class="cutline" aria-hidden="true"><span>линия разреза</span></div>
-      <article class="ticket" data-ticket="28" data-songs="Город поёт|За тебя, Родина-мать|Сказочная тайга|Беспечный ангел|Часики|Хоп хей лала лей|Три белых коня|Umbrella|Реальная жизнь|Новогодняя|Пять минут|Moscow Never Sleeps|Л.М.Л.|Оранжевое солнце|Звенит январская вьюга">
+      <article class="ticket" data-ticket="28" data-songs="Город поёт|За тебя, Родина-мать|Сказочная тайга|Беспечный ангел|Часики|Хоп хей лала лей|Три белых коня|Umbrella|Реальная жизнь|Новогодняя|Пять минут|Moscow Never Sleeps|Л.М.Л.|Оранжевое солнце|Звенит январская вьюга" data-artists="The Hatters|Любэ|Агата Кристи|Ария|Валерия|Леонид Агутин|Лариса Долина|Rihanna feat. Jay-Z|Вера Брежнева|Дискотека Авария|Людмила Гурченко (из к/ф «Карнавальная ночь»)|DJ Smash|ВИА Гра|Краски|Нина Бродская (из к/ф «Иван Васильевич меняет профессию»)">
         <div class="t-head">
           <div class="brand">
             <span class="brand-mark" aria-hidden="true">❄</span>
             <div>
               <b>МУЗЫКАЛЬНОЕ ЛОТО</b>
-              <small>Новогодний выпуск · 47 песен</small>
+              <small>Новогодний выпуск</small>
             </div>
           </div>
           <div class="ticket-no"><span>БИЛЕТ</span><b>№ 28</b></div>
@@ -1317,34 +1328,34 @@ body{
           <b>С НОВЫМ ГОДОМ!</b>
           <span class="bulbs"><i></i><i></i><i></i><i></i></span>
         </div>
-        <div class="t-grid" role="img" aria-label="Билет № 28: песни Город поёт, За тебя, Родина-мать, Сказочная тайга, Беспечный ангел, Часики, Хоп хей лала лей, Три белых коня, Umbrella, Реальная жизнь, Новогодняя, Пять минут, Moscow Never Sleeps, Л.М.Л., Оранжевое солнце, Звенит январская вьюга">
-          <div class="t-cell">Город поёт</div>
-          <div class="t-cell">За тебя, Родина-мать</div>
-          <div class="t-cell">Сказочная тайга</div>
-          <div class="t-cell">Беспечный ангел</div>
-          <div class="t-cell">Часики</div>
-          <div class="t-cell">Хоп хей лала лей</div>
-          <div class="t-cell">Три белых коня</div>
-          <div class="t-cell">Umbrella</div>
-          <div class="t-cell">Реальная жизнь</div>
-          <div class="t-cell">Новогодняя</div>
-          <div class="t-cell">Пять минут</div>
-          <div class="t-cell">Moscow Never Sleeps</div>
-          <div class="t-cell">Л.М.Л.</div>
-          <div class="t-cell">Оранжевое солнце</div>
-          <div class="t-cell long">Звенит январская вьюга</div>
+        <div class="t-grid" role="img" aria-label="Билет № 28: Город поёт — The Hatters; За тебя, Родина-мать — Любэ; Сказочная тайга — Агата Кристи; Беспечный ангел — Ария; Часики — Валерия; Хоп хей лала лей — Леонид Агутин; Три белых коня — Лариса Долина; Umbrella — Rihanna feat. Jay-Z; Реальная жизнь — Вера Брежнева; Новогодняя — Дискотека Авария; Пять минут — Людмила Гурченко (из к/ф «Карнавальная ночь»); Moscow Never Sleeps — DJ Smash; Л.М.Л. — ВИА Гра; Оранжевое солнце — Краски; Звенит январская вьюга — Нина Бродская (из к/ф «Иван Васильевич меняет профессию»)">
+          <div class="t-cell"><span class="t-title">Город поёт</span><span class="t-artist">The Hatters</span></div>
+          <div class="t-cell"><span class="t-title">За тебя, Родина-мать</span><span class="t-artist">Любэ</span></div>
+          <div class="t-cell"><span class="t-title">Сказочная тайга</span><span class="t-artist">Агата Кристи</span></div>
+          <div class="t-cell"><span class="t-title">Беспечный ангел</span><span class="t-artist">Ария</span></div>
+          <div class="t-cell"><span class="t-title">Часики</span><span class="t-artist">Валерия</span></div>
+          <div class="t-cell"><span class="t-title">Хоп хей лала лей</span><span class="t-artist">Леонид Агутин</span></div>
+          <div class="t-cell"><span class="t-title">Три белых коня</span><span class="t-artist">Лариса Долина</span></div>
+          <div class="t-cell"><span class="t-title">Umbrella</span><span class="t-artist">Rihanna feat. Jay-Z</span></div>
+          <div class="t-cell"><span class="t-title">Реальная жизнь</span><span class="t-artist">Вера Брежнева</span></div>
+          <div class="t-cell"><span class="t-title">Новогодняя</span><span class="t-artist">Дискотека Авария</span></div>
+          <div class="t-cell"><span class="t-title">Пять минут</span><span class="t-artist xlong">Людмила Гурченко (из к/ф «Карнавальная ночь»)</span></div>
+          <div class="t-cell"><span class="t-title">Moscow Never Sleeps</span><span class="t-artist">DJ Smash</span></div>
+          <div class="t-cell"><span class="t-title">Л.М.Л.</span><span class="t-artist">ВИА Гра</span></div>
+          <div class="t-cell"><span class="t-title">Оранжевое солнце</span><span class="t-artist">Краски</span></div>
+          <div class="t-cell"><span class="t-title long">Звенит январская вьюга</span><span class="t-artist xlong">Нина Бродская (из к/ф «Иван Васильевич меняет профессию»)</span></div>
         </div>
       </article>
     </section>
 
     <section class="sheet" aria-label="Лист 15 из 18">
-      <article class="ticket" data-ticket="29" data-songs="Оранжевое солнце|Новый год|Маршрутка|Ночь|Знаешь ли ты|Апельсиновая песня|Матушка|Звенит январская вьюга|Кукла колдуна|Снег идёт|Ла-ла-ла|Вперёд, Россия!|Люби меня, люби|Батарейка|Останусь">
+      <article class="ticket" data-ticket="29" data-songs="Оранжевое солнце|Новый год|Маршрутка|Ночь|Знаешь ли ты|Апельсиновая песня|Матушка|Звенит январская вьюга|Кукла колдуна|Снег идёт|Ла-ла-ла|Вперёд, Россия!|Люби меня, люби|Батарейка|Останусь" data-artists="Краски|Стекловата|IOWA|Андрей Губин|МакSим|Блестящие|Татьяна Куртукова|Нина Бродская (из к/ф «Иван Васильевич меняет профессию»)|Король и Шут|Глюкоза|Жанна Фриске|Олег Газманов|Отпетые мошенники|Жуки|Город 312">
         <div class="t-head">
           <div class="brand">
             <span class="brand-mark" aria-hidden="true">❄</span>
             <div>
               <b>МУЗЫКАЛЬНОЕ ЛОТО</b>
-              <small>Новогодний выпуск · 47 песен</small>
+              <small>Новогодний выпуск</small>
             </div>
           </div>
           <div class="ticket-no"><span>БИЛЕТ</span><b>№ 29</b></div>
@@ -1358,32 +1369,32 @@ body{
           <b>С НОВЫМ ГОДОМ!</b>
           <span class="bulbs"><i></i><i></i><i></i><i></i></span>
         </div>
-        <div class="t-grid" role="img" aria-label="Билет № 29: песни Оранжевое солнце, Новый год, Маршрутка, Ночь, Знаешь ли ты, Апельсиновая песня, Матушка, Звенит январская вьюга, Кукла колдуна, Снег идёт, Ла-ла-ла, Вперёд, Россия!, Люби меня, люби, Батарейка, Останусь">
-          <div class="t-cell">Оранжевое солнце</div>
-          <div class="t-cell">Новый год</div>
-          <div class="t-cell">Маршрутка</div>
-          <div class="t-cell">Ночь</div>
-          <div class="t-cell">Знаешь ли ты</div>
-          <div class="t-cell">Апельсиновая песня</div>
-          <div class="t-cell">Матушка</div>
-          <div class="t-cell long">Звенит январская вьюга</div>
-          <div class="t-cell">Кукла колдуна</div>
-          <div class="t-cell">Снег идёт</div>
-          <div class="t-cell">Ла-ла-ла</div>
-          <div class="t-cell">Вперёд, Россия!</div>
-          <div class="t-cell">Люби меня, люби</div>
-          <div class="t-cell">Батарейка</div>
-          <div class="t-cell">Останусь</div>
+        <div class="t-grid" role="img" aria-label="Билет № 29: Оранжевое солнце — Краски; Новый год — Стекловата; Маршрутка — IOWA; Ночь — Андрей Губин; Знаешь ли ты — МакSим; Апельсиновая песня — Блестящие; Матушка — Татьяна Куртукова; Звенит январская вьюга — Нина Бродская (из к/ф «Иван Васильевич меняет профессию»); Кукла колдуна — Король и Шут; Снег идёт — Глюкоза; Ла-ла-ла — Жанна Фриске; Вперёд, Россия! — Олег Газманов; Люби меня, люби — Отпетые мошенники; Батарейка — Жуки; Останусь — Город 312">
+          <div class="t-cell"><span class="t-title">Оранжевое солнце</span><span class="t-artist">Краски</span></div>
+          <div class="t-cell"><span class="t-title">Новый год</span><span class="t-artist">Стекловата</span></div>
+          <div class="t-cell"><span class="t-title">Маршрутка</span><span class="t-artist">IOWA</span></div>
+          <div class="t-cell"><span class="t-title">Ночь</span><span class="t-artist">Андрей Губин</span></div>
+          <div class="t-cell"><span class="t-title">Знаешь ли ты</span><span class="t-artist">МакSим</span></div>
+          <div class="t-cell"><span class="t-title">Апельсиновая песня</span><span class="t-artist">Блестящие</span></div>
+          <div class="t-cell"><span class="t-title">Матушка</span><span class="t-artist">Татьяна Куртукова</span></div>
+          <div class="t-cell"><span class="t-title long">Звенит январская вьюга</span><span class="t-artist xlong">Нина Бродская (из к/ф «Иван Васильевич меняет профессию»)</span></div>
+          <div class="t-cell"><span class="t-title">Кукла колдуна</span><span class="t-artist">Король и Шут</span></div>
+          <div class="t-cell"><span class="t-title">Снег идёт</span><span class="t-artist">Глюкоза</span></div>
+          <div class="t-cell"><span class="t-title">Ла-ла-ла</span><span class="t-artist">Жанна Фриске</span></div>
+          <div class="t-cell"><span class="t-title">Вперёд, Россия!</span><span class="t-artist">Олег Газманов</span></div>
+          <div class="t-cell"><span class="t-title">Люби меня, люби</span><span class="t-artist">Отпетые мошенники</span></div>
+          <div class="t-cell"><span class="t-title">Батарейка</span><span class="t-artist">Жуки</span></div>
+          <div class="t-cell"><span class="t-title">Останусь</span><span class="t-artist">Город 312</span></div>
         </div>
       </article>
       <div class="cutline" aria-hidden="true"><span>линия разреза</span></div>
-      <article class="ticket" data-ticket="30" data-songs="Разговор со счастьем|А на море белый песок|Лучший город Земли|Город поёт|Кукла колдуна|Пять минут|Umbrella|Люби меня, люби|Лететь|Расскажи, Снегурочка, где была?|Ла-ла-ла|Останусь|Реальная жизнь|Дива|За тебя, Родина-мать">
+      <article class="ticket" data-ticket="30" data-songs="Разговор со счастьем|А на море белый песок|Лучший город Земли|Город поёт|Кукла колдуна|Пять минут|Umbrella|Люби меня, люби|Лететь|Расскажи, Снегурочка, где была?|Ла-ла-ла|Останусь|Реальная жизнь|Дива|За тебя, Родина-мать" data-artists="Валерий Золотухин|Жанна Фриске|Муслим Магомаев|The Hatters|Король и Шут|Людмила Гурченко (из к/ф «Карнавальная ночь»)|Rihanna feat. Jay-Z|Отпетые мошенники|А-Мега|Клара Румянова и Анатолий Папанов (из м/ф «Ну, погоди!»)|Жанна Фриске|Город 312|Вера Брежнева|Филипп Киркоров|Любэ">
         <div class="t-head">
           <div class="brand">
             <span class="brand-mark" aria-hidden="true">❄</span>
             <div>
               <b>МУЗЫКАЛЬНОЕ ЛОТО</b>
-              <small>Новогодний выпуск · 47 песен</small>
+              <small>Новогодний выпуск</small>
             </div>
           </div>
           <div class="ticket-no"><span>БИЛЕТ</span><b>№ 30</b></div>
@@ -1397,34 +1408,34 @@ body{
           <b>С НОВЫМ ГОДОМ!</b>
           <span class="bulbs"><i></i><i></i><i></i><i></i></span>
         </div>
-        <div class="t-grid" role="img" aria-label="Билет № 30: песни Разговор со счастьем, А на море белый песок, Лучший город Земли, Город поёт, Кукла колдуна, Пять минут, Umbrella, Люби меня, люби, Лететь, Расскажи, Снегурочка, где была?, Ла-ла-ла, Останусь, Реальная жизнь, Дива, За тебя, Родина-мать">
-          <div class="t-cell">Разговор со счастьем</div>
-          <div class="t-cell long">А на море белый песок</div>
-          <div class="t-cell">Лучший город Земли</div>
-          <div class="t-cell">Город поёт</div>
-          <div class="t-cell">Кукла колдуна</div>
-          <div class="t-cell">Пять минут</div>
-          <div class="t-cell">Umbrella</div>
-          <div class="t-cell">Люби меня, люби</div>
-          <div class="t-cell">Лететь</div>
-          <div class="t-cell xlong">Расскажи, Снегурочка, где была?</div>
-          <div class="t-cell">Ла-ла-ла</div>
-          <div class="t-cell">Останусь</div>
-          <div class="t-cell">Реальная жизнь</div>
-          <div class="t-cell">Дива</div>
-          <div class="t-cell">За тебя, Родина-мать</div>
+        <div class="t-grid" role="img" aria-label="Билет № 30: Разговор со счастьем — Валерий Золотухин; А на море белый песок — Жанна Фриске; Лучший город Земли — Муслим Магомаев; Город поёт — The Hatters; Кукла колдуна — Король и Шут; Пять минут — Людмила Гурченко (из к/ф «Карнавальная ночь»); Umbrella — Rihanna feat. Jay-Z; Люби меня, люби — Отпетые мошенники; Лететь — А-Мега; Расскажи, Снегурочка, где была? — Клара Румянова и Анатолий Папанов (из м/ф «Ну, погоди!»); Ла-ла-ла — Жанна Фриске; Останусь — Город 312; Реальная жизнь — Вера Брежнева; Дива — Филипп Киркоров; За тебя, Родина-мать — Любэ">
+          <div class="t-cell"><span class="t-title">Разговор со счастьем</span><span class="t-artist">Валерий Золотухин</span></div>
+          <div class="t-cell"><span class="t-title long">А на море белый песок</span><span class="t-artist">Жанна Фриске</span></div>
+          <div class="t-cell"><span class="t-title">Лучший город Земли</span><span class="t-artist">Муслим Магомаев</span></div>
+          <div class="t-cell"><span class="t-title">Город поёт</span><span class="t-artist">The Hatters</span></div>
+          <div class="t-cell"><span class="t-title">Кукла колдуна</span><span class="t-artist">Король и Шут</span></div>
+          <div class="t-cell"><span class="t-title">Пять минут</span><span class="t-artist xlong">Людмила Гурченко (из к/ф «Карнавальная ночь»)</span></div>
+          <div class="t-cell"><span class="t-title">Umbrella</span><span class="t-artist">Rihanna feat. Jay-Z</span></div>
+          <div class="t-cell"><span class="t-title">Люби меня, люби</span><span class="t-artist">Отпетые мошенники</span></div>
+          <div class="t-cell"><span class="t-title">Лететь</span><span class="t-artist">А-Мега</span></div>
+          <div class="t-cell"><span class="t-title xlong">Расскажи, Снегурочка, где была?</span><span class="t-artist xlong">Клара Румянова и Анатолий Папанов (из м/ф «Ну, погоди!»)</span></div>
+          <div class="t-cell"><span class="t-title">Ла-ла-ла</span><span class="t-artist">Жанна Фриске</span></div>
+          <div class="t-cell"><span class="t-title">Останусь</span><span class="t-artist">Город 312</span></div>
+          <div class="t-cell"><span class="t-title">Реальная жизнь</span><span class="t-artist">Вера Брежнева</span></div>
+          <div class="t-cell"><span class="t-title">Дива</span><span class="t-artist">Филипп Киркоров</span></div>
+          <div class="t-cell"><span class="t-title">За тебя, Родина-мать</span><span class="t-artist">Любэ</span></div>
         </div>
       </article>
     </section>
 
     <section class="sheet" aria-label="Лист 16 из 18">
-      <article class="ticket" data-ticket="31" data-songs="Районы-кварталы|Беспечный ангел|Ясный мой свет|Три белых коня|Выхода нет|Сказочная тайга|Moscow Never Sleeps|Л.М.Л.|РОССИЯ-МАМА|Девушки как звёзды|Новогодняя|31-я весна|Роман|Знаешь ли ты|Happy New Year">
+      <article class="ticket" data-ticket="31" data-songs="Районы-кварталы|Беспечный ангел|Ясный мой свет|Три белых коня|Выхода нет|Сказочная тайга|Moscow Never Sleeps|Л.М.Л.|РОССИЯ-МАМА|Девушки как звёзды|Новогодняя|31-я весна|Роман|Знаешь ли ты|Happy New Year" data-artists="Звери|Ария|Татьяна Буланова|Лариса Долина|Сплин|Агата Кристи|DJ Smash|ВИА Гра|SHAMAN|Андрей Губин|Дискотека Авария|Ночные Снайперы|Винтаж|МакSим|ABBA">
         <div class="t-head">
           <div class="brand">
             <span class="brand-mark" aria-hidden="true">❄</span>
             <div>
               <b>МУЗЫКАЛЬНОЕ ЛОТО</b>
-              <small>Новогодний выпуск · 47 песен</small>
+              <small>Новогодний выпуск</small>
             </div>
           </div>
           <div class="ticket-no"><span>БИЛЕТ</span><b>№ 31</b></div>
@@ -1438,32 +1449,32 @@ body{
           <b>С НОВЫМ ГОДОМ!</b>
           <span class="bulbs"><i></i><i></i><i></i><i></i></span>
         </div>
-        <div class="t-grid" role="img" aria-label="Билет № 31: песни Районы-кварталы, Беспечный ангел, Ясный мой свет, Три белых коня, Выхода нет, Сказочная тайга, Moscow Never Sleeps, Л.М.Л., РОССИЯ-МАМА, Девушки как звёзды, Новогодняя, 31-я весна, Роман, Знаешь ли ты, Happy New Year">
-          <div class="t-cell">Районы-кварталы</div>
-          <div class="t-cell">Беспечный ангел</div>
-          <div class="t-cell">Ясный мой свет</div>
-          <div class="t-cell">Три белых коня</div>
-          <div class="t-cell">Выхода нет</div>
-          <div class="t-cell">Сказочная тайга</div>
-          <div class="t-cell">Moscow Never Sleeps</div>
-          <div class="t-cell">Л.М.Л.</div>
-          <div class="t-cell">РОССИЯ-МАМА</div>
-          <div class="t-cell">Девушки как звёзды</div>
-          <div class="t-cell">Новогодняя</div>
-          <div class="t-cell">31-я весна</div>
-          <div class="t-cell">Роман</div>
-          <div class="t-cell">Знаешь ли ты</div>
-          <div class="t-cell">Happy New Year</div>
+        <div class="t-grid" role="img" aria-label="Билет № 31: Районы-кварталы — Звери; Беспечный ангел — Ария; Ясный мой свет — Татьяна Буланова; Три белых коня — Лариса Долина; Выхода нет — Сплин; Сказочная тайга — Агата Кристи; Moscow Never Sleeps — DJ Smash; Л.М.Л. — ВИА Гра; РОССИЯ-МАМА — SHAMAN; Девушки как звёзды — Андрей Губин; Новогодняя — Дискотека Авария; 31-я весна — Ночные Снайперы; Роман — Винтаж; Знаешь ли ты — МакSим; Happy New Year — ABBA">
+          <div class="t-cell"><span class="t-title">Районы-кварталы</span><span class="t-artist">Звери</span></div>
+          <div class="t-cell"><span class="t-title">Беспечный ангел</span><span class="t-artist">Ария</span></div>
+          <div class="t-cell"><span class="t-title">Ясный мой свет</span><span class="t-artist">Татьяна Буланова</span></div>
+          <div class="t-cell"><span class="t-title">Три белых коня</span><span class="t-artist">Лариса Долина</span></div>
+          <div class="t-cell"><span class="t-title">Выхода нет</span><span class="t-artist">Сплин</span></div>
+          <div class="t-cell"><span class="t-title">Сказочная тайга</span><span class="t-artist">Агата Кристи</span></div>
+          <div class="t-cell"><span class="t-title">Moscow Never Sleeps</span><span class="t-artist">DJ Smash</span></div>
+          <div class="t-cell"><span class="t-title">Л.М.Л.</span><span class="t-artist">ВИА Гра</span></div>
+          <div class="t-cell"><span class="t-title">РОССИЯ-МАМА</span><span class="t-artist">SHAMAN</span></div>
+          <div class="t-cell"><span class="t-title">Девушки как звёзды</span><span class="t-artist">Андрей Губин</span></div>
+          <div class="t-cell"><span class="t-title">Новогодняя</span><span class="t-artist">Дискотека Авария</span></div>
+          <div class="t-cell"><span class="t-title">31-я весна</span><span class="t-artist">Ночные Снайперы</span></div>
+          <div class="t-cell"><span class="t-title">Роман</span><span class="t-artist">Винтаж</span></div>
+          <div class="t-cell"><span class="t-title">Знаешь ли ты</span><span class="t-artist">МакSим</span></div>
+          <div class="t-cell"><span class="t-title">Happy New Year</span><span class="t-artist">ABBA</span></div>
         </div>
       </article>
       <div class="cutline" aria-hidden="true"><span>линия разреза</span></div>
-      <article class="ticket" data-ticket="32" data-songs="Апельсиновая песня|Ты не верь слезам|Оранжевое солнце|Снег идёт|Хоп хей лала лей|Выхода нет|Три полоски|Тулула|Кабы не было зимы|Часики|Мой ненаглядный|За тебя, Родина-мать|31-я весна|Маршрутка|Три белых коня">
+      <article class="ticket" data-ticket="32" data-songs="Апельсиновая песня|Ты не верь слезам|Оранжевое солнце|Снег идёт|Хоп хей лала лей|Выхода нет|Три полоски|Тулула|Кабы не было зимы|Часики|Мой ненаглядный|За тебя, Родина-мать|31-я весна|Маршрутка|Три белых коня" data-artists="Блестящие|Шура|Краски|Глюкоза|Леонид Агутин|Сплин|Animal ДжаZ|Чичерина|Валентина Толкунова (из м/ф «Зима в Простоквашино»)|Валерия|Татьяна Буланова|Любэ|Ночные Снайперы|IOWA|Лариса Долина">
         <div class="t-head">
           <div class="brand">
             <span class="brand-mark" aria-hidden="true">❄</span>
             <div>
               <b>МУЗЫКАЛЬНОЕ ЛОТО</b>
-              <small>Новогодний выпуск · 47 песен</small>
+              <small>Новогодний выпуск</small>
             </div>
           </div>
           <div class="ticket-no"><span>БИЛЕТ</span><b>№ 32</b></div>
@@ -1477,34 +1488,34 @@ body{
           <b>С НОВЫМ ГОДОМ!</b>
           <span class="bulbs"><i></i><i></i><i></i><i></i></span>
         </div>
-        <div class="t-grid" role="img" aria-label="Билет № 32: песни Апельсиновая песня, Ты не верь слезам, Оранжевое солнце, Снег идёт, Хоп хей лала лей, Выхода нет, Три полоски, Тулула, Кабы не было зимы, Часики, Мой ненаглядный, За тебя, Родина-мать, 31-я весна, Маршрутка, Три белых коня">
-          <div class="t-cell">Апельсиновая песня</div>
-          <div class="t-cell">Ты не верь слезам</div>
-          <div class="t-cell">Оранжевое солнце</div>
-          <div class="t-cell">Снег идёт</div>
-          <div class="t-cell">Хоп хей лала лей</div>
-          <div class="t-cell">Выхода нет</div>
-          <div class="t-cell">Три полоски</div>
-          <div class="t-cell">Тулула</div>
-          <div class="t-cell">Кабы не было зимы</div>
-          <div class="t-cell">Часики</div>
-          <div class="t-cell">Мой ненаглядный</div>
-          <div class="t-cell">За тебя, Родина-мать</div>
-          <div class="t-cell">31-я весна</div>
-          <div class="t-cell">Маршрутка</div>
-          <div class="t-cell">Три белых коня</div>
+        <div class="t-grid" role="img" aria-label="Билет № 32: Апельсиновая песня — Блестящие; Ты не верь слезам — Шура; Оранжевое солнце — Краски; Снег идёт — Глюкоза; Хоп хей лала лей — Леонид Агутин; Выхода нет — Сплин; Три полоски — Animal ДжаZ; Тулула — Чичерина; Кабы не было зимы — Валентина Толкунова (из м/ф «Зима в Простоквашино»); Часики — Валерия; Мой ненаглядный — Татьяна Буланова; За тебя, Родина-мать — Любэ; 31-я весна — Ночные Снайперы; Маршрутка — IOWA; Три белых коня — Лариса Долина">
+          <div class="t-cell"><span class="t-title">Апельсиновая песня</span><span class="t-artist">Блестящие</span></div>
+          <div class="t-cell"><span class="t-title">Ты не верь слезам</span><span class="t-artist">Шура</span></div>
+          <div class="t-cell"><span class="t-title">Оранжевое солнце</span><span class="t-artist">Краски</span></div>
+          <div class="t-cell"><span class="t-title">Снег идёт</span><span class="t-artist">Глюкоза</span></div>
+          <div class="t-cell"><span class="t-title">Хоп хей лала лей</span><span class="t-artist">Леонид Агутин</span></div>
+          <div class="t-cell"><span class="t-title">Выхода нет</span><span class="t-artist">Сплин</span></div>
+          <div class="t-cell"><span class="t-title">Три полоски</span><span class="t-artist">Animal ДжаZ</span></div>
+          <div class="t-cell"><span class="t-title">Тулула</span><span class="t-artist">Чичерина</span></div>
+          <div class="t-cell"><span class="t-title">Кабы не было зимы</span><span class="t-artist xlong">Валентина Толкунова (из м/ф «Зима в Простоквашино»)</span></div>
+          <div class="t-cell"><span class="t-title">Часики</span><span class="t-artist">Валерия</span></div>
+          <div class="t-cell"><span class="t-title">Мой ненаглядный</span><span class="t-artist">Татьяна Буланова</span></div>
+          <div class="t-cell"><span class="t-title">За тебя, Родина-мать</span><span class="t-artist">Любэ</span></div>
+          <div class="t-cell"><span class="t-title">31-я весна</span><span class="t-artist">Ночные Снайперы</span></div>
+          <div class="t-cell"><span class="t-title">Маршрутка</span><span class="t-artist">IOWA</span></div>
+          <div class="t-cell"><span class="t-title">Три белых коня</span><span class="t-artist">Лариса Долина</span></div>
         </div>
       </article>
     </section>
 
     <section class="sheet" aria-label="Лист 17 из 18">
-      <article class="ticket" data-ticket="33" data-songs="Районы-кварталы|Вперёд, Россия!|Happy New Year|Мой ненаглядный|Новогодняя|А на море белый песок|Ясный мой свет|Матушка|Роман|Город поёт|Девушки как звёзды|Часики|Батарейка|Umbrella|Кабы не было зимы">
+      <article class="ticket" data-ticket="33" data-songs="Районы-кварталы|Вперёд, Россия!|Happy New Year|Мой ненаглядный|Новогодняя|А на море белый песок|Ясный мой свет|Матушка|Роман|Город поёт|Девушки как звёзды|Часики|Батарейка|Umbrella|Кабы не было зимы" data-artists="Звери|Олег Газманов|ABBA|Татьяна Буланова|Дискотека Авария|Жанна Фриске|Татьяна Буланова|Татьяна Куртукова|Винтаж|The Hatters|Андрей Губин|Валерия|Жуки|Rihanna feat. Jay-Z|Валентина Толкунова (из м/ф «Зима в Простоквашино»)">
         <div class="t-head">
           <div class="brand">
             <span class="brand-mark" aria-hidden="true">❄</span>
             <div>
               <b>МУЗЫКАЛЬНОЕ ЛОТО</b>
-              <small>Новогодний выпуск · 47 песен</small>
+              <small>Новогодний выпуск</small>
             </div>
           </div>
           <div class="ticket-no"><span>БИЛЕТ</span><b>№ 33</b></div>
@@ -1518,32 +1529,32 @@ body{
           <b>С НОВЫМ ГОДОМ!</b>
           <span class="bulbs"><i></i><i></i><i></i><i></i></span>
         </div>
-        <div class="t-grid" role="img" aria-label="Билет № 33: песни Районы-кварталы, Вперёд, Россия!, Happy New Year, Мой ненаглядный, Новогодняя, А на море белый песок, Ясный мой свет, Матушка, Роман, Город поёт, Девушки как звёзды, Часики, Батарейка, Umbrella, Кабы не было зимы">
-          <div class="t-cell">Районы-кварталы</div>
-          <div class="t-cell">Вперёд, Россия!</div>
-          <div class="t-cell">Happy New Year</div>
-          <div class="t-cell">Мой ненаглядный</div>
-          <div class="t-cell">Новогодняя</div>
-          <div class="t-cell long">А на море белый песок</div>
-          <div class="t-cell">Ясный мой свет</div>
-          <div class="t-cell">Матушка</div>
-          <div class="t-cell">Роман</div>
-          <div class="t-cell">Город поёт</div>
-          <div class="t-cell">Девушки как звёзды</div>
-          <div class="t-cell">Часики</div>
-          <div class="t-cell">Батарейка</div>
-          <div class="t-cell">Umbrella</div>
-          <div class="t-cell">Кабы не было зимы</div>
+        <div class="t-grid" role="img" aria-label="Билет № 33: Районы-кварталы — Звери; Вперёд, Россия! — Олег Газманов; Happy New Year — ABBA; Мой ненаглядный — Татьяна Буланова; Новогодняя — Дискотека Авария; А на море белый песок — Жанна Фриске; Ясный мой свет — Татьяна Буланова; Матушка — Татьяна Куртукова; Роман — Винтаж; Город поёт — The Hatters; Девушки как звёзды — Андрей Губин; Часики — Валерия; Батарейка — Жуки; Umbrella — Rihanna feat. Jay-Z; Кабы не было зимы — Валентина Толкунова (из м/ф «Зима в Простоквашино»)">
+          <div class="t-cell"><span class="t-title">Районы-кварталы</span><span class="t-artist">Звери</span></div>
+          <div class="t-cell"><span class="t-title">Вперёд, Россия!</span><span class="t-artist">Олег Газманов</span></div>
+          <div class="t-cell"><span class="t-title">Happy New Year</span><span class="t-artist">ABBA</span></div>
+          <div class="t-cell"><span class="t-title">Мой ненаглядный</span><span class="t-artist">Татьяна Буланова</span></div>
+          <div class="t-cell"><span class="t-title">Новогодняя</span><span class="t-artist">Дискотека Авария</span></div>
+          <div class="t-cell"><span class="t-title long">А на море белый песок</span><span class="t-artist">Жанна Фриске</span></div>
+          <div class="t-cell"><span class="t-title">Ясный мой свет</span><span class="t-artist">Татьяна Буланова</span></div>
+          <div class="t-cell"><span class="t-title">Матушка</span><span class="t-artist">Татьяна Куртукова</span></div>
+          <div class="t-cell"><span class="t-title">Роман</span><span class="t-artist">Винтаж</span></div>
+          <div class="t-cell"><span class="t-title">Город поёт</span><span class="t-artist">The Hatters</span></div>
+          <div class="t-cell"><span class="t-title">Девушки как звёзды</span><span class="t-artist">Андрей Губин</span></div>
+          <div class="t-cell"><span class="t-title">Часики</span><span class="t-artist">Валерия</span></div>
+          <div class="t-cell"><span class="t-title">Батарейка</span><span class="t-artist">Жуки</span></div>
+          <div class="t-cell"><span class="t-title">Umbrella</span><span class="t-artist">Rihanna feat. Jay-Z</span></div>
+          <div class="t-cell"><span class="t-title">Кабы не было зимы</span><span class="t-artist xlong">Валентина Толкунова (из м/ф «Зима в Простоквашино»)</span></div>
         </div>
       </article>
       <div class="cutline" aria-hidden="true"><span>линия разреза</span></div>
-      <article class="ticket" data-ticket="34" data-songs="Люби меня, люби|Звенит январская вьюга|Кукла колдуна|Сказочная тайга|Реальная жизнь|Расскажи, Снегурочка, где была?|Тулула|Лететь|Ла-ла-ла|Umbrella|Ты не верь слезам|Moscow Never Sleeps|РОССИЯ-МАМА|Разговор со счастьем|Ночь">
+      <article class="ticket" data-ticket="34" data-songs="Люби меня, люби|Звенит январская вьюга|Кукла колдуна|Сказочная тайга|Реальная жизнь|Расскажи, Снегурочка, где была?|Тулула|Лететь|Ла-ла-ла|Umbrella|Ты не верь слезам|Moscow Never Sleeps|РОССИЯ-МАМА|Разговор со счастьем|Ночь" data-artists="Отпетые мошенники|Нина Бродская (из к/ф «Иван Васильевич меняет профессию»)|Король и Шут|Агата Кристи|Вера Брежнева|Клара Румянова и Анатолий Папанов (из м/ф «Ну, погоди!»)|Чичерина|А-Мега|Жанна Фриске|Rihanna feat. Jay-Z|Шура|DJ Smash|SHAMAN|Валерий Золотухин|Андрей Губин">
         <div class="t-head">
           <div class="brand">
             <span class="brand-mark" aria-hidden="true">❄</span>
             <div>
               <b>МУЗЫКАЛЬНОЕ ЛОТО</b>
-              <small>Новогодний выпуск · 47 песен</small>
+              <small>Новогодний выпуск</small>
             </div>
           </div>
           <div class="ticket-no"><span>БИЛЕТ</span><b>№ 34</b></div>
@@ -1557,34 +1568,34 @@ body{
           <b>С НОВЫМ ГОДОМ!</b>
           <span class="bulbs"><i></i><i></i><i></i><i></i></span>
         </div>
-        <div class="t-grid" role="img" aria-label="Билет № 34: песни Люби меня, люби, Звенит январская вьюга, Кукла колдуна, Сказочная тайга, Реальная жизнь, Расскажи, Снегурочка, где была?, Тулула, Лететь, Ла-ла-ла, Umbrella, Ты не верь слезам, Moscow Never Sleeps, РОССИЯ-МАМА, Разговор со счастьем, Ночь">
-          <div class="t-cell">Люби меня, люби</div>
-          <div class="t-cell long">Звенит январская вьюга</div>
-          <div class="t-cell">Кукла колдуна</div>
-          <div class="t-cell">Сказочная тайга</div>
-          <div class="t-cell">Реальная жизнь</div>
-          <div class="t-cell xlong">Расскажи, Снегурочка, где была?</div>
-          <div class="t-cell">Тулула</div>
-          <div class="t-cell">Лететь</div>
-          <div class="t-cell">Ла-ла-ла</div>
-          <div class="t-cell">Umbrella</div>
-          <div class="t-cell">Ты не верь слезам</div>
-          <div class="t-cell">Moscow Never Sleeps</div>
-          <div class="t-cell">РОССИЯ-МАМА</div>
-          <div class="t-cell">Разговор со счастьем</div>
-          <div class="t-cell">Ночь</div>
+        <div class="t-grid" role="img" aria-label="Билет № 34: Люби меня, люби — Отпетые мошенники; Звенит январская вьюга — Нина Бродская (из к/ф «Иван Васильевич меняет профессию»); Кукла колдуна — Король и Шут; Сказочная тайга — Агата Кристи; Реальная жизнь — Вера Брежнева; Расскажи, Снегурочка, где была? — Клара Румянова и Анатолий Папанов (из м/ф «Ну, погоди!»); Тулула — Чичерина; Лететь — А-Мега; Ла-ла-ла — Жанна Фриске; Umbrella — Rihanna feat. Jay-Z; Ты не верь слезам — Шура; Moscow Never Sleeps — DJ Smash; РОССИЯ-МАМА — SHAMAN; Разговор со счастьем — Валерий Золотухин; Ночь — Андрей Губин">
+          <div class="t-cell"><span class="t-title">Люби меня, люби</span><span class="t-artist">Отпетые мошенники</span></div>
+          <div class="t-cell"><span class="t-title long">Звенит январская вьюга</span><span class="t-artist xlong">Нина Бродская (из к/ф «Иван Васильевич меняет профессию»)</span></div>
+          <div class="t-cell"><span class="t-title">Кукла колдуна</span><span class="t-artist">Король и Шут</span></div>
+          <div class="t-cell"><span class="t-title">Сказочная тайга</span><span class="t-artist">Агата Кристи</span></div>
+          <div class="t-cell"><span class="t-title">Реальная жизнь</span><span class="t-artist">Вера Брежнева</span></div>
+          <div class="t-cell"><span class="t-title xlong">Расскажи, Снегурочка, где была?</span><span class="t-artist xlong">Клара Румянова и Анатолий Папанов (из м/ф «Ну, погоди!»)</span></div>
+          <div class="t-cell"><span class="t-title">Тулула</span><span class="t-artist">Чичерина</span></div>
+          <div class="t-cell"><span class="t-title">Лететь</span><span class="t-artist">А-Мега</span></div>
+          <div class="t-cell"><span class="t-title">Ла-ла-ла</span><span class="t-artist">Жанна Фриске</span></div>
+          <div class="t-cell"><span class="t-title">Umbrella</span><span class="t-artist">Rihanna feat. Jay-Z</span></div>
+          <div class="t-cell"><span class="t-title">Ты не верь слезам</span><span class="t-artist">Шура</span></div>
+          <div class="t-cell"><span class="t-title">Moscow Never Sleeps</span><span class="t-artist">DJ Smash</span></div>
+          <div class="t-cell"><span class="t-title">РОССИЯ-МАМА</span><span class="t-artist">SHAMAN</span></div>
+          <div class="t-cell"><span class="t-title">Разговор со счастьем</span><span class="t-artist">Валерий Золотухин</span></div>
+          <div class="t-cell"><span class="t-title">Ночь</span><span class="t-artist">Андрей Губин</span></div>
         </div>
       </article>
     </section>
 
     <section class="sheet" aria-label="Лист 18 из 18">
-      <article class="ticket" data-ticket="35" data-songs="Ла-ла-ла|Останусь|Дива|Л.М.Л.|Знаешь ли ты|Беспечный ангел|Расскажи, Снегурочка, где была?|Ночь|Пять минут|Районы-кварталы|Новый год|Ясный мой свет|Лететь|Лучший город Земли|Три полоски">
+      <article class="ticket" data-ticket="35" data-songs="Ла-ла-ла|Останусь|Дива|Л.М.Л.|Знаешь ли ты|Беспечный ангел|Расскажи, Снегурочка, где была?|Ночь|Пять минут|Районы-кварталы|Новый год|Ясный мой свет|Лететь|Лучший город Земли|Три полоски" data-artists="Жанна Фриске|Город 312|Филипп Киркоров|ВИА Гра|МакSим|Ария|Клара Румянова и Анатолий Папанов (из м/ф «Ну, погоди!»)|Андрей Губин|Людмила Гурченко (из к/ф «Карнавальная ночь»)|Звери|Стекловата|Татьяна Буланова|А-Мега|Муслим Магомаев|Animal ДжаZ">
         <div class="t-head">
           <div class="brand">
             <span class="brand-mark" aria-hidden="true">❄</span>
             <div>
               <b>МУЗЫКАЛЬНОЕ ЛОТО</b>
-              <small>Новогодний выпуск · 47 песен</small>
+              <small>Новогодний выпуск</small>
             </div>
           </div>
           <div class="ticket-no"><span>БИЛЕТ</span><b>№ 35</b></div>
@@ -1598,22 +1609,22 @@ body{
           <b>С НОВЫМ ГОДОМ!</b>
           <span class="bulbs"><i></i><i></i><i></i><i></i></span>
         </div>
-        <div class="t-grid" role="img" aria-label="Билет № 35: песни Ла-ла-ла, Останусь, Дива, Л.М.Л., Знаешь ли ты, Беспечный ангел, Расскажи, Снегурочка, где была?, Ночь, Пять минут, Районы-кварталы, Новый год, Ясный мой свет, Лететь, Лучший город Земли, Три полоски">
-          <div class="t-cell">Ла-ла-ла</div>
-          <div class="t-cell">Останусь</div>
-          <div class="t-cell">Дива</div>
-          <div class="t-cell">Л.М.Л.</div>
-          <div class="t-cell">Знаешь ли ты</div>
-          <div class="t-cell">Беспечный ангел</div>
-          <div class="t-cell xlong">Расскажи, Снегурочка, где была?</div>
-          <div class="t-cell">Ночь</div>
-          <div class="t-cell">Пять минут</div>
-          <div class="t-cell">Районы-кварталы</div>
-          <div class="t-cell">Новый год</div>
-          <div class="t-cell">Ясный мой свет</div>
-          <div class="t-cell">Лететь</div>
-          <div class="t-cell">Лучший город Земли</div>
-          <div class="t-cell">Три полоски</div>
+        <div class="t-grid" role="img" aria-label="Билет № 35: Ла-ла-ла — Жанна Фриске; Останусь — Город 312; Дива — Филипп Киркоров; Л.М.Л. — ВИА Гра; Знаешь ли ты — МакSим; Беспечный ангел — Ария; Расскажи, Снегурочка, где была? — Клара Румянова и Анатолий Папанов (из м/ф «Ну, погоди!»); Ночь — Андрей Губин; Пять минут — Людмила Гурченко (из к/ф «Карнавальная ночь»); Районы-кварталы — Звери; Новый год — Стекловата; Ясный мой свет — Татьяна Буланова; Лететь — А-Мега; Лучший город Земли — Муслим Магомаев; Три полоски — Animal ДжаZ">
+          <div class="t-cell"><span class="t-title">Ла-ла-ла</span><span class="t-artist">Жанна Фриске</span></div>
+          <div class="t-cell"><span class="t-title">Останусь</span><span class="t-artist">Город 312</span></div>
+          <div class="t-cell"><span class="t-title">Дива</span><span class="t-artist">Филипп Киркоров</span></div>
+          <div class="t-cell"><span class="t-title">Л.М.Л.</span><span class="t-artist">ВИА Гра</span></div>
+          <div class="t-cell"><span class="t-title">Знаешь ли ты</span><span class="t-artist">МакSим</span></div>
+          <div class="t-cell"><span class="t-title">Беспечный ангел</span><span class="t-artist">Ария</span></div>
+          <div class="t-cell"><span class="t-title xlong">Расскажи, Снегурочка, где была?</span><span class="t-artist xlong">Клара Румянова и Анатолий Папанов (из м/ф «Ну, погоди!»)</span></div>
+          <div class="t-cell"><span class="t-title">Ночь</span><span class="t-artist">Андрей Губин</span></div>
+          <div class="t-cell"><span class="t-title">Пять минут</span><span class="t-artist xlong">Людмила Гурченко (из к/ф «Карнавальная ночь»)</span></div>
+          <div class="t-cell"><span class="t-title">Районы-кварталы</span><span class="t-artist">Звери</span></div>
+          <div class="t-cell"><span class="t-title">Новый год</span><span class="t-artist">Стекловата</span></div>
+          <div class="t-cell"><span class="t-title">Ясный мой свет</span><span class="t-artist">Татьяна Буланова</span></div>
+          <div class="t-cell"><span class="t-title">Лететь</span><span class="t-artist">А-Мега</span></div>
+          <div class="t-cell"><span class="t-title">Лучший город Земли</span><span class="t-artist">Муслим Магомаев</span></div>
+          <div class="t-cell"><span class="t-title">Три полоски</span><span class="t-artist">Animal ДжаZ</span></div>
         </div>
       </article>
     </section>
